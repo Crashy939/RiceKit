@@ -63,6 +63,8 @@ pub enum OperationKind {
     Remove,
     Repair,
     Export,
+    Sync,
+    Download,
 }
 
 impl OperationKind {
@@ -76,6 +78,8 @@ impl OperationKind {
             Self::Remove => "remove",
             Self::Repair => "repair",
             Self::Export => "export",
+            Self::Sync => "sync",
+            Self::Download => "download",
         }
     }
 }

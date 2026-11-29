@@ -320,6 +320,11 @@ pub fn check_dependencies(manifest: &Manifest) -> Result<Vec<String>> {
     Ok(packages::missing(&manifest.dependencies.optional))
 }
 
+/// Public wrapper used by the remote repository registry.
+pub fn validate_id_pattern(id: &str) -> bool {
+    valid_id(id)
+}
+
 fn valid_id(id: &str) -> bool {
     if id.is_empty()
         || id.len() > 64

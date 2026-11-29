@@ -1,0 +1,22 @@
+schema_version = 1
+
+[[rices]]
+id = "remove-rice"
+name = "remove-rice"
+version = "1.0.0"
+author = "QA"
+description = "Synthetic pending-test rice"
+license = "MIT"
+imported_at = "2026-11-29T04:01:28Z"
+source_type = "local"
+relative_path = "rices/remove-rice/1.0.0"
+content_hash = "sha256:e7c3b5ef02f41aa78070e2f1a052f4939862fe1924e0eb32b58ee594410103cc"
+integrity = "verified"
+favorite = false
+tags = [
+    "dark",
+    "minimal",
+]
+components = 1
+file_count = 2
+size_bytes = 361

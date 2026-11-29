@@ -1,0 +1,19 @@
+schema_version = 1
+id = "nord-frost"
+version = "1.0.0"
+aggregate_hash = "sha256:089748b5760858f0c250ef0265f40fd74197f1514882f42c09f4b41f48866511"
+
+[[files]]
+path = "README.md"
+size = 39
+sha256 = "7e2c161ca3df8aa1ba6cd49eb31802f322c81e77b423e9eadc1e8df97e9ec8ff"
+
+[[files]]
+path = "dotfiles/hypr/hyprland.conf"
+size = 7
+sha256 = "8fa12cd3a76cdfd91b1ad011d5bf1c52309d65f2bba18404f03053d766699297"
+
+[[files]]
+path = "rice.toml"
+size = 414
+sha256 = "bf713042d5a28f433e425ebbfc8ff076fb88f58c74b0c9ca3d5eba5147e8d2b0"

@@ -6,11 +6,12 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use clap::Parser;
-use ricekit::cli::{Cli, Command, LibraryCommand};
+use ricekit::cli::{CacheCommand, Cli, Command, LibraryCommand, RepoCommand, TrustCommand};
 use ricekit::core::{apply, backup, recovery, rollback, state, transaction, LibraryLock};
 use ricekit::error::{Result, RiceKitError};
 use ricekit::library::{self, query::Filters, JsonOutput, JsonRice, Library};
 use ricekit::manifest;
+use ricekit::remote::{self, resolver, Remote};
 use ricekit::system::filesystem::{open_append, RicekitPaths};
 use ricekit::system::{self, process};
 use tracing::Level;
@@ -41,10 +42,17 @@ fn main() {
 
 fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
     let library = Library::open(paths);
+    let remote = Remote::open(paths);
     match &cli.command {
         Command::Doctor => command_doctor(paths),
         Command::Validate { path } => command_validate(path),
-        Command::Info { rice, json } => command_info(&library, rice, *json),
+        Command::Info { rice, json } => {
+            if rice.contains('/') {
+                command_remote_info(paths, &remote, &library, rice, *json)
+            } else {
+                command_info(&library, rice, *json)
+            }
+        }
         Command::Apply { rice, dry_run, yes } => {
             command_apply(&library, paths, rice, *dry_run, *yes)
         }
@@ -71,14 +79,23 @@ fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
             component,
             favorite,
             compatible,
+            remote: use_remote,
+            repo,
+            all,
             json,
         } => command_search(
+            paths,
             &library,
-            query,
-            component.as_deref(),
-            *favorite,
-            *compatible,
-            *json,
+            &remote,
+            SearchOptions {
+                query,
+                component: component.as_deref(),
+                favorite: *favorite,
+                compatible: *compatible,
+                use_remote: *use_remote || *all,
+                repo: repo.as_deref(),
+                json: *json,
+            },
         ),
         Command::Verify { rice, all, json } => {
             command_verify(&library, rice.as_deref(), *all, *json)
@@ -106,6 +123,38 @@ fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
             LibraryCommand::Check => command_library_check(&library),
             LibraryCommand::Repair { dry_run } => command_library_repair(&library, paths, *dry_run),
         },
+        Command::Repo { action } => match action {
+            RepoCommand::Add { id, url } => command_repo_add(paths, &remote, id, url),
+            RepoCommand::Remove { id } => command_repo_remove(paths, &remote, id),
+            RepoCommand::List { json } => command_repo_list(&remote, *json),
+            RepoCommand::Info { id, json } => command_repo_info(&remote, id, *json),
+            RepoCommand::Enable { id } => command_repo_toggle(paths, &remote, id, true),
+            RepoCommand::Disable { id } => command_repo_toggle(paths, &remote, id, false),
+            RepoCommand::Sync { id } => command_repo_sync(&remote, id.as_deref()),
+            RepoCommand::Build { source, output } => command_repo_build(&remote, source, output),
+        },
+        Command::Trust { action } => match action {
+            TrustCommand::Add {
+                repository,
+                public_key,
+            } => command_trust_add(paths, &remote, repository, public_key),
+            TrustCommand::List { json } => command_trust_list(&remote, *json),
+            TrustCommand::Info { key, json } => command_trust_info(&remote, key, *json),
+            TrustCommand::Remove { key } => command_trust_remove(paths, &remote, key),
+        },
+        Command::Download { package, dry_run } => {
+            command_download(paths, &remote, package, *dry_run)
+        }
+        Command::Updates { json } => command_updates(&remote, *json),
+        Command::Update { package } => command_update(paths, &remote, package),
+        Command::Cache { action } => match action {
+            CacheCommand::Info => command_cache_info(&remote),
+            CacheCommand::Clean { dry_run } => command_cache_clean(paths, &remote, *dry_run),
+        },
+        Command::Pack {
+            source,
+            destination,
+        } => command_pack(&remote, source, destination),
         Command::Backup => command_backup(paths),
         Command::Rollback { backup_id, dry_run } => {
             command_rollback(paths, backup_id.as_deref(), *dry_run)
@@ -412,14 +461,57 @@ fn command_list(
     Ok(())
 }
 
-fn command_search(
-    library: &Library,
-    query: &str,
-    component: Option<&str>,
+struct SearchOptions<'a> {
+    query: &'a str,
+    component: Option<&'a str>,
     favorite: bool,
     compatible: bool,
+    use_remote: bool,
+    repo: Option<&'a str>,
     json: bool,
+}
+
+fn command_search(
+    paths: &RicekitPaths,
+    library: &Library,
+    remote: &Remote,
+    options: SearchOptions<'_>,
 ) -> Result<()> {
+    let SearchOptions {
+        query,
+        component,
+        favorite,
+        compatible,
+        use_remote,
+        repo,
+        json,
+    } = options;
+    if use_remote {
+        let mut hits = remote.search(query, repo, false)?;
+        if let Some(component) = component {
+            hits.retain(|hit| remote_component_has(paths, repo, hit, component));
+        }
+        if json {
+            println!("{}", remote::RemoteJson::new(hits).render()?);
+            return Ok(());
+        }
+        println!(
+            "{:<20} {:<10} {:<14} STATUS",
+            "RICE", "VERSION", "REPOSITORY"
+        );
+        for hit in hits {
+            let status = if hit.expired {
+                "EXPIRED"
+            } else {
+                hit.status.as_str()
+            };
+            println!(
+                "{:<20} {:<10} {:<14} {status}",
+                hit.id, hit.version, hit.repository
+            );
+        }
+        return Ok(());
+    }
     let filters = Filters {
         favorites: favorite,
         compatible,
@@ -809,6 +901,356 @@ fn command_backups(paths: &RicekitPaths) -> Result<()> {
             record.metadata.files.len()
         );
     }
+    Ok(())
+}
+
+fn remote_component_has(
+    paths: &RicekitPaths,
+    repo: Option<&str>,
+    hit: &resolver::RemoteHit,
+    component: &str,
+) -> bool {
+    let repo = repo.unwrap_or(&hit.repository);
+    let Ok(catalog) = resolver::load_catalog(paths, repo) else {
+        return false;
+    };
+    catalog
+        .packages
+        .iter()
+        .find(|package| package.id == hit.id && package.version == hit.version)
+        .map(|package| package.components.iter().any(|value| value == component))
+        .unwrap_or(false)
+}
+
+fn command_repo_add(paths: &RicekitPaths, remote: &Remote, id: &str, url: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut repositories = remote.repositories()?;
+    repositories.add(remote::repository::RepositoryRecord {
+        id: id.to_string(),
+        name: id.to_string(),
+        url: url.to_string(),
+        enabled: true,
+        priority: 100,
+        signature_required: true,
+        trusted_key: None,
+        last_sync: None,
+        last_error: None,
+    })?;
+    repositories.save(paths)?;
+    println!("Repository added: {id} (untrusted until a key is authorized)");
+    Ok(())
+}
+
+fn command_repo_remove(paths: &RicekitPaths, remote: &Remote, id: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut repositories = remote.repositories()?;
+    if repositories.remove(id).is_none() {
+        return Err(RiceKitError::Validation(format!(
+            "repository not found: {id}"
+        )));
+    }
+    repositories.save(paths)?;
+    println!("Repository removed: {id}. Local packages were not deleted.");
+    Ok(())
+}
+
+fn command_repo_list(remote: &Remote, json: bool) -> Result<()> {
+    let repositories = remote.repositories()?;
+    if json {
+        println!(
+            "{}",
+            remote::RemoteJson::new(repositories.repositories).render()?
+        );
+        return Ok(());
+    }
+    for repo in &repositories.repositories {
+        println!(
+            "{}  {}  {}  enabled={}  priority={}",
+            repo.id, repo.name, repo.url, repo.enabled, repo.priority
+        );
+    }
+    if repositories.repositories.is_empty() {
+        println!("No remote repositories configured.");
+    }
+    Ok(())
+}
+
+fn command_repo_info(remote: &Remote, id: &str, json: bool) -> Result<()> {
+    let repositories = remote.repositories()?;
+    let repo = repositories
+        .find(id)
+        .ok_or_else(|| RiceKitError::Validation(format!("repository not found: {id}")))?;
+    if json {
+        println!("{}", remote::RemoteJson::new(vec![repo.clone()]).render()?);
+        return Ok(());
+    }
+    println!("Repository: {}", repo.id);
+    println!("Name: {}", repo.name);
+    println!("URL: {}", repo.url);
+    println!("Enabled: {}", repo.enabled);
+    println!("Priority: {}", repo.priority);
+    println!("Signature required: {}", repo.signature_required);
+    println!("Trusted key: {:?}", repo.trusted_key);
+    println!("Last sync: {:?}", repo.last_sync);
+    println!("Last error: {:?}", repo.last_error);
+    Ok(())
+}
+
+fn command_repo_toggle(
+    paths: &RicekitPaths,
+    remote: &Remote,
+    id: &str,
+    enabled: bool,
+) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut repositories = remote.repositories()?;
+    let repo = repositories
+        .find_mut(id)
+        .ok_or_else(|| RiceKitError::Validation(format!("repository not found: {id}")))?;
+    repo.enabled = enabled;
+    repositories.save(paths)?;
+    println!(
+        "Repository {id} {}",
+        if enabled { "enabled" } else { "disabled" }
+    );
+    Ok(())
+}
+
+fn command_repo_sync(remote: &Remote, id: Option<&str>) -> Result<()> {
+    for outcome in remote.sync(id)? {
+        println!(
+            "{}  {}  {}",
+            outcome.repository, outcome.status, outcome.message
+        );
+    }
+    Ok(())
+}
+
+fn command_repo_build(
+    remote: &Remote,
+    source: &std::path::Path,
+    output: &std::path::Path,
+) -> Result<()> {
+    let index = remote.repo_build(source, output)?;
+    println!("Catalog generated: {}", index.display());
+    println!("Signing is delegated to external tools.");
+    Ok(())
+}
+
+fn command_trust_add(
+    paths: &RicekitPaths,
+    remote: &Remote,
+    repository: &str,
+    public_key: &str,
+) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut trust = remote.trust()?;
+    let material = if Path::new(public_key).is_file() {
+        std::fs::read_to_string(public_key)?.trim().to_string()
+    } else {
+        public_key.to_string()
+    };
+    let fingerprint = remote::signature::fingerprint(&material)?;
+    println!("Key fingerprint: {fingerprint}");
+    if !confirm("Authorize this key for the repository?")? {
+        return Err(RiceKitError::Cancelled);
+    }
+    let key = trust.add(&material, repository)?;
+    trust.save(paths)?;
+    println!("Trusted key added: {} for {}", key.id, repository);
+    Ok(())
+}
+
+fn command_trust_list(remote: &Remote, json: bool) -> Result<()> {
+    let trust = remote.trust()?;
+    if json {
+        println!("{}", remote::RemoteJson::new(trust.keys).render()?);
+        return Ok(());
+    }
+    for key in &trust.keys {
+        println!("{}  {}  {:?}", key.id, key.fingerprint, key.repositories);
+    }
+    if trust.keys.is_empty() {
+        println!("No trusted keys.");
+    }
+    Ok(())
+}
+
+fn command_trust_info(remote: &Remote, key: &str, json: bool) -> Result<()> {
+    let trust = remote.trust()?;
+    let record = trust
+        .find(key)
+        .ok_or_else(|| RiceKitError::Validation(format!("key not found: {key}")))?;
+    if json {
+        println!(
+            "{}",
+            remote::RemoteJson::new(vec![record.clone()]).render()?
+        );
+        return Ok(());
+    }
+    println!("Key: {}", record.id);
+    println!("Algorithm: {}", record.algorithm);
+    println!("Fingerprint: {}", record.fingerprint);
+    println!("Repositories: {:?}", record.repositories);
+    println!("Status: {}", record.status);
+    Ok(())
+}
+
+fn command_trust_remove(paths: &RicekitPaths, remote: &Remote, key: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut trust = remote.trust()?;
+    if trust.remove(key).is_none() {
+        return Err(RiceKitError::Validation(format!("key not found: {key}")));
+    }
+    trust.save(paths)?;
+    println!("Key removed: {key}");
+    Ok(())
+}
+
+fn command_download(
+    paths: &RicekitPaths,
+    remote: &Remote,
+    spec: &str,
+    dry_run: bool,
+) -> Result<()> {
+    let package = resolver::parse_ref(spec)?;
+    let outcome = remote.download(&package, dry_run)?;
+    println!("Repository: {}", outcome.repository);
+    println!("Package: {}@{}", outcome.id, outcome.version);
+    println!("Trust: {}", outcome.trust);
+    println!("Expected hash: {}", outcome.expected_hash);
+    println!("Expected size: {}", outcome.expected_size);
+    if dry_run {
+        println!("Dry-run completed. No files were modified.");
+        return Ok(());
+    }
+    if outcome.imported {
+        println!("Imported to: {}", outcome.destination);
+        println!("The rice was NOT applied.");
+    } else {
+        println!("Already imported; nothing to do.");
+    }
+    let _ = paths;
+    Ok(())
+}
+
+fn command_updates(remote: &Remote, json: bool) -> Result<()> {
+    let updates = remote.updates()?;
+    if json {
+        println!("{}", remote::RemoteJson::new(updates).render()?);
+        return Ok(());
+    }
+    println!(
+        "{:<20} {:<10} {:<10} REPOSITORY",
+        "RICE", "INSTALLED", "AVAILABLE"
+    );
+    for update in &updates {
+        println!(
+            "{:<20} {:<10} {:<10} {}",
+            update.id, update.installed, update.available, update.repository
+        );
+    }
+    if updates.is_empty() {
+        println!("No updates available.");
+    }
+    Ok(())
+}
+
+fn command_update(paths: &RicekitPaths, remote: &Remote, spec: &str) -> Result<()> {
+    let reference = resolver::parse_ref(spec)?;
+    let outcome = remote.download(&reference, false)?;
+    println!(
+        "Downloaded and imported {}@{} into the local library.",
+        outcome.id, outcome.version
+    );
+    println!("The active rice was not changed.");
+    let _ = paths;
+    Ok(())
+}
+
+fn command_cache_info(remote: &Remote) -> Result<()> {
+    let info = remote.cache_info()?;
+    println!("Catalogs: {} bytes", info.catalog_bytes);
+    println!(
+        "Downloads: {} bytes ({} incomplete)",
+        info.download_bytes, info.incomplete_downloads
+    );
+    println!("Staging: {} bytes", info.staging_bytes);
+    println!("Stale catalogs: {}", info.stale_catalogs);
+    println!("Recoverable: {} bytes", info.recoverable_bytes);
+    Ok(())
+}
+
+fn command_cache_clean(paths: &RicekitPaths, remote: &Remote, dry_run: bool) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    if !dry_run && !confirm("Clean the remote cache?")? {
+        return Err(RiceKitError::Cancelled);
+    }
+    for line in remote.cache_clean(dry_run)? {
+        println!("{line}");
+    }
+    Ok(())
+}
+
+fn command_pack(
+    remote: &Remote,
+    source: &std::path::Path,
+    destination: &std::path::Path,
+) -> Result<()> {
+    let info = remote.pack(source, destination)?;
+    println!("Packed {}@{}", info.id, info.version);
+    println!("  File: {}", info.path);
+    println!("  SHA-256: {}", info.sha256);
+    println!("  Size: {} bytes ({} files)", info.size, info.files);
+    Ok(())
+}
+
+fn command_remote_info(
+    paths: &RicekitPaths,
+    _remote: &Remote,
+    library: &Library,
+    spec: &str,
+    json: bool,
+) -> Result<()> {
+    let reference = resolver::parse_ref(spec)?;
+    let (repo, catalog, package) = resolver::find_package(paths, &reference)?;
+    let _ = catalog;
+    if json {
+        let item = JsonRice {
+            id: package.id.clone(),
+            name: package.name.clone(),
+            version: package.version.clone(),
+            active: false,
+            favorite: false,
+            integrity: package.archive_sha256.clone(),
+            tags: package.tags.clone(),
+            components: package.components.len(),
+        };
+        println!(
+            "{}",
+            JsonOutput {
+                schema_version: 1,
+                rices: vec![item]
+            }
+            .render()?
+        );
+        return Ok(());
+    }
+    println!("Identity: {repo}/{}@{}", package.id, package.version);
+    println!("Name: {}", package.name);
+    println!("Author: {}", package.author);
+    println!("Description: {}", package.description);
+    println!("Repository: {repo}");
+    println!("License: {}", package.license);
+    println!("Download size: {}", package.archive_size);
+    println!("Components: {}", package.components.join(", "));
+    println!(
+        "Compatibility: {:?} / {:?}",
+        package.distributions, package.compositors
+    );
+    println!("Tags: {}", package.tags.join(", "));
+    println!("Expected integrity: {}", package.archive_sha256);
+    let _ = library;
     Ok(())
 }
 

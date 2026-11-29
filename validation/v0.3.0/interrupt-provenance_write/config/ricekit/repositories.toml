@@ -1,0 +1,10 @@
+schema_version = 1
+
+[[repositories]]
+id = "demo"
+name = "demo"
+url = "http://127.0.0.1:8767/index.toml"
+enabled = true
+priority = 100
+signature_required = true
+last_sync = "2026-11-29T04:30:14Z"

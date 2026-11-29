@@ -1,0 +1,14 @@
+schema_version = 1
+id = "remove-rice"
+version = "1.0.0"
+aggregate_hash = "sha256:e7c3b5ef02f41aa78070e2f1a052f4939862fe1924e0eb32b58ee594410103cc"
+
+[[files]]
+path = "dotfiles/hypr/hyprland.conf"
+size = 2
+sha256 = "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+
+[[files]]
+path = "rice.toml"
+size = 359
+sha256 = "e79c2d77c404a4abb26b64422acd9aa493cb67d33c03d4a5388db4930c0becdc"

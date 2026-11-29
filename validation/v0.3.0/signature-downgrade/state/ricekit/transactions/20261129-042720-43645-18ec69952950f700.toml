@@ -1,0 +1,18 @@
+schema_version = 2
+id = "20261129-042720-43645-18ec69952950f700"
+operation = "sync"
+started_at = "2026-11-29T04:27:20Z"
+updated_at = "2026-11-29T04:27:20Z"
+phase = "COMMITTED"
+target_rice = "demo"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "success"
+finished_at = "2026-11-29T04:27:20Z"
+status = "success"
+rice_id = "demo"
+files = []
+
+[components_target]

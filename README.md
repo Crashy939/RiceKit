@@ -3,13 +3,14 @@
 **CLI-first, ligero y reversible:** gestor de personalizaciones de escritorio
 Linux (`rices`) basado en manifiestos TOML y dotfiles.
 
-La versión 0.2.0 añade una biblioteca local de rices: importación,
-almacenamiento por ID y versión, registro TOML, búsqueda, integridad SHA-256,
-favoritos, etiquetas, exportación y reparación. No descarga nada, no instala
-paquetes y no ejecuta configuraciones importadas.
+La versión 0.3.0 añade repositorios remotos descentralizados con catálogos
+firmados, confianza explícita, HTTPS, descarga segura de `tar.zst`, control
+de versiones y procedencia. La biblioteca local y el motor transaccional se
+reutilizan sin reescribirlos. Sin repositorios configurados, RiceKit sigue
+siendo un gestor local completo y funciona sin Internet.
 
-v0.2.0 reutiliza el motor transaccional de v0.1.2 sin reescribirlo.
-Ver CHANGELOG.md, docs/library-spec.md y validation/v0.2.0/summary.md.
+Ver CHANGELOG.md, docs/repository-spec.md, docs/trust-model.md,
+docs/remote-security.md y validation/v0.3.0/summary.md.
 
 v0.1.1 añade bloqueo exclusivo mediante `flock`, transacciones persistentes
 con recuperación, conservación de permisos y metadatos, inventario de archivos
@@ -59,6 +60,15 @@ ricectl export tokyo-night ./exports/
 ricectl random --dry-run
 ricectl library check
 ricectl library repair --dry-run
+
+ricectl repo add demo https://example.org/index.toml
+ricectl trust add demo ./test-key.pub
+ricectl repo sync
+ricectl search tokyo --remote
+ricectl download demo/tokyo-night@1.1.0
+ricectl updates
+ricectl cache info
+ricectl pack ./tokyo-night ./tokyo-night-1.0.0.tar.zst
 ```
 
 `ricectl apply` valida el manifiesto, comprueba compatibilidad y

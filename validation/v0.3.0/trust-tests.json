@@ -1,0 +1,13 @@
+{
+  "no_automatic_trust_on_repo_add": true,
+  "explicit_key_authorization": true,
+  "fingerprint_shown_before_confirmation": true,
+  "key_scoped_to_repository": true,
+  "valid_signature": true,
+  "invalid_signature_rejected": true,
+  "unknown_key_rejected": true,
+  "revoked_key_rejected": true,
+  "expired_catalog_rejected": true,
+  "downgrade_rejected": true,
+  "same_sequence_different_content_rejected_where_tested": true
+}

@@ -1,0 +1,18 @@
+schema_version = 2
+id = "20261129-043058-45501-18ec69c7e5de36ed"
+operation = "download"
+started_at = "2026-11-29T04:30:58Z"
+updated_at = "2026-11-29T04:30:58Z"
+phase = "COMMITTED"
+target_rice = "demo/nord-frost"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "success"
+finished_at = "2026-11-29T04:30:58Z"
+status = "success"
+rice_id = "demo/nord-frost"
+files = []
+
+[components_target]

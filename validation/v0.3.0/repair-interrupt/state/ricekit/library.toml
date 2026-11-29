@@ -1,0 +1,22 @@
+schema_version = 1
+
+[[rices]]
+id = "repair-rice"
+name = "repair-rice"
+version = "1.0.0"
+author = "QA"
+description = "Synthetic pending-test rice"
+license = "MIT"
+imported_at = "2026-11-29T04:01:28Z"
+source_type = "local"
+relative_path = "rices/repair-rice/1.0.0"
+content_hash = "sha256:f9845d7d9ce8452b59475c2cb0b71947a1eaca7f9d9a4964c9c5a4d15513e9e5"
+integrity = "verified"
+favorite = false
+tags = [
+    "dark",
+    "minimal",
+]
+components = 1
+file_count = 2
+size_bytes = 361

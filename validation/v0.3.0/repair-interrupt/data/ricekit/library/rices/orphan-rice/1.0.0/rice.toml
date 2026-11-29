@@ -1,0 +1,18 @@
+schema_version = 1
+[rice]
+id = "repair-rice"
+name = "repair-rice"
+version = "1.0.0"
+author = "QA"
+description = "Synthetic pending-test rice"
+license = "MIT"
+tags = ["dark", "minimal"]
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[dependencies]
+[components]
+compositor = "hyprland"
+[[dotfiles]]
+source = "dotfiles/hypr"
+target = "hypr"

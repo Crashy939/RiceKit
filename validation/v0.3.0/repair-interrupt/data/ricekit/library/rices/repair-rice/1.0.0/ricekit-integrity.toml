@@ -1,0 +1,14 @@
+schema_version = 1
+id = "repair-rice"
+version = "1.0.0"
+aggregate_hash = "sha256:f9845d7d9ce8452b59475c2cb0b71947a1eaca7f9d9a4964c9c5a4d15513e9e5"
+
+[[files]]
+path = "dotfiles/hypr/hyprland.conf"
+size = 2
+sha256 = "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+
+[[files]]
+path = "rice.toml"
+size = 359
+sha256 = "319e5adfa20ee3913298cc877ecbda8da7d5ce61bb9a2e963d1978899bdb1a92"

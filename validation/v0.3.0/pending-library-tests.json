@@ -1,0 +1,46 @@
+{
+  "random_apply": {
+    "exit": 0,
+    "active": true,
+    "selected": true
+  },
+  "interrupted_removal": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "idempotent": true,
+    "package_valid": true,
+    "check_exit": 0
+  },
+  "interrupted_repair": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_after_recovery": true
+  },
+  "concurrent_operations": {
+    "import_remove": [
+      0,
+      1
+    ],
+    "apply_remove": [
+      1,
+      0
+    ],
+    "verify_remove": [
+      0,
+      0
+    ],
+    "repair_import": [
+      0,
+      1
+    ]
+  },
+  "shared_library_different_state": {
+    "exits": [
+      0,
+      1
+    ],
+    "one_busy": true,
+    "packages": 1
+  }
+}

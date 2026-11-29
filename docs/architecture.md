@@ -154,3 +154,28 @@ en `file-metadata.toml` dentro de cada backup. Los backups antiguos sin este
 sidecar siguen siendo restaurables en contenido, pero se advierte que no se
 pueden restaurar permisos originales.
 
+## Módulo remoto (v0.3.0)
+
+```
+CLI (src/main.rs)
+    |
+    v
+remote/  -> repository / trust / sync / transport / catalog
+            resolver / download / archive / provenance / updates / cache
+    |
+    v  (directorio de preparación ya validado)
+library/ -> importación e inventario local
+    |
+    v
+core/  -> transacciones, locking, respaldos y apply
+```
+
+`remote` no modifica el escritorio. Solo entrega a `library` un directorio
+validado. Las operaciones de red se hacen sin mantener bloqueos del motor;
+estos se adquieren únicamente para publicar catálogos, importar y registrar
+procedencia. El orden global de bloqueos es biblioteca -> estado ->
+configuración.
+
+La biblioteca local sigue siendo la única fuente de verdad para los paquetes
+instalados. El rice activo se lee de `state.toml`.
+

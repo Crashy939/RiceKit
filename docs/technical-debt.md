@@ -20,3 +20,17 @@ completar. v0.2.0 NO las sustituye ni las declara aprobadas.
 - Las pruebas de biblioteca local no sustituyen la integración gráfica.
 - La verificación de integridad SHA-256 no implica confianza en el contenido.
 - Los favoritos pertenecen al ID del rice, no a una versión concreta.
+
+## Ampliación v0.3.0
+
+| ID | Descripción | Riesgo | Severidad | Estado | Entorno requerido | Criterio de resolución | Versión objetivo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TD-010 | HTTPS con certificado real | TLS no probado con CA pública | MEDIUM | PARTIAL (HTTP local firmado) | repositorio HTTPS de prueba | sincronización con certificado válido | v0.4.0 |
+| TD-011 | Rotación de claves y revocación distribuida | No es TUF | MEDIUM | NOT_IMPLEMENTED | diseño de política | implementar delegación/revocación | v0.4.0+ |
+| TD-012 | Agotamiento de espacio durante descarga | Estado inconsistente | HIGH | SKIPPED | tmpfs/ENOSPC | recuperación verificada | v0.4.0 |
+| TD-013 | Cargo audit | Vulnerabilidades desconocidas | MEDIUM | SKIPPED | cargo-audit instalado | auditoría sin findings | v0.4.0 |
+| TD-014 | Descarga interrumpida por red real | Paquetes parciales | MEDIUM | PARTIAL (SIGKILL local) | servidor con cortes controlados | sin registros incompletos | v0.4.0 |
+
+La incorporación de repositorios remotos aumenta la prioridad de TD-006,
+TD-007, TD-008 y TD-012..014. No se declara distribución segura mientras
+continúen pendientes.

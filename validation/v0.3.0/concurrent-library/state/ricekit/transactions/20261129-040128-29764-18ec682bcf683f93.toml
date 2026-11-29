@@ -1,0 +1,18 @@
+schema_version = 2
+id = "20261129-040128-29764-18ec682bcf683f93"
+operation = "remove"
+started_at = "2026-11-29T04:01:28Z"
+updated_at = "2026-11-29T04:01:28Z"
+phase = "COMMITTED"
+target_rice = "rice-b"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "success"
+finished_at = "2026-11-29T04:01:28Z"
+status = "success"
+rice_id = "rice-b"
+files = []
+
+[components_target]

@@ -1,0 +1,22 @@
+schema_version = 1
+
+[[rices]]
+id = "random-rice"
+name = "random-rice"
+version = "1.0.0"
+author = "QA"
+description = "Synthetic pending-test rice"
+license = "MIT"
+imported_at = "2026-11-29T04:01:28Z"
+source_type = "local"
+relative_path = "rices/random-rice/1.0.0"
+content_hash = "sha256:f9fd8b647d26d2a68aa5b08e213bcd14c3314d5429da70608209acb5f26fe71a"
+integrity = "verified"
+favorite = false
+tags = [
+    "dark",
+    "minimal",
+]
+components = 1
+file_count = 2
+size_bytes = 361

@@ -1,0 +1,10 @@
+schema_version = 1
+
+[[keys]]
+id = "9e97830d3f3337ee"
+algorithm = "ed25519"
+fingerprint = "9e97830d3f3337ee1bdd404a3c2887b21b6a450e3ade6cff7180bd9d1fac77b3"
+material = "803de0aaf001e8493d66393e697070273afa6f9dcc5b81dc6da92b8718db6a73"
+added_at = "2026-11-29T04:27:21Z"
+repositories = ["demo"]
+status = "trusted"

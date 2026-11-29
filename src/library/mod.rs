@@ -92,9 +92,24 @@ impl Library {
     }
 
     pub fn verify_all(&self) -> Result<Vec<VerifyOutcome>> {
+        // Load the registry once instead of resolving every package through
+        // a separate registry read (PRE-003).
+        let registry = self.registry()?;
         let mut outcomes = Vec::new();
-        for record in self.registry()?.rices {
-            outcomes.push(self.verify(&format!("{}@{}", record.id, record.version))?);
+        for record in registry.rices {
+            let root = self
+                .paths
+                .data_dir()
+                .join("library")
+                .join(&record.relative_path);
+            let stored = integrity::load(&root)?;
+            let issues = integrity::verify(&root, &stored)?;
+            outcomes.push(VerifyOutcome {
+                id: record.id,
+                version: record.version,
+                files: stored.files.len(),
+                issues,
+            });
         }
         Ok(outcomes)
     }

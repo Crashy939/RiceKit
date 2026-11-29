@@ -1,0 +1,10 @@
+schema_version = 1
+
+[repositories.demo]
+last_sequence = 1
+catalog_hash = "sha256:d210a302a74b696165c505fc6c8df4f149de69ddc745e8d075f33e87de3e7ca3"
+signature = "f326beff944baed413cf22ed4e341043d40830eafbba8bda8fe711c5b198f6f589d9771bc99fb80239b2d8cf50d63b1b046566a7c2bb9ad8657240c3fdc0aa09"
+key_id = "b6c4add16f4697b3"
+fetched_at = "2026-11-29T04:30:14Z"
+expires_at = "2099-01-01T00:00:00Z"
+trust_status = "VERIFIED"

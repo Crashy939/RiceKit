@@ -1,0 +1,16 @@
+schema_version = 2
+id = "20261129-040128-29748-18ec682bc53bff1a"
+operation = "repair"
+started_at = "2026-11-29T04:01:28Z"
+updated_at = "2026-11-29T04:01:28Z"
+phase = "ABORTED"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "aborted"
+finished_at = "2026-11-29T04:01:28Z"
+status = "aborted"
+files = []
+
+[components_target]

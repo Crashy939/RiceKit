@@ -1,0 +1,33 @@
+{
+  "valid_signature": {
+    "exit": 0,
+    "output": "demo  VERIFIED  catalog sequence 1"
+  },
+  "tampered_catalog": {
+    "exit": 0,
+    "output": "demo  FAILED  catalog signature is invalid"
+  },
+  "unknown_key": {
+    "exit": 0,
+    "output": "demo  FAILED  no authorized key for this repository; trust not granted automatically"
+  },
+  "revoked_key": {
+    "exit": 0,
+    "output": "demo  FAILED  no authorized key for this repository; trust not granted automatically"
+  },
+  "expired_catalog": {
+    "exit": 0,
+    "output": "demo  FAILED  catalog has expired"
+  },
+  "downgrade": {
+    "first": "demo  VERIFIED  catalog sequence 5",
+    "second": "demo  FAILED  catalog downgrade rejected",
+    "downgrade_rejected": true,
+    "old_catalog_kept": true
+  },
+  "hash_mismatch": {
+    "sync": "demo  VERIFIED  catalog sequence 1",
+    "download_exit": 1,
+    "hash_rejected": true
+  }
+}
