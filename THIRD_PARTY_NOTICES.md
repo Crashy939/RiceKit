@@ -8,11 +8,14 @@ third-party works and are not relicensed by this project:
 Direct dependencies used by the workspace include `clap`, `serde`, `toml`,
 `thiserror`, `directories`, `tracing`, `tracing-subscriber`, `tempfile`,
 `walkdir`, `fs2`, `sha2`, `serde_json`, `ureq`, `ed25519-dalek`, `tar`,
-`zstd`, `semver`, `url` and, for the GUI, `gtk4`, `glib` and `gio`.
+`zstd`, `semver`, `url` and, for the GUI, `gtk4`, `gdk4`, `glib`, `gio` and
+`async-channel`. `tempfile` is a GUI dev-dependency used only by headless tests.
 
 Each crate retains the license declared in its own manifest and source tree.
-The authoritative list of resolved versions is in `Cargo.lock`. Use a license
-auditing tool to obtain a complete transitive dependency report.
+The authoritative list of resolved versions is in `Cargo.lock`. An automated
+transitive dependency license report was **not** produced in v0.6.1 because no
+license scanner was available; see `validation/v0.6.1/license-audit.md` for the
+manual compatibility review and its limits.
 
 ## Bundled assets
 

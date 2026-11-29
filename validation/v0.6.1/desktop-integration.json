@@ -1,0 +1,18 @@
+{
+  "real_wayland_session": false,
+  "reason": "no disposable Arch/Hyprland environment prepared; primary desktop deliberately untouched",
+  "gui_driven_successful_applications": 0,
+  "gui_driven_successful_rollbacks": 0,
+  "configuration_failures_tested": 0,
+  "successful_automatic_recoveries": 0,
+  "managed_processes_started": 0,
+  "managed_processes_stopped": 0,
+  "unmanaged_processes_affected": 0,
+  "original_file_hashes_match": null,
+  "original_permissions_match": null,
+  "xvfb_sessions": 11,
+  "desktop_entry_validated": true,
+  "desktop_entry_hint": "Categories contains more than one main category (non-fatal)",
+  "autostart_installed": false,
+  "daemon_processes": 0
+}

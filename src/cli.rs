@@ -9,7 +9,7 @@ use clap::{Parser, Subcommand};
 #[derive(Debug, Parser)]
 #[command(
     name = "ricectl",
-    version = "0.5.0",
+    version = "0.6.1",
     about = "RiceKit — declarative Linux desktop rice manager",
     long_about = None
 )]

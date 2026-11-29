@@ -1,0 +1,17 @@
+{
+  "status": "SKIPPED",
+  "reason": "VAL-005 requires an authorized disposable Arch VM; none was prepared and no packages were installed",
+  "real_pacman_installation": "SKIPPED",
+  "explicit_user_confirmation": "SKIPPED",
+  "root_execution_test": "SKIPPED",
+  "safe_privilege_escalation": "SKIPPED",
+  "repository_policy": "verified in ordinary build: non-official repository warning reported by deps plan",
+  "package_signature_policy": "SKIPPED",
+  "unsupported_source_rejection": "PASS (deps install rejected unavailable package in isolated env)",
+  "installation_cancellation": "SKIPPED",
+  "dependency_verification_after_install": "SKIPPED",
+  "configuration_rollback_without_package_removal": "SKIPPED",
+  "real_install_feature_enabled": false,
+  "packages_installed_on_host": 0,
+  "packages_removed_on_host": 0
+}

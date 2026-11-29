@@ -2,7 +2,7 @@
 
 ## Current license
 
-RiceKit v0.6.0 and later are licensed under the GNU General Public License,
+RiceKit v0.6.0 and later (including v0.6.1) are licensed under the GNU General Public License,
 version 3 or (at your option) any later version.
 
 - SPDX identifier: `GPL-3.0-or-later`

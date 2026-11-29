@@ -1,0 +1,19 @@
+{
+  "status": "SKIPPED",
+  "reason": "GUI-FIX-021 requires real concurrent process tests; no matrix was executed",
+  "scenarios": {
+    "gui_apply_and_cli_apply": "SKIPPED",
+    "gui_import_and_cli_import": "SKIPPED",
+    "gui_verify_and_cli_removal": "SKIPPED",
+    "gui_rollback_and_cli_apply": "SKIPPED",
+    "gui_recovery_and_cli_modification": "SKIPPED",
+    "gui_inspection_during_cli_removal": "SKIPPED",
+    "gui_download_and_cli_repository_removal": "SKIPPED",
+    "gui_approval_during_cli_trust_revocation": "SKIPPED",
+    "gui_rotation_and_cli_collection_modification": "SKIPPED"
+  },
+  "shared_engine_locks": true,
+  "gui_specific_locks": 0,
+  "deadlocks_observed": 0,
+  "duplicate_transactions_observed": 0
+}

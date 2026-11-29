@@ -1,0 +1,25 @@
+{
+  "max_compressed_bytes": 16777216,
+  "allowed_formats": [
+    "png",
+    "webp",
+    "jpg",
+    "jpeg"
+  ],
+  "svg_from_packages": "rejected",
+  "untrusted_text_limit_chars": 4096,
+  "control_characters": "removed",
+  "markup_interpretation": "none (set_text only)",
+  "headless_tests": 3,
+  "max_dimensions": "NOT_IMPLEMENTED",
+  "max_pixels": "NOT_IMPLEMENTED",
+  "max_decoded_allocation": "NOT_IMPLEMENTED",
+  "max_concurrent_decoders": "NOT_IMPLEMENTED",
+  "decode_timeout": "NOT_IMPLEMENTED",
+  "thumbnail_width": "NOT_IMPLEMENTED",
+  "thumbnail_memory_cache": "NOT_IMPLEMENTED",
+  "thumbnail_disk_cache": "NOT_IMPLEMENTED",
+  "sandboxed_decoder": "NOT_IMPLEMENTED (Glycin not integrated)",
+  "decoded_image_content_executed": false,
+  "note": "File-size and extension checks run before gtk::Picture sees a path; decoded-image limits remain open."
+}

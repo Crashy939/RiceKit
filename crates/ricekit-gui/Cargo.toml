@@ -1,6 +1,6 @@
 [package]
 name = "ricekit-gui"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 rust-version = "1.89"
 license = "GPL-3.0-or-later"
@@ -21,3 +21,6 @@ serde = { version = "1.0", features = ["derive"] }
 toml = "0.8"
 tracing = "0.1"
 async-channel = "2"
+
+[dev-dependencies]
+tempfile = "3"

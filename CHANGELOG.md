@@ -2,6 +2,21 @@
 
 All project-authored text uses English.
 
+## [0.6.1] — 2026-11-29 — GUI completion and desktop validation
+
+- Completed functional GUI workflows: library search/filters/sorting, rice
+  details, import/export, apply confirmation, Discover catalog browsing,
+  repository add/toggle, trust key import/revocation, dependency checks,
+  rotation approval, backup creation/restore and recovery status.
+- Added bounded preview pre-checks and inert plain-text rendering of untrusted
+  package metadata, with headless presentation-model tests.
+- Added scripted Xvfb GUI checks and real screenshots of populated pages.
+- Added `docs/testing-environment.md`, `docs/gui-testing.md`,
+  `docs/preview-security.md` and `docs/release-gates.md`.
+- Real Wayland/Hyprland, systemd, Pacman, TLS and ENOSPC verification remain
+  SKIPPED because no authorized disposable desktop was prepared. Those gates
+  are unchanged. See `validation/v0.6.1/summary.md`.
+
 ## [0.6.0] — 2026-11-30 — Native GUI
 
 - License migrated from MIT to GPL-3.0-or-later; official GPLv3 text added,

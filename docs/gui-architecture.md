@@ -16,8 +16,11 @@ Modules:
 - `app.rs`: window, StackSidebar navigation, pages, CSS, dialogs
 - `prefs.rs`: GUI-only presentation preferences
 - `worker.rs`: background threads sending typed events over `async_channel`
+- `lib.rs`: headless presentation-model helpers (preview limits, metadata
+  sanitization) with unit tests; contains no GTK types
 
-Blocking work (verification, import, apply, diagnostics) runs off the GTK main
+Blocking work (verification, import, export, apply, rollback, recovery,
+catalog sync, download, dependency checks, diagnostics) runs off the GTK main
 thread. Results are delivered through an unbounded async channel consumed by
 `glib::spawn_future_local`, so widgets are only touched on the UI thread.
 

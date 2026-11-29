@@ -14,6 +14,11 @@ transactions. The initial platform is Arch Linux with Hyprland.
 - JSON output for all query commands.
 - No permanent daemon and no administrative privileges for normal operation.
 
+A native GTK4 graphical application (`ricekit`) is also provided. It shares the
+same typed engine API as `ricectl`; the CLI builds without GTK4. See
+`docs/gui-user-guide.md` for the current graphical functionality and
+`docs/release-gates.md` for verified and unverified capabilities.
+
 See `CHANGELOG.md` for release history and `docs/` for specifications.
 
 ## Build and install

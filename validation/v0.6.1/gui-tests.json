@@ -1,0 +1,123 @@
+{
+  "note": "Statuses reflect what was actually executed in v0.6.1. Xvfb rendering is not Wayland integration and screenshots are not functional interaction tests.",
+  "GUI-TEST-001": {
+    "status": "PASS",
+    "evidence": "run_gui_tests.py: 11/11 pages produced visible windows under Xvfb"
+  },
+  "GUI-TEST-002": {
+    "status": "PASS",
+    "evidence": "startup_page preference navigation plus xdotool sidebar clicks in measure_memory.py"
+  },
+  "GUI-TEST-003": {
+    "status": "PARTIAL",
+    "evidence": "search/filter code implemented using engine data; widget-level test not scripted"
+  },
+  "GUI-TEST-004": {
+    "status": "PARTIAL",
+    "evidence": "engine import verified in isolated env; native FileDialog chooser not scripted"
+  },
+  "GUI-TEST-005": {
+    "status": "PARTIAL",
+    "evidence": "export worker and destination chooser implemented; not driven via GUI"
+  },
+  "GUI-TEST-006": {
+    "status": "NOT_IMPLEMENTED",
+    "evidence": "Favorite button present but does not persist a favorite flag"
+  },
+  "GUI-TEST-007": {
+    "status": "PARTIAL",
+    "evidence": "available versions shown in Details; no version selector control"
+  },
+  "GUI-TEST-008": {
+    "status": "PARTIAL",
+    "evidence": "confirmation shows package/version summary, not the full grouped engine plan"
+  },
+  "GUI-TEST-009": {
+    "status": "PARTIAL",
+    "evidence": "Cancel button present in AlertDialog; cancellation not scripted"
+  },
+  "GUI-TEST-010": {
+    "status": "PARTIAL",
+    "evidence": "apply worker implemented; GUI-driven isolated apply not executed"
+  },
+  "GUI-TEST-011": {
+    "status": "PARTIAL",
+    "evidence": "status-bar error path only; no contextual error dialog"
+  },
+  "GUI-TEST-012": {
+    "status": "PARTIAL",
+    "evidence": "rollback confirmation and worker implemented; not driven via GUI"
+  },
+  "GUI-TEST-013": {
+    "status": "PARTIAL",
+    "evidence": "recovery banner implemented; no pending transaction was generated for the GUI test"
+  },
+  "GUI-TEST-014": {
+    "status": "PARTIAL",
+    "evidence": "Add Repository action wired to engine; GUI action not scripted"
+  },
+  "GUI-TEST-015": {
+    "status": "PARTIAL",
+    "evidence": "Refresh Catalogs wired; synchronization verified via CLI in isolated env"
+  },
+  "GUI-TEST-016": {
+    "status": "PARTIAL",
+    "evidence": "trust import/revoke wired; authorization verified via CLI in isolated env"
+  },
+  "GUI-TEST-017": {
+    "status": "PASS",
+    "evidence": "screenshots/discover.png shows cached catalog entries from local repository"
+  },
+  "GUI-TEST-018": {
+    "status": "PARTIAL",
+    "evidence": "download worker implemented; GUI-driven download not executed"
+  },
+  "GUI-TEST-019": {
+    "status": "NOT_IMPLEMENTED",
+    "evidence": "download cancellation not implemented"
+  },
+  "GUI-TEST-020": {
+    "status": "PARTIAL",
+    "evidence": "dependency check worker implemented; not driven via GUI"
+  },
+  "GUI-TEST-021": {
+    "status": "PARTIAL",
+    "evidence": "collections listed and approval wired; create/rename/delete/reorder not implemented"
+  },
+  "GUI-TEST-022": {
+    "status": "PASS",
+    "evidence": "rotation doctor --json: unattended_capability=false, timer=unavailable-in-this-build; deps install rejected"
+  },
+  "GUI-TEST-023": {
+    "status": "PASS",
+    "evidence": "presentation-model unit test rejects files above MAX_PREVIEW_BYTES"
+  },
+  "GUI-TEST-024": {
+    "status": "PASS",
+    "evidence": "presentation-model unit test rejects SVG and missing files"
+  },
+  "GUI-TEST-025": {
+    "status": "PARTIAL",
+    "evidence": "GUI prefs persisted by prefs.rs; Settings theme toggle is session-only"
+  },
+  "GUI-TEST-026": {
+    "status": "PASS",
+    "evidence": "screenshots/overview.png and overview-light.png"
+  },
+  "GUI-TEST-027": {
+    "status": "PARTIAL",
+    "evidence": "Ctrl+Q quit verified; tab order and accessible names not scripted"
+  },
+  "GUI-TEST-028": {
+    "status": "SKIPPED",
+    "reason": "no dedicated GUI+CLI concurrent process matrix executed"
+  },
+  "GUI-TEST-029": {
+    "status": "PASS",
+    "evidence": "Ctrl+Q produced clean exit on 10/11 page launches; first launch race noted"
+  },
+  "GUI-TEST-030": {
+    "status": "PARTIAL",
+    "evidence": "About dialog implemented with GPL text and version; not clicked in scripted run"
+  }
+}

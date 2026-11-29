@@ -1,0 +1,11 @@
+{
+  "idle_rss_kb": 332772,
+  "idle_pss_kb": 159201,
+  "peak_rss_hwm_kb": 332772,
+  "threads": 25,
+  "idle_cpu_ticks_over_3s": 0,
+  "rss_after_100_navigations_kb": 332900,
+  "hwm_after_100_navigations_kb": 332900,
+  "pss_after_100_navigations_kb": 159203,
+  "environment": "Xvfb/X11 software rendering; navigation driven with xdotool inside the Xvfb shell; not a Wayland measurement"
+}
