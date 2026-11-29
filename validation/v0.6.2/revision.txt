@@ -1,7 +1,7 @@
 tested_source_commit=74ddc206ff044d49504044d3cde511741c485a19
 baseline_tag=v0.6.1
 source_commit_recorded_in_v0.6.1=13f086474c6d326d15268b6d2987fadb539183de
-evidence_commit=to be recorded after the final evidence commit
+evidence_commit=e6ab5119f2b6e5e2ace83b816497c35e3cb81fb6
 build_profile=release --locked
 build_features=default (real-install disabled, unattended-rotation disabled)
 gtk_backend_used_for_screenshots=x11 under Xvfb

@@ -4,7 +4,7 @@ RELIABILITY & SECURITY REPORT
 
 Version: 0.6.2 development candidate (version metadata not bumped; no release tag)
 Tested source commit: 74ddc206ff044d49504044d3cde511741c485a19
-Evidence commit: to be recorded in revision.txt after the final evidence commit
+Evidence commit: e6ab5119f2b6e5e2ace83b816497c35e3cb81fb6
 Testing environment: isolated XDG directories and Xvfb/X11 for screenshots;
 no disposable Arch/Hyprland environment was prepared. The primary Wayland
 desktop was inspected but not used for any application or recovery test.
