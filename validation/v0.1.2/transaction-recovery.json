@@ -1,0 +1,23 @@
+{
+  "SIGINT": {
+    "hook_reached": true,
+    "exit": -2,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "content_restored": true
+  },
+  "SIGTERM": {
+    "hook_reached": true,
+    "exit": -15,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "content_restored": true
+  },
+  "SIGKILL": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "content_restored": true
+  }
+}

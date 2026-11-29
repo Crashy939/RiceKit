@@ -1,0 +1,46 @@
+{
+  "switch_cycles": {
+    "cycles": 50,
+    "applies": 150,
+    "rollbacks": 150,
+    "hash_mismatches": 0,
+    "final_hash_matches": true
+  },
+  "concurrency": {
+    "cycles": 100,
+    "processes_per_cycle": 8,
+    "successes": 100,
+    "blocked": 700,
+    "backups": 100,
+    "transactions": 100,
+    "duplicate_ids": false
+  },
+  "cancellations": {
+    "executed": 20,
+    "cancelled": 20,
+    "backups": 0
+  },
+  "real_signals": {
+    "SIGINT": {
+      "hook_reached": true,
+      "exit": -2,
+      "pending_detected": true,
+      "recover_exit": 0,
+      "content_restored": true
+    },
+    "SIGTERM": {
+      "hook_reached": true,
+      "exit": -15,
+      "pending_detected": true,
+      "recover_exit": 0,
+      "content_restored": true
+    },
+    "SIGKILL": {
+      "hook_reached": true,
+      "exit": -9,
+      "pending_detected": true,
+      "recover_exit": 0,
+      "content_restored": true
+    }
+  }
+}

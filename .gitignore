@@ -1,0 +1,26 @@
+/target/
+**/target/
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Sandboxes y evidencias volátiles (los informes sanitizados se conservan)
+/validation/**/sandbox/
+/validation/**/sandboxes/
+/validation/**/stress/
+/tmp/
+*.tmp
+
+# Bloqueos, PID y credenciales
+ricekit.lock
+*.pid
+*.pem
+*.key
+*.crt
+!examples/remote-repository/*.pub
+!examples/remote-repository/*.sig
+
+# Respaldos personales y estado local
+*.bak
+*.backup

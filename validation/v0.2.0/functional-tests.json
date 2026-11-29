@@ -1,0 +1,62 @@
+{
+  "import_dry_run": {
+    "exit": 0,
+    "has_create": true,
+    "registry_exists": false
+  },
+  "imports": {
+    "count": 5
+  },
+  "duplicates": {
+    "idempotent_exit": 0,
+    "idempotent_message": true,
+    "conflict_exit": 1,
+    "conflict_message": true
+  },
+  "queries": {
+    "list_exit": 0,
+    "list_lines": 6,
+    "search_dark_exit": 0,
+    "search_tag_retro": true,
+    "info_latest_version": true,
+    "json_schema": 1
+  },
+  "favorites_and_integrity": {
+    "favorite_exit": 0,
+    "favorite_listed": true,
+    "verify_exit": 0,
+    "verified_count": 5
+  },
+  "apply_and_rollback": {
+    "active_after_gruvbox": true,
+    "final_hash_matches": true
+  },
+  "removal": {
+    "active_exit": 1,
+    "active_protected": true,
+    "inactive_exit": 0
+  },
+  "maintenance": {
+    "export_exit": 0,
+    "exported_files": 3,
+    "check_exit": 0,
+    "repair_dry_exit": 0
+  },
+  "random": {
+    "exit": 0,
+    "selected": true,
+    "no_changes": true
+  },
+  "concurrency": {
+    "cycles": 100,
+    "processes": 4,
+    "successful_imports": 100,
+    "duplicate_registrations": 0
+  },
+  "interrupted_import": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "pending_after": true
+  }
+}

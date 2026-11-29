@@ -1,0 +1,26 @@
+{
+  "source": "validation/v0.2.0/run_stress.py and direct CLI timing",
+  "binary_mb": 2.06,
+  "startup_ms_median": 2.24,
+  "doctor_ms_median": 53.9,
+  "import_ms_median": {
+    "1_rice": 61.03,
+    "10_rices": 24.0,
+    "100_rices": 25.97,
+    "1000_rices": 47.36
+  },
+  "list_100_ms": 3.88,
+  "search_1000_ms": 25.85,
+  "verify_all_1000_ms": 12635.86,
+  "import_remove_cycles": 100,
+  "import_remove_median_import_ms": 23.19,
+  "registry_bytes_1000_rices": 452579,
+  "targets": {
+    "binary_under_3mb": true,
+    "startup_under_10ms": true,
+    "list_100_under_20ms": true,
+    "search_1000_under_100ms": true,
+    "no_daemon": true
+  },
+  "bottleneck": "verify --all hashes every package twice"
+}

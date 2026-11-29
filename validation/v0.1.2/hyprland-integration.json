@@ -1,0 +1,22 @@
+{
+  "version_tested": "0.57.2",
+  "configuration_format_detected": "lua",
+  "configuration_file": "hyprland.lua",
+  "real_session_used": false,
+  "reason": "No disposable graphical session; applying test rices to the user's live configuration was not authorized",
+  "structural_validation": {
+    "hyprlang_unbalanced_braces": "rejected in synthetic test",
+    "hyprlang_missing_include": "warning in synthetic test",
+    "lua_not_validated_as_hyprlang": "PASS"
+  },
+  "reload_verification": {
+    "plain_reload_of_existing_config": "executed in v0.1.1, exit 0, configerrors empty",
+    "rice_application_then_reload": "NOT TESTED",
+    "configerrors_check_after_reload": "implemented in adapter"
+  },
+  "invalid_config_recovery": {
+    "synthetic": "PASS",
+    "real_compositor": "SKIPPED"
+  },
+  "status": "PARTIAL"
+}

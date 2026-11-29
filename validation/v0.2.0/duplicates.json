@@ -1,0 +1,6 @@
+{
+  "idempotent_exit": 0,
+  "idempotent_message": true,
+  "conflict_exit": 1,
+  "conflict_message": true
+}
