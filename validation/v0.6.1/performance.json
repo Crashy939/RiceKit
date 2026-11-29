@@ -1,0 +1,24 @@
+{
+  "cli_binary_bytes": 5843064,
+  "gui_binary_bytes": 4189472,
+  "cli_startup_ms": {
+    "samples": 40,
+    "median": 3.31,
+    "min": 2.52,
+    "max": 4.43
+  },
+  "gui_time_to_visible_ms_xvfb": 299,
+  "gui_warm_start_ms_xvfb": 234,
+  "idle_rss_kb_xvfb": 972,
+  "idle_pss_kb_xvfb": 206525,
+  "peak_rss_hwm_kb_xvfb": 338400,
+  "idle_cpu_ticks_over_3s": 0,
+  "rss_before_after_100_navigations_kb": [
+    284360,
+    286620
+  ],
+  "thumbnail_memory_cache": "not implemented (previews loaded lazily, no cache)",
+  "thumbnail_disk_cache": "not implemented",
+  "search_1000_rices": "not measured (no GUI virtualized list for synthetic 1000 entries)",
+  "note": "All GUI figures are from Xvfb/X11, not a real Wayland desktop."
+}

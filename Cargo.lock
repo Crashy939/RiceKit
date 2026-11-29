@@ -1154,7 +1154,7 @@ dependencies = [
 
 [[package]]
 name = "ricekit"
-version = "0.5.0"
+version = "0.6.1"
 dependencies = [
  "clap",
  "directories",
@@ -1178,7 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "ricekit-gui"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "async-channel",
  "gdk4",
@@ -1187,6 +1187,7 @@ dependencies = [
  "gtk4",
  "ricekit",
  "serde",
+ "tempfile",
  "toml 0.8.23",
  "tracing",
 ]

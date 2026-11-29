@@ -5,20 +5,20 @@
 .idea/
 .vscode/
 
-# Sandboxes y evidencias volátiles (los informes sanitizados se conservan)
+# Sandboxes and volatile evidence (sanitized reports are kept)
 /validation/**/sandbox/
 /validation/**/gui-env/
+/validation/**/mem-env/
+/validation/**/perf-env/
 /validation/**/sandboxes/
 /validation/**/stress/
 /validation/**/interrupt/
 /validation/**/interrupt-*/
 /validation/**/scale/
-/validation/**/sandbox/
-/validation/**/gui-env/
 /tmp/
 *.tmp
 
-# Bloqueos, PID y credenciales
+# Locks, PID files and credentials
 ricekit.lock
 *.pid
 *.pem
@@ -27,6 +27,6 @@ ricekit.lock
 !examples/remote-repository/*.pub
 !examples/remote-repository/*.sig
 
-# Respaldos personales y estado local
+# Personal backups and local state
 *.bak
 *.backup

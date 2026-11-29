@@ -1,0 +1,65 @@
+{
+  "import_tokyo-night": true,
+  "import_nord-frost": true,
+  "catalog_sync": true,
+  "overview": {
+    "visible_ms": "300",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "library": {
+    "visible_ms": "245",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "discover": {
+    "visible_ms": "242",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "rotation": {
+    "visible_ms": "243",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "dependencies": {
+    "visible_ms": "249",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "repositories": {
+    "visible_ms": "250",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "trust": {
+    "visible_ms": "247",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "history": {
+    "visible_ms": "241",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "backups": {
+    "visible_ms": "247",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "diagnostics": {
+    "visible_ms": "253",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "settings": {
+    "visible_ms": "243",
+    "quit": "QUIT_OK",
+    "screenshot": true
+  },
+  "overview_light": [
+    "QUIT_OK",
+    "253"
+  ],
+  "ctrl_q_quit": true
+}

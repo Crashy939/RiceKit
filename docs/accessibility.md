@@ -13,7 +13,12 @@ RiceKit uses standard GTK4 accessibility infrastructure:
 Rices are never identified by preview image alone; names, versions and state
 labels are always present.
 
-Suggested shortcuts: Ctrl+F search, Ctrl+O import, Ctrl+R refresh,
-Ctrl+, settings, Ctrl+Q quit, Escape closes safe dialogs.
+Ctrl+Q is bound and was exercised under Xvfb. Ctrl+F (search), Ctrl+O
+(import), Ctrl+R (refresh) and Ctrl+, (settings) are documented planned
+shortcuts but are **not** bound in v0.6.1. Escape closes GTK dialogs where the
+widget supports it.
+
+Real screen-reader verification and display-scaling tests were not executed;
+see `validation/v0.6.1/accessibility-report.md`.
 
 Accessibility does not depend on remote assets or network access.

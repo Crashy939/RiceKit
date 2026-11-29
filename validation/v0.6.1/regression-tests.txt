@@ -1,0 +1,27 @@
+REGRESSION VERIFICATION — v0.6.1
+
+Commands executed on the final source revision:
+  cargo fmt --all -- --check                                  PASS
+  cargo clippy --workspace --all-targets --all-features -- -D warnings   PASS
+  cargo test --workspace --locked                             PASS
+  cargo check --workspace --locked                            PASS
+  cargo build --workspace --release --locked                  PASS
+
+Automated tests:
+  Previous engine tests (v0.6.0 baseline): 132
+  New GUI presentation-model tests: 3
+  Total: 135 passed, 0 failed
+
+The new tests are in crates/ricekit-gui/src/lib.rs:
+  preview_rejects_unsupported_and_oversized_files
+  metadata_is_rendered_as_inert_plain_text
+  metadata_length_is_bounded
+
+Independent CLI build: PASS. `ricectl` links no GTK library; the GUI is a
+separate workspace package. Ordinary release builds keep `real-install` and
+`unattended-rotation` disabled. No test was removed to obtain a passing result.
+
+Independent GTK link check:
+  ldd target/release/ricectl   -> no GTK/GLib libraries
+  ldd target/release/ricekit   -> libgtk-4, libglib-2.0, gdk-pixbuf present
+  cargo build --release --locked -p ricekit -> PASS

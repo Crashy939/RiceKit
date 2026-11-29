@@ -38,3 +38,23 @@ build capability in distribution builds.
 | TD-022 | Repository key rotation | MEDIUM | NOT IMPLEMENTED | design + test repo | rotation/revocation verified | v0.7.0+ |
 
 The GTK interface does not resolve these engine limitations.
+
+## v0.6.1 updates
+
+| ID | Item | Severity | Status | Environment | Resolution | Target |
+| --- | --- | --- | --- | --- | --- | --- |
+| TD-023 | Disposable Arch/Hyprland VM | CRITICAL | SKIPPED | VM with snapshot | provisioned desktop and test user | v0.7.0 |
+| TD-024 | GUI-driven real apply/rollback | CRITICAL | SKIPPED | disposable desktop | VAL-001 sequence with screenshots | v0.7.0 |
+| TD-025 | Invalid config recovery in compositor | CRITICAL | SKIPPED | disposable desktop | VAL-002 sequence | v0.7.0 |
+| TD-026 | Managed component lifecycle | HIGH | SKIPPED | disposable desktop | VAL-003 sequence | v0.7.0 |
+| TD-027 | Real systemd timer execution | HIGH | SKIPPED | disposable user session | VAL-004 sequence | v0.7.0 |
+| TD-028 | Real Pacman installation | HIGH | SKIPPED | authorized disposable Arch VM | VAL-005 sequence | v0.7.0 |
+| TD-029 | TLS / ENOSPC / TOCTOU checks | HIGH | SKIPPED | fault-injection resources | VAL-006 checks | v0.7.0 |
+| TD-030 | Automated license scan and cargo audit | MEDIUM | SKIPPED | tooling installed | clean reports or documented exceptions | v0.7.0 |
+| TD-031 | Decoded image limits and bounded caches | HIGH | NOT IMPLEMENTED | sandboxed decoder (e.g. Glycin) | all limits in docs/preview-security.md | v0.7.0 |
+| TD-032 | GUI widget interaction tests | MEDIUM | PARTIAL | isolated Xvfb | widget-level tests for GUI-TEST-003..021 | v0.7.0 |
+| TD-033 | Keyboard shortcuts beyond Ctrl+Q | LOW | NOT_IMPLEMENTED | GTK accelerators | bind Ctrl+F/O/R/, and Escape | v0.7.0 |
+| TD-034 | GUI memory goal (<80 MB PSS) | MEDIUM | FAIL | Xvfb software rendering | measure on real Wayland; reduce footprint | v0.7.0 |
+
+The capability gates for privileged installation and unattended rotation are
+unchanged and remain the release boundary for those features.

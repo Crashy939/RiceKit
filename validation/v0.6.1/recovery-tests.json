@@ -1,0 +1,17 @@
+{
+  "status": "SKIPPED",
+  "reason": "VAL-002 requires the disposable Hyprland desktop; no invalid compositor configuration was applied",
+  "invalid_lua_syntax": "SKIPPED",
+  "invalid_compositor_configuration": "SKIPPED",
+  "missing_included_files": "SKIPPED",
+  "unsupported_options": "SKIPPED",
+  "failed_component_startup": "SKIPPED",
+  "failed_component_reload": "SKIPPED",
+  "error_detection": "engine-level only (existing automated tests)",
+  "automatic_rollback": "SKIPPED",
+  "original_files_restored": null,
+  "original_permissions_restored": null,
+  "compositor_preserved": null,
+  "recovery_required_status": "GUI banner implemented; not triggered in isolated test",
+  "primary_compositor_terminated": false
+}

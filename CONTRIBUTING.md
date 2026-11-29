@@ -16,6 +16,11 @@ be written in clear technical English:
 - Validation reports and final summaries
 - Issue templates, pull request templates and commit messages
 
+When changing the GUI, add or update headless presentation-model tests for any
+new handling of untrusted package data, and record GUI evidence in the relevant
+`validation/<version>/` directory. Do not describe a control as functional if
+only its visual presence was checked.
+
 Do not translate third-party rice names, descriptions, user-provided content,
 files inside imported packages, raw output from external tools, or historical
 Git commits. Do not introduce localization frameworks in this version.

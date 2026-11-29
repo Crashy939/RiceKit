@@ -1,0 +1,15 @@
+{
+  "status": "SKIPPED",
+  "reason": "VAL-004 requires a disposable user manager and graphical session; none was prepared",
+  "unit_installation": "SKIPPED",
+  "unit_syntax_validation": "SKIPPED",
+  "timer_activation": "SKIPPED",
+  "oneshot_execution": "SKIPPED",
+  "timer_status": "unavailable-in-this-build (rotation doctor --json)",
+  "timer_disable": "SKIPPED",
+  "unit_removal": "SKIPPED",
+  "circuit_breaker": "SKIPPED",
+  "permanent_daemon": false,
+  "root_privileges_used": false,
+  "unattended_capability_enabled": false
+}
