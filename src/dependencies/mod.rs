@@ -18,6 +18,12 @@ use backends::mock::MockBackend;
 use backends::{pacman::PacmanBackend, BackendKind, PackageManager};
 use policy::DependencyConfig;
 
+/// Manual command shown when privileged installation is unavailable.
+pub fn manual_hint(plan: &backends::InstallationPlan) -> String {
+    let names: Vec<_> = plan.packages.iter().map(|p| p.name.as_str()).collect();
+    format!("sudo /usr/bin/pacman -S --needed -- {}", names.join(" "))
+}
+
 #[derive(Debug, Clone)]
 pub struct Dependencies {
     paths: RicekitPaths,

@@ -1,0 +1,9 @@
+{
+  "explicit_confirmation_required": true,
+  "approval_shows_hash_source_dependencies_components": true,
+  "no_automatic_approval_after_import": true,
+  "hash_change_invalidates_approval": true,
+  "revoke_blocks_rotation": true,
+  "newer_version_not_auto_approved": true,
+  "remote_signature_is_not_approval": true
+}

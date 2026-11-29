@@ -1,50 +1,29 @@
-# Formato de paquete remoto (v0.3.0)
+# Remote package format
 
-Formato inicial: `tar.zst`, un único rice por archivo.
+Format: `tar.zst`, exactly one rice per archive.
 
-## Contenido esperado
+Expected root entries:
 
 ```
 rice.toml
-README.md          (opcional)
-preview.webp       (opcional)
-dotfiles/          (requerido por el manifiesto)
-wallpapers/        (opcional)
+README.md (optional)
+preview.webp (optional)
+dotfiles/
+wallpapers/ (optional)
 ```
 
-No se permite un directorio raíz contenedor adicional: los archivos deben
-estar directamente en la raíz del archivo tar.
+No extra container directory is allowed.
 
-## Prohibido
+Forbidden: personal backups, RiceKit internal state, private keys, symlinks,
+hard links, block/character devices, FIFOs, sockets, setuid/setgid/sticky bits.
+Ownership and extended attributes from the archive are ignored.
 
-- Respaldos personales, estado interno de RiceKit, claves privadas.
-- Enlaces simbólicos, enlaces duros, dispositivos, FIFOs, sockets.
-- Bits setuid/setgid/sticky.
-- Rutas absolutas, `..`, separadores `\`, rutas duplicadas.
-- Propietarios y metadatos extendidos del archivo: se ignoran.
+Limits: manifest 1 MiB, compressed archive 512 MiB, uncompressed total 1 GiB,
+files 20000, depth 32.
 
-## Límites
+Extraction uses a controlled staging directory and validates every entry
+before writing. Extracted files use mode 0600, directories 0755.
 
-| Recurso | Límite |
-| --- | --- |
-| Manifiesto | 1 MiB |
-| Archivo comprimido | 512 MiB |
-| Contenido descomprimido | 1 GiB |
-| Archivos por paquete | 20000 |
-| Profundidad | 32 niveles |
-| Entradas por catálogo | 10000 |
-| Catálogo | 16 MiB |
-| Redirecciones HTTP | 3 |
-
-La extracción se realiza en un directorio de stagingcontrolado, con
-validación de cada entrada antes de escribir. Los permisos de archivos
-extraídos son `0600` y de directorios `0755`.
-
-## Herramientas
-
-```
-ricectl pack ./tokyo-night ./tokyo-night-1.0.0.tar.zst
-ricectl repo build ./packages/ ./output/
-```
-
-La firma y generación de claves se delegan a herramientas externas.
+Tools: `ricectl pack <source> <destination>` and
+`ricectl repo build <packages> <output>`. Signing is delegated to external
+tools.

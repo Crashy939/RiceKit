@@ -1,0 +1,6 @@
+REGRESSION TESTS — v0.5.0
+Previous: 114; new: 18; total: 132; passed: 132; failed: 0.
+Commands: cargo check --locked, cargo test --locked, cargo build --release --locked,
+cargo clippy --all-targets --all-features -- -D warnings, cargo fmt --all -- --check,
+cargo check --all-features --all-targets, cargo build --release --features
+unattended-rotation,real-install --locked.

@@ -1,0 +1,10 @@
+{
+  "generated_units_validated": 2,
+  "real_timer_executed": false,
+  "real_oneshot_executed": false,
+  "install_gated_by_build_feature": true,
+  "ordinary_build_rejects_scheduled_run": true,
+  "no_sudo_used": true,
+  "unrelated_units_untouched": true,
+  "persistent_processes": 0
+}

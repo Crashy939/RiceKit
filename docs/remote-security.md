@@ -1,44 +1,35 @@
-# Seguridad remota (v0.3.0)
+# Remote security
 
-## Transporte
+## Transport
 
-- HTTPS obligatorio. TLS con validación de certificados; nunca se desactiva.
-- Solo se permiten excepciones HTTP para `127.0.0.1`/`localhost` en builds
-  de depuración mediante `RICEKIT_TEST_ALLOW_HTTP=1`.
-- Se rechazan URLs con credenciales integradas, esquemas no HTTPS,
-  redirecciones a HTTP o a otro origen, y fragmentos.
-- Timeouts de conexión y lectura; máximo 3 redirecciones.
-- Descarga progresiva con hash incremental; el archivo completo nunca se
-  carga en memoria.
+HTTPS is mandatory. TLS certificate validation is enabled and is never
+disabled. Embedded credentials, unsupported schemes, fragments and redirects to
+HTTP or another origin are rejected. Connection and read timeouts apply, with
+at most three redirects. Downloads stream to disk with incremental hashing.
 
-## Integridad
+Localhost HTTP is allowed only in debug builds via `RICEKIT_TEST_ALLOW_HTTP=1`.
 
-- La firma Ed25519 cubre los bytes exactos del catálogo.
-- El hash SHA-256 del archivo descargado se compara con el catálogo firmado
-  antes de cualquier extracción.
-- El paquete extraído se valida con el validador de manifiestos existente y
-  se comprueba que ID y versión coinciden con la entrada del catálogo.
-- El módulo remoto delega la importación a la biblioteca local; no aplica
-  rices ni modifica el escritorio.
+## Integrity
 
-## Extracción
+Catalog signatures cover exact bytes. Downloaded archive hashes are compared
+to the signed catalog before extraction. Extracted manifests are validated and
+their id and version must match the catalog entry. The remote module delegates
+import to the library and never applies a rice.
 
-Cada entrada tar se valida antes de escribir: rutas relativas seguras, sin
-enlaces, dispositivos, FIFOs ni bits especiales. Se limitan tamaño,
-descomprimido total, número de archivos y profundidad. No se restauran
-propietarios ni atributos del archivo.
+## Archive validation
 
-## Concurrencia y bloqueos
+Every tar entry is checked before writing: relative safe paths, no links,
+devices, FIFOs or special bits. Entry count, file size, uncompressed total and
+depth are bounded. Archive ownership and attributes are not restored.
 
-Orden global: biblioteca -> estado -> configuración. Las transferencias de
-red se realizan sin mantener bloqueos de escritorio; estos se adquieren solo
-para publicar el catálogo, importar y registrar procedencia. Las condiciones
-de confianza se reevalúan antes de importar.
+## Locking and concurrency
 
-## Limitaciones
+Lock order is library -> state -> config. Network operations do not hold
+engine locks; locks are acquired only for publication, import and provenance.
+Trust is revalidated before import.
 
-- No es un sistema completo tipo TUF: no hay rotación de claves,
-  delegación, hashed bins ni revocación criptográfica distribuida.
-- Dependencia del reloj local para expiración.
-- Una clave válida no garantiza que el contenido sea confiable.
-- Las verificaciones gráficas y de seguridad heredadas siguen pendientes.
+## Limitations
+
+This is not a complete TUF-like update system. There is no key rotation,
+delegation or distributed revocation. Expiration relies on the local clock.
+A valid signature and hash are integrity checks, not safety guarantees.

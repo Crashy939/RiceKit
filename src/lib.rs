@@ -12,6 +12,7 @@ pub mod error;
 pub mod library;
 pub mod manifest;
 pub mod remote;
+pub mod rotation;
 pub mod system;
 
 pub use error::{Result, RiceKitError};

@@ -1,35 +1,24 @@
-# Backends de gestores de paquetes
+# Package manager backends
 
-## Interfaz
-
-`dependencies::backends::PackageManager` expone:
-
-- `name`
-- `is_available`
-- `installed_packages`
-- `resolve`
-- `plan_install`
-- `verify`
-- `install` (solo tras política y autorización)
-
-La interfaz permite añadir futuros gestores sin modificar la CLI ni el motor.
+The `dependencies::backends::PackageManager` trait provides `name`,
+`is_available`, `installed_packages`, `resolve`, `plan_install`, `verify` and
+`install`. Future managers can be added without changing the CLI or engine.
 
 ## Pacman
 
-- Consulta única `pacman -Q` para el inventario.
-- `pacman -Si` para disponibilidad, repositorio y tamaños.
-- Instalación: `/usr/bin/sudo /usr/bin/pacman -S --needed -- <paquetes>`.
-- Sin `--noconfirm`, sin `-Sy`, sin shell, sin `-E`.
-- Entrada estándar heredada para que sudo y Pacman gestionen sus propias
-  autenticación y confirmación.
-- Bloqueo si existe `/var/lib/pacman/db.lck`.
-- Política de repositorios: solo core/extra/multilib/testing/community y
-  firma obligatoria.
+- One `pacman -Q` call for the installed-package inventory.
+- `pacman -Si` for availability, repository and sizes.
+- Install: `/usr/bin/sudo /usr/bin/pacman -S --needed -- <packages>`.
+- No `--noconfirm`, `-Sy`, shell or `-E`. Stdin is inherited so sudo and
+  Pacman handle their own authentication and confirmation.
+- Installation is blocked when `/var/lib/pacman/db.lck` exists.
+- Only official repositories (core, extra, multilib, testing, community) and
+  mandatory signatures are accepted.
 
-## Backend simulado
+## Test backend
 
-Existe **únicamente en compilaciones de depuración** y se activa con
-`RICEKIT_TEST_DEPS_BACKEND=mock` y `RICEKIT_TEST_DEPS_FIXTURE=<archivo>`.
-El binario release no contiene este backend ni sus variables de control.
+A mock backend exists only in debug builds and only when
+`RICEKIT_TEST_DEPS_BACKEND=mock` and `RICEKIT_TEST_DEPS_FIXTURE` are set. The
+release binary contains no mock backend and no test environment switches.
 
-No se implementan Apt, DNF, Zypper, Nix, Flatpak, AUR ni Yay/Paru.
+No Apt, DNF, Zypper, Nix, Flatpak, AUR, Yay or Paru backend is implemented.

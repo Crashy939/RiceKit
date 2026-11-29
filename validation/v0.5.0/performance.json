@@ -1,0 +1,23 @@
+{
+  "binary_bytes": 5843320,
+  "startup": {
+    "median": 2.01,
+    "min": 1.75,
+    "max": 2.03
+  },
+  "collection_list": {
+    "median": 1.85,
+    "min": 1.75,
+    "max": 2.28
+  },
+  "rotation_status": {
+    "median": 2.53,
+    "min": 2.26,
+    "max": 3.69
+  },
+  "deps_check": {
+    "median": 95.03,
+    "min": 89.47,
+    "max": 119.5
+  }
+}

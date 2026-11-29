@@ -1,0 +1,46 @@
+{
+  "approval": {
+    "approve_a": 0,
+    "approve_b": 0,
+    "approvals_json": true
+  },
+  "collection": {
+    "create": 0,
+    "add_a": 0,
+    "add_b": 0,
+    "list_json": true,
+    "info": true
+  },
+  "status": {
+    "exit": 0,
+    "json": true
+  },
+  "doctor": {
+    "exit": 0,
+    "unavailable_in_build": true
+  },
+  "dry_run": {
+    "exit": 0,
+    "selected": true
+  },
+  "dry_run_pure": true,
+  "next": {
+    "exit": 0,
+    "applied": true
+  },
+  "history": {
+    "exit": 0,
+    "success": true
+  },
+  "recover": {
+    "exit": 0
+  },
+  "scheduled_gate": {
+    "exit": 1,
+    "blocked": true
+  },
+  "unapproved": {
+    "revoke": 0,
+    "next_after_revoke": 1
+  }
+}

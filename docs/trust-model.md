@@ -1,32 +1,21 @@
-# Modelo de confianza (v0.3.0)
+# Trust model
 
-RiceKit **no confía automáticamente** en un repositorio añadido ni en una clave
-obtenida del mismo servidor. La confianza es explícita, local y por repositorio.
+RiceKit never trusts a repository automatically. Adding a repository performs
+no network request and grants no trust. A key obtained from the same server is
+not trusted.
 
-## Estados
+States: UNTRUSTED, TRUSTED_KEY, VERIFIED, INVALID_SIGNATURE, UNKNOWN_KEY,
+EXPIRED, REVOKED.
 
-| Estado | Significado |
-| --- | --- |
-| `UNTRUSTED` | No hay clave autorizada para el repositorio. |
-| `TRUSTED_KEY` | El usuario autorizó una clave pública local. |
-| `VERIFIED` | El catálogo fue firmado correctamente por esa clave y pasó las comprobaciones de secuencia y expiración. |
-| `INVALID_SIGNATURE` | La firma no coincide con los bytes del catálogo. |
-| `UNKNOWN_KEY` | La firma usa una clave no autorizada. |
-| `EXPIRED` | El catálogo superó `expires_at`. |
-| `REVOKED` | La clave o el repositorio fue deshabilitado localmente. |
+Rules:
 
-## Reglas
+- `ricectl trust add` shows the fingerprint and asks for confirmation.
+- Keys are scoped to one repository.
+- `repo sync` verifies the signature before accepting a catalog.
+- An invalid catalog never replaces the last verified one.
+- Lower sequences and same-sequence content changes are rejected.
+- Revocation prevents future verification; previously imported packages keep
+  their historical provenance but are not presented as currently authorized.
 
-- `ricectl repo add` no descarga nada y deja el repositorio sin confianza.
-- `ricectl trust add` muestra el fingerprint y pide confirmación.
-- Una clave autorizada para un repositorio no sirve para otro.
-- `ricectl repo sync` verifica la firma antes de usar el catálogo.
-- Un catálogo inválido no sustituye al último catálogo verificado.
-- Un catálogo con secuencia menor se rechaza (protección contra downgrade).
-- Una revocación de clave impide futuras verificaciones; los paquetes ya
-  importados conservan su procedencia histórica, pero no se presentan como
-  autorización vigente.
-
-Una firma válida significa únicamente que el catálogo fue publicado por
-quien controla esa clave. **No** significa que el contenido del rice sea
-seguro ni que no ejecute código mediante la configuración de una aplicación.
+A valid signature proves only who published the catalog. It does not mean the
+rice is safe or free of executable configuration.
