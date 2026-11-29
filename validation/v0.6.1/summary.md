@@ -5,7 +5,7 @@ GUI COMPLETION & DESKTOP VALIDATION REPORT
 GENERAL INFORMATION
 
 Version: 0.6.1
-Commit: to be recorded in revision.txt after the final commit
+Commit: 13f086474c6d326d15268b6d2987fadb539183de
 Git tag: v0.6.1 (created after validation)
 Date: 2026-11-29
 Operating system: Arch Linux, kernel 7.3.6-zen1-1-zen
