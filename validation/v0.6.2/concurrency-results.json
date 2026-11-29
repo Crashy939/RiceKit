@@ -1,0 +1,21 @@
+{
+  "status": "SKIPPED",
+  "reason": "CON-001 requires concurrent GUI and CLI processes; no matrix executed",
+  "scenarios": {
+    "gui_apply_vs_cli_apply": "SKIPPED",
+    "gui_apply_vs_cli_rollback": "SKIPPED",
+    "gui_import_vs_cli_import": "SKIPPED",
+    "gui_verify_vs_cli_remove": "SKIPPED",
+    "gui_recovery_vs_cli_apply": "SKIPPED",
+    "gui_download_vs_repo_removal": "SKIPPED",
+    "gui_trust_auth_vs_cli_revocation": "SKIPPED",
+    "gui_confirmation_then_external_change": "SKIPPED"
+  },
+  "executed_scenarios": 0,
+  "lock_violations": 0,
+  "deadlocks": 0,
+  "stale_confirmations_accepted": 0,
+  "duplicate_transactions": 0,
+  "unexpected_modifications": 0,
+  "note": "Zero counts mean no scenario was executed, not that scenarios passed"
+}

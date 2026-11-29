@@ -1,0 +1,15 @@
+{
+  "status": "SKIPPED",
+  "reason": "no controlled TLS certificates or HTTPS test repositories were prepared",
+  "public_ca_success": "SKIPPED",
+  "untrusted_certificate_rejection": "SKIPPED",
+  "expired_certificate_rejection": "SKIPPED",
+  "hostname_mismatch_rejection": "SKIPPED",
+  "unauthorized_redirect_rejection": "SKIPPED",
+  "truncated_download": "SKIPPED",
+  "download_size_limit": "SKIPPED",
+  "invalid_archive_hash": "SKIPPED",
+  "network_isolation_for_local_operations": "SKIPPED",
+  "tls_verification_disabled": false,
+  "debug_only_http_fixtures_used_in_v0.6.1": true
+}

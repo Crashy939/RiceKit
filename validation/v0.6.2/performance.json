@@ -1,0 +1,27 @@
+{
+  "environment": "inherited v0.6.1 measurements under Xvfb; no real Wayland measurement performed",
+  "real_wayland_measurements": "SKIPPED (ENV-001 blocker)",
+  "cli_binary_bytes": 5843064,
+  "gui_binary_bytes": 4189472,
+  "cli_startup_ms_median": 3.31,
+  "gui_cold_start_ms_xvfb": 299,
+  "gui_warm_start_ms_xvfb": 234,
+  "idle_rss_kb_xvfb": 332772,
+  "idle_pss_kb_xvfb": 159201,
+  "peak_rss_hwm_kb_xvfb": 332772,
+  "idle_cpu_ticks_over_3s": 0,
+  "rss_growth_after_100_navigations_kb": 128,
+  "libraries_tested": [
+    1,
+    2
+  ],
+  "libraries_not_tested": [
+    10,
+    100,
+    1000
+  ],
+  "thumbnail_cache_size": "not implemented",
+  "search_latency": "not measured",
+  "time_to_usable_interface": "not separately measured",
+  "optimizations_applied_in_v0.6.2": "none (no code changes; blocked release candidate)"
+}

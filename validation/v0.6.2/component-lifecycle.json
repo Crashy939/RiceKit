@@ -1,0 +1,15 @@
+{
+  "status": "SKIPPED",
+  "reason": "DESKTOP-003 requires real managed processes in the disposable desktop",
+  "waybar_start": "SKIPPED",
+  "waybar_shutdown": "SKIPPED",
+  "hyprpaper_activation": "SKIPPED",
+  "obsolete_service_removal": "SKIPPED",
+  "externally_managed_detection": "SKIPPED",
+  "duplicate_process_prevention": "SKIPPED",
+  "process_identity_verification": "SKIPPED",
+  "pid_reuse_protection": "SKIPPED",
+  "unmanaged_process_preservation": "SKIPPED",
+  "kitty_session_preservation": "SKIPPED",
+  "restored_state_after_rollback": "SKIPPED"
+}

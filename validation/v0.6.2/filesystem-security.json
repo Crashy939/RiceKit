@@ -1,0 +1,15 @@
+{
+  "status": "SKIPPED",
+  "reason": "SEC-001 requires isolated filesystems and fault injection; no unprivileged ENOSPC mechanism was available",
+  "enospc_backup": "SKIPPED",
+  "enospc_application": "SKIPPED",
+  "enospc_recovery": "SKIPPED",
+  "enospc_download": "SKIPPED",
+  "symlink_substitution": "SKIPPED",
+  "directory_substitution": "SKIPPED",
+  "hard_links": "SKIPPED",
+  "source_modification": "SKIPPED",
+  "destination_modification": "SKIPPED",
+  "openat2_evaluation": "SKIPPED",
+  "host_filesystem_filled": false
+}

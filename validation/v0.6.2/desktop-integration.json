@@ -1,0 +1,14 @@
+{
+  "status": "SKIPPED",
+  "environment": "no disposable Arch/Hyprland desktop prepared",
+  "real_wayland_session_for_tests": false,
+  "gui_driven_applications": 0,
+  "gui_driven_rollbacks": 0,
+  "original_file_hashes_recorded": false,
+  "original_permissions_recorded": false,
+  "compositor_values_verified": 0,
+  "unmanaged_processes_affected": 0,
+  "compositor_terminated": false,
+  "before_after_screenshots": 0,
+  "primary_desktop_modified": false
+}
