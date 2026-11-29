@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Secure remote package download and import (REMOTE-018/019/024/026).
 
 use std::fs;

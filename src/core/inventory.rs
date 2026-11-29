@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent inventory of managed files (FIX-004).
 
 use std::collections::BTreeMap;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Hyprpaper adapter: persistent visual resource.
 
 use std::path::Path;

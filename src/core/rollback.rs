@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Complete rollback: files, metadata, inventory, state and components.
 
 use std::collections::BTreeMap;

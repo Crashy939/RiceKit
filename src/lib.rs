@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! RiceKit core library.
 //!
 //! `ricectl` is only a thin presentation layer: every rule (manifest parsing,

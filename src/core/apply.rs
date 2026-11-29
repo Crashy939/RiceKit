@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Operation planning and application engine (FIX-001..007).
 
 use std::collections::BTreeMap;

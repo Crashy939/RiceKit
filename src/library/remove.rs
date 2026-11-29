@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Safe package removal from the local library (LIB-014).
 
 use std::fs;

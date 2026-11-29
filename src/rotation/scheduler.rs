@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Schedule evaluation without a permanent daemon (ROT-010/020).
 
 use crate::error::Result;

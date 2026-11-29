@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Remote cache inspection and cleaning (REMOTE-028).
 
 use std::fs;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Candidate eligibility engine (ROT-014/026/027).
 
 use serde::Serialize;

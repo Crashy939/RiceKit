@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Named collections of pinned local packages (ROT-004/005).
 
 use std::collections::BTreeMap;

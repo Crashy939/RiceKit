@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Backup creation, listing and restoration.
 //!
 //! A backup stores both the files that existed before an apply and the full

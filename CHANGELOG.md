@@ -2,6 +2,14 @@
 
 All project-authored text uses English.
 
+## [0.6.0] — 2026-11-30 — Native GUI
+
+- License migrated from MIT to GPL-3.0-or-later; official GPLv3 text added,
+  metadata, README and contribution policy updated, SPDX headers added.
+- Added a native GTK4 graphical application sharing the existing engine.
+- CLI remains independently buildable without GTK4.
+- Project-authored content remains English.
+
 ## [0.5.0] — 2026-11-30 — Rice Rotation
 
 - Added the `rotation` module: collections, version/content pinning, explicit

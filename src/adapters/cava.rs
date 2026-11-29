@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Cava adapter: optional visualizer, on demand by default.
 
 use super::{Adapter, AdapterCapabilities, ComponentKind};

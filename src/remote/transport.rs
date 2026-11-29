@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! HTTPS transport with streaming downloads and strict URL policy (REMOTE-008).
 
 use std::fs::File;

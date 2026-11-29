@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! `ricectl` binary: a thin presentation layer over the RiceKit engine.
 
 use std::fs::File;

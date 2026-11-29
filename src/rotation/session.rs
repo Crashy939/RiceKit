@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Graphical session assessment for rotation safety (ROT-013).
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

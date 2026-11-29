@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Manifest validation, compatibility checks and dependency checks.
 //!
 //! Validation never writes anything. Hard violations (path traversal,

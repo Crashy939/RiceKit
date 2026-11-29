@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Process and command helpers.
 //!
 //! Commands are always spawned with an explicit program and argument list;

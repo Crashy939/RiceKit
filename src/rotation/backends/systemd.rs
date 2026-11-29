@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! User-level systemd timer backend (ROT-011).
 
 use std::fs;

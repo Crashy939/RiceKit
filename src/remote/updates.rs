@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Available remote updates (REMOTE-023).
 
 use serde::Serialize;

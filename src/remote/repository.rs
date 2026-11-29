@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Local repository registry (REMOTE-004/005).
 
 use std::fs;

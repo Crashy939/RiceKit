@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Remote package resolution and cached-catalog search (REMOTE-015/016/022).
 
 use std::fs;

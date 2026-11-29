@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Local rice library (v0.2.0).
 //!
 //! The library only stores, resolves and verifies packages. Applying a rice

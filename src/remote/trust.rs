@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Explicit trust store (REMOTE-009/010).
 
 use std::fs;

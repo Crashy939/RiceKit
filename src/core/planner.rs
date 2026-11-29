@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Central operation planner shared by apply, dry-run, rollback and recovery.
 //!
 //! The plan presented to the user is the exact plan executed by the engine

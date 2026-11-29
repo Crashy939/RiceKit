@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Manifest subsystem: schema, parser and validator.
 
 pub mod parser;

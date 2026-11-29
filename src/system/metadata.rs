@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Filesystem metadata capture and restoration (FIX-003).
 //!
 //! Only permission bits and modification times are restored. Ownership is

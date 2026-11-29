@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Lightweight semantic version handling (LIB-007).
 //!
 //! Implements the subset needed by RiceKit: MAJOR.MINOR.PATCH with an optional

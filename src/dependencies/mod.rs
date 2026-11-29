@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Dependency management layer (v0.4.0).
 //!
 //! RiceKit coordinates the system package manager; it never replaces it.

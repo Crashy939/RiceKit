@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation history with bounded retention (ROT-021).
 
 use std::fs;

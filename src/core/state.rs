@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent confirmed state and safe schema migration (FIX-002, FIX-004).
 
 use std::collections::BTreeMap;

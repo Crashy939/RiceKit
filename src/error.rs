@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Error types used across RiceKit.
 //!
 //! All fallible operations return [`Result<T>`], which is an alias for

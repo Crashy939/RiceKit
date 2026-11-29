@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation recovery after interruptions (ROT-023).
 
 use crate::core::transaction as core_tx;

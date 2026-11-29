@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Kitty adapter: interactive terminal, never closed automatically.
 
 use super::{Adapter, AdapterCapabilities, ComponentKind};

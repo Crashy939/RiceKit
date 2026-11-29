@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! v0.2.0 local library regression tests.
 
 use std::fs;

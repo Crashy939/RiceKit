@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation module (v0.5.0): collections, approvals, scheduling and execution.
 
 pub mod approval;

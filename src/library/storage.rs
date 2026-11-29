@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Physical storage layout for the local library (LIB-002).
 
 use std::fs;

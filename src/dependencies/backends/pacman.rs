@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Pacman backend: coordination only, never a replacement for Pacman (DEP-009).
 
 use std::fs;

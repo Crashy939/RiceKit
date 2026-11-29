@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Exclusive, process-wide resource locking (FIX-001, VERIFY-006).
 //!
 //! Two advisory `flock(2)` locks are held: one on the state directory and one

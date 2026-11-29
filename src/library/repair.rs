@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Library consistency checks and conservative repair (LIB-020).
 
 use std::fs;

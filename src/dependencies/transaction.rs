@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent dependency-operation records (DEP-017).
 
 use std::fs;
