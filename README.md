@@ -3,14 +3,15 @@
 **CLI-first, ligero y reversible:** gestor de personalizaciones de escritorio
 Linux (`rices`) basado en manifiestos TOML y dotfiles.
 
-La versión 0.3.0 añade repositorios remotos descentralizados con catálogos
-firmados, confianza explícita, HTTPS, descarga segura de `tar.zst`, control
-de versiones y procedencia. La biblioteca local y el motor transaccional se
-reutilizan sin reescribirlos. Sin repositorios configurados, RiceKit sigue
-siendo un gestor local completo y funciona sin Internet.
+La versión 0.4.0 añade gestión declarativa de dependencias sobre Pacman:
+consulta, resolución, planes, instalación con consentimiento explícito,
+verificación posterior, transacciones y recuperación. RiceKit coordina a
+Pacman sin reemplazarlo; la instalación privilegiada está deshabilitada por
+defecto mientras permanezcan pendientes las verificaciones críticas de
+entorno.
 
-Ver CHANGELOG.md, docs/repository-spec.md, docs/trust-model.md,
-docs/remote-security.md y validation/v0.3.0/summary.md.
+Ver CHANGELOG.md, docs/dependency-manager.md, docs/privilege-model.md y
+validation/v0.4.0/summary.md.
 
 v0.1.1 añade bloqueo exclusivo mediante `flock`, transacciones persistentes
 con recuperación, conservación de permisos y metadatos, inventario de archivos
@@ -69,6 +70,13 @@ ricectl download demo/tokyo-night@1.1.0
 ricectl updates
 ricectl cache info
 ricectl pack ./tokyo-night ./tokyo-night-1.0.0.tar.zst
+
+ricectl deps check tokyo-night
+ricectl deps plan tokyo-night
+ricectl deps install tokyo-night --dry-run
+ricectl apply tokyo-night --install-deps --dry-run
+ricectl deps history
+ricectl deps recover
 ```
 
 `ricectl apply` valida el manifiesto, comprueba compatibilidad y

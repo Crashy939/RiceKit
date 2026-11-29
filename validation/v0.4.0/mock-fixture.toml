@@ -1,0 +1,12 @@
+schema_version = 1
+
+[installed]
+hyprland = "0.57.2"
+kitty = "1.0.0"
+hyprpaper = "1.0.0"
+fastfetch = "2.0.0"
+
+[available]
+waybar = { version = "0.12.0", repository = "extra", download_size = 1048576, installed_size = 4194304 }
+rofi = { version = "1.7.5", repository = "extra", download_size = 524288, installed_size = 2097152 }
+cava = { version = "0.10.0", repository = "extra", download_size = 262144, installed_size = 1048576 }

@@ -8,7 +8,7 @@ use clap::{Parser, Subcommand};
 #[derive(Debug, Parser)]
 #[command(
     name = "ricectl",
-    version = "0.3.0",
+    version = "0.4.0",
     about = "RiceKit — declarative Linux desktop rice manager",
     long_about = None
 )]
@@ -47,6 +47,9 @@ pub enum Command {
         dry_run: bool,
         #[arg(short = 'y', long)]
         yes: bool,
+        /// Install missing required dependencies first (explicit consent).
+        #[arg(long)]
+        install_deps: bool,
     },
 
     /// Import a local rice into the library.
@@ -134,6 +137,12 @@ pub enum Command {
         include_current: bool,
     },
 
+    /// Inspect and manage rice dependencies.
+    Deps {
+        #[command(subcommand)]
+        action: DepsCommand,
+    },
+
     /// Administer remote repositories.
     Repo {
         #[command(subcommand)]
@@ -213,6 +222,50 @@ pub enum Command {
     Transactions {
         #[arg(long)]
         id: Option<String>,
+    },
+}
+
+/// Subcommands of `ricectl deps`.
+#[derive(Debug, Subcommand)]
+pub enum DepsCommand {
+    Check {
+        rice: String,
+        #[arg(long)]
+        json: bool,
+    },
+    Info {
+        rice: String,
+    },
+    List {
+        rice: String,
+    },
+    Plan {
+        rice: String,
+        #[arg(long)]
+        include_optional: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    Install {
+        rice: String,
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long)]
+        include_optional: bool,
+    },
+    Unused {
+        #[arg(long)]
+        json: bool,
+    },
+    History {
+        #[arg(long)]
+        verbose: bool,
+        #[arg(long)]
+        id: Option<String>,
+    },
+    Recover {
+        #[arg(long)]
+        dry_run: bool,
     },
 }
 

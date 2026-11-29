@@ -1,0 +1,18 @@
+{
+  "binary_bytes": 5328184,
+  "startup": {
+    "median": 1.68,
+    "min": 1.28,
+    "max": 2.0
+  },
+  "deps_check": {
+    "median": 80.38,
+    "min": 77.8,
+    "max": 86.26
+  },
+  "doctor": {
+    "median": 49.93,
+    "min": 49.51,
+    "max": 53.41
+  }
+}

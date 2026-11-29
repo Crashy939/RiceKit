@@ -1,0 +1,18 @@
+{
+  "pacman_starting": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "idempotent": true,
+    "history": 0
+  },
+  "pacman_finished": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "idempotent": true,
+    "history": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "root_execution_test": "SKIPPED - no authorized root VM",
+  "ricectl_rejects_root_in_code": true,
+  "no_setuid_binaries_created": true,
+  "no_sudoers_modification": true,
+  "no_password_reading": true,
+  "no_sudo_E": true,
+  "elevation_scope": "single /usr/bin/sudo /usr/bin/pacman -S --needed -- ...",
+  "privileged_installation_default": false,
+  "mock_backend_absent_in_release": true
+}

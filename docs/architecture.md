@@ -179,3 +179,23 @@ configuración.
 La biblioteca local sigue siendo la única fuente de verdad para los paquetes
 instalados. El rice activo se lee de `state.toml`.
 
+## Gestor de dependencias (v0.4.0)
+
+```
+CLI (deps, apply --install-deps)
+        |
+        v
+dependencies/
+    policy -> resolver -> planner -> transaction -> backend -> verifier
+                                                        |
+                                                   backends/pacman
+        |
+        v
+library/ (inventario informativo de uso de paquetes)
+```
+
+`dependencies` es una capa de coordinación: Pacman sigue siendo la fuente de
+verdad del estado del sistema. El backend simulado solo existe en debug y no
+puede sustituir al backend privilegiado en release. La elevación se limita a
+`/usr/bin/sudo /usr/bin/pacman -S --needed -- ...`, con confirmación previa.
+
