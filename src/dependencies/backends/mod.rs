@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Package manager abstraction (DEP-002).
 
 #[cfg(debug_assertions)]

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Command line definition. This module only describes user input.
 
 use std::path::PathBuf;

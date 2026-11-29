@@ -1,5 +1,9 @@
 # Contributing to RiceKit
 
+RiceKit is licensed under `GPL-3.0-or-later`. Contributions are accepted under
+the same license unless a compatible upstream license applies to a specific
+third-party component.
+
 ## Language policy
 
 English is the official language of RiceKit. All project-authored content must

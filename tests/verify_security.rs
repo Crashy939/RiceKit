@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! VERIFY-011: filesystem safety, including TOCTOU swaps (all synthetic).
 
 use std::fs;

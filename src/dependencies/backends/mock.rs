@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Test-only package backend (DEBUG BUILDS ONLY).
 //!
 //! It can never be selected by a release binary and is controlled exclusively

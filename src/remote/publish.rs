@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Minimal local publishing helpers (REMOTE-031).
 
 use std::fs::{self, File};

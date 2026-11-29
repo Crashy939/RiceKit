@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Catalog synchronization and downgrade protection (REMOTE-013/012).
 
 use sha2::{Digest, Sha256};

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Remote catalog format and validation (REMOTE-006/012).
 
 use serde::{Deserialize, Serialize};

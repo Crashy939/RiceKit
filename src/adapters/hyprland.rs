@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Hyprland compositor adapter (FIX-009).
 
 use std::fs;

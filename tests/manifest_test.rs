@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Integration tests for manifest parsing and validation.
 
 use std::path::{Path, PathBuf};

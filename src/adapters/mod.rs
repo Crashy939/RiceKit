@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Adapter registry and common component interface (FIX-008).
 
 pub mod cava;

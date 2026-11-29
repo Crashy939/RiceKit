@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Regression tests for RiceKit v0.1.1 fixes (FIX-001..010).
 
 use std::fs;

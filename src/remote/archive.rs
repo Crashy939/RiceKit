@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Safe tar.zst extraction (REMOTE-017/020/021).
 
 use std::collections::BTreeSet;

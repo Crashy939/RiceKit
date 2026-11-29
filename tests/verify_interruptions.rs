@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! VERIFY-002/003/004/005: real signals at instrumented transaction phases.
 
 use std::fs;

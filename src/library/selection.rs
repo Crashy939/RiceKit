@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Resolving rice specifications to packages (LIB-006/011/012).
 
 use std::path::{Path, PathBuf};

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Waybar adapter: persistent service with managed lifecycle (FIX-007).
 
 use crate::system::filesystem::RicekitPaths;

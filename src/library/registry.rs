@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent local library registry (LIB-003).
 
 use std::collections::BTreeSet;

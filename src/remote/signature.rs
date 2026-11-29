@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Ed25519 signature handling (REMOTE-009/011).
 
 use ed25519_dalek::{Signature, Verifier, VerifyingKey};

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Test-only instrumentation points (VERIFY-002).
 //!
 //! Hooks are compiled only in debug/test builds. The release binary has no

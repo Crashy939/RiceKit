@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persisted remote synchronization state (REMOTE-012/014).
 
 use std::collections::BTreeMap;

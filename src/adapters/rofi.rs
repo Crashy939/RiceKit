@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rofi adapter: on-demand launcher, no managed background process.
 
 use super::{Adapter, AdapterCapabilities, ComponentKind};

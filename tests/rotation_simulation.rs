@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Accelerated rotation simulation without real calendar waits.
 
 use ricekit::rotation::collection::CollectionEntry;

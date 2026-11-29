@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Package integrity with SHA-256 (LIB-013).
 
 use std::fs;

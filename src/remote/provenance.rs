@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Provenance records for packages imported from remote repositories.
 
 use std::collections::BTreeMap;

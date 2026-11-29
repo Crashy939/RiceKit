@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent transaction log and phase tracking (FIX-002).
 //!
 //! A transaction is written before any destructive step and is updated after

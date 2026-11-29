@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Dependency policy and input validation (DEP-012/013/023).
 
 use std::fs;

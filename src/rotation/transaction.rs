@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Persistent rotation transactions linked to core transactions (ROT-022).
 
 use std::fs;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Declarative schema for `rice.toml`.
 //!
 //! The schema is intentionally small and permissive: unknown component keys

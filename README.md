@@ -97,4 +97,6 @@ See `docs/technical-debt.md` for unresolved verifications.
 
 ## License
 
-MIT. See `LICENSE`.
+RiceKit is licensed under the GNU General Public License v3.0 or later
+(`GPL-3.0-or-later`). See `LICENSE`, `docs/licensing.md` and
+`THIRD_PARTY_NOTICES.md`.

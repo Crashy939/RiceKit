@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! VERIFY-010: synthetic managed-process lifecycle tests.
 //!
 //! These use a fake waybar executable in a temporary directory. They verify

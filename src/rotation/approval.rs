@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Explicit unattended-rotation approvals (ROT-006).
 
 use std::collections::BTreeMap;

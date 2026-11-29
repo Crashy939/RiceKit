@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! RiceKit engine: planning, backups, application, rollback and state.
 //!
 //! This module contains all business logic. The CLI only collects user input

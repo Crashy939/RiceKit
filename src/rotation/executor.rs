@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation execution through the existing transactional core (ROT-015/016/018).
 
 use crate::core::{apply, transaction as core_tx, LibraryLock};

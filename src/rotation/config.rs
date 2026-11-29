@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation configuration (ROT-003).
 
 use std::fs;

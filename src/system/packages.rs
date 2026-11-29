@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Pacman-based dependency detection.
 //!
 //! RiceKit never installs packages itself: it only reports what is missing

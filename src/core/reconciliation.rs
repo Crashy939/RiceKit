@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Component lifecycle reconciliation (FIX-007).
 
 use std::collections::{BTreeMap, BTreeSet};

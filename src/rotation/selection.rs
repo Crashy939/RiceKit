@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation selection strategies and persisted cursors (ROT-007/008/009).
 
 use std::collections::BTreeSet;

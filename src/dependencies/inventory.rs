@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Initative package-usage inventory (DEP-019/020).
 
 use std::collections::BTreeMap;

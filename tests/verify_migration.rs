@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! VERIFY-017: migration from v0.1.0 state and backup formats.
 
 use std::fs;

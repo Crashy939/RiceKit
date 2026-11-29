@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Rice import into the local library (LIB-004/005/008/023).
 
 use std::fs;

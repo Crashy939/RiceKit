@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Dependency installation planner (DEP-008/016).
 
 use crate::error::{Result, RiceKitError};

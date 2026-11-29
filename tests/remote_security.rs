@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! REMOTE-020/021: adversarial archive extraction (synthetic files only).
 
 use std::fs::File;

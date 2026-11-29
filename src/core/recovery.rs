@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Transaction recovery with compensating actions (FIX-002).
 
 use crate::error::Result;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Local library queries, filters and search (LIB-009/010/018).
 
 use crate::manifest;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! XDG-aware paths and filesystem primitives.
 //!
 //! Every write goes through [`atomic_write`] or [`copy_file_atomic`] so a

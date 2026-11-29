@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Remote repositories module (v0.3.0).
 //!
 //! This module never touches desktop configuration directly. It resolves,
