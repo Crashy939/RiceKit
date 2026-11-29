@@ -1,0 +1,7 @@
+REGRESSION TESTS — v0.3.0
+Conserved from v0.2.0: 92 automated tests.
+Added: 12 tests (remote transport/catalog/trust/publish/state/signature/archive
+unit tests + tests/remote_security.rs integration tests).
+Total: 104; passed: 104; failed: 0.
+Commands: cargo check --locked, cargo test --locked, cargo build --release --locked,
+cargo clippy --all-targets --all-features -- -D warnings, cargo fmt --all -- --check.

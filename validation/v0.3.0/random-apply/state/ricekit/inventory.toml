@@ -1,0 +1,23 @@
+schema_version = 1
+
+[[entries]]
+target = "hypr/hyprland.conf"
+rice_owner = "random-rice"
+transaction_id = "20261129-040128-29740-18ec682bbc59846f"
+preexisting = false
+restore_policy = "remove_if_created"
+backup_id = "20261129-040128-29740-18ec682bbc584604"
+applied_hash = "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+manually_modified = false
+
+[entries.metadata]
+kind = "File"
+mode = 384
+uid = 1000
+gid = 1000
+size = 2
+mtime_secs = 1795924888
+mtime_nanos = 481811009
+sha256 = "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+preexisting = false
+had_special_bits = false

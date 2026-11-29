@@ -1,0 +1,22 @@
+schema_version = 2
+managed = ["hypr/hyprland.conf"]
+last_transaction = "20261129-040128-29740-18ec682bbc59846f"
+pending_transactions = []
+
+[active]
+rice_id = "random-rice"
+version = "1.0.0"
+applied_at = "2026-11-29T04:01:28Z"
+name = "random-rice"
+
+[backup]
+last_backup = "20261129-040128-29740-18ec682bbc584604"
+
+[components]
+compositor = "hyprland"
+
+[declared_components]
+compositor = "hyprland"
+
+[component_activation]
+compositor = "unknown"

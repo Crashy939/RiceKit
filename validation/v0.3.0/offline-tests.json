@@ -1,0 +1,8 @@
+{
+  "proxy": "http://127.0.0.1:9 (invalid)",
+  "commands": ["list", "search tokyo", "info tokyo-night", "verify --all",
+               "status", "transactions", "backups", "library check",
+               "search tokyo --remote"],
+  "all_exit_zero": true,
+  "remote_search_used_cached_catalog": true
+}

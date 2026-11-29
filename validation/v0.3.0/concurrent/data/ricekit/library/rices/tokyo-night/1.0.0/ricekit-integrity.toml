@@ -1,0 +1,24 @@
+schema_version = 1
+id = "tokyo-night"
+version = "1.0.0"
+aggregate_hash = "sha256:4029975657a48ca488957df3683b3ee3881dffd10dd1a78df358afa86f49ed35"
+
+[[files]]
+path = "README.md"
+size = 40
+sha256 = "159d2a3cf9b62abd2058df6df9aaafda3ad316bccd977edecac83b876d2ae2de"
+
+[[files]]
+path = "dotfiles/hypr/hyprland.conf"
+size = 11
+sha256 = "d5bf0448fd03419c59c40ac94902c5954c71df7bdaf51c02c2838ad9097bd03e"
+
+[[files]]
+path = "dotfiles/waybar/config"
+size = 11
+sha256 = "d5bf0448fd03419c59c40ac94902c5954c71df7bdaf51c02c2838ad9097bd03e"
+
+[[files]]
+path = "rice.toml"
+size = 506
+sha256 = "b3a04221b90a3b08ab0bbee501305e3775d6e3532334d1678371f7a6be8a3671"

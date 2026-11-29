@@ -63,20 +63,24 @@ pub fn compute(root: &Path, id: &str, version: &str) -> Result<IntegrityManifest
 
 /// Verifies a package against a manifest. Returns human-readable issues.
 pub fn verify(root: &Path, manifest: &IntegrityManifest) -> Result<Vec<String>> {
+    // Single pass: compute hashes once, then compare against the stored
+    // manifest. The previous implementation read every file twice.
+    let current = compute(root, &manifest.id, &manifest.version)?;
     let mut issues = Vec::new();
     for file in &manifest.files {
-        let path = root.join(&file.path);
-        if !path.is_file() {
-            issues.push(format!("missing: {}", file.path));
-            continue;
-        }
-        let current = hash_file(&path)?;
-        let size = fs::metadata(&path)?.len();
-        if current != file.sha256 || size != file.size {
-            issues.push(format!("modified: {}", file.path));
+        match current.files.iter().find(|entry| entry.path == file.path) {
+            None => issues.push(format!("missing: {}", file.path)),
+            Some(actual) if actual.sha256 != file.sha256 || actual.size != file.size => {
+                issues.push(format!("modified: {}", file.path))
+            }
+            Some(_) => {}
         }
     }
-    let current = compute(root, &manifest.id, &manifest.version)?;
+    for actual in &current.files {
+        if !manifest.files.iter().any(|entry| entry.path == actual.path) {
+            issues.push(format!("unexpected: {}", actual.path));
+        }
+    }
     if current.aggregate_hash != manifest.aggregate_hash {
         issues.push("aggregate hash mismatch".to_string());
     }

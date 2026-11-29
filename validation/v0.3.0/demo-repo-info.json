@@ -1,0 +1,10 @@
+{
+  "public_key": "44cba8e24a955691c25d580f34e5bc3cdebbe70a252321118ffc746f43d86e7d",
+  "fingerprint": "b6c4add16f4697b3c99a39a23c23e9b353f8b45ee74571218b3c67a68ba71a26",
+  "packages": [
+    "gruvbox-1.2.0",
+    "nord-frost-1.0.0",
+    "tokyo-night-1.0.0",
+    "tokyo-night-1.1.0"
+  ]
+}

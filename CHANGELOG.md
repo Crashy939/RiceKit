@@ -1,5 +1,54 @@
 # Changelog
 
+## [0.3.0] — 2026-11-29 — Remote Repositories
+
+Repositorios remotos descentralizados sobre la biblioteca local de v0.2.0.
+
+### Preparación
+
+- Inicializado repositorio Git; commit base de v0.2.0 `53f5316` y tag `v0.2.0`.
+- Rama de desarrollo `develop/v0.3.0`.
+- Cerradas verificaciones locales pendientes: random + apply real,
+  recuperación de eliminación y reparación interrumpidas, concurrencia
+  combinada y biblioteca compartida desde distinto XDG_STATE_HOME.
+- `verify --all` optimizado: de ~12,6 s a ~102 ms con 1000 rices.
+
+### Añadido
+
+- Módulo `src/remote/` con repositorios, catálogos, transporte HTTPS,
+  confianza, firmas Ed25519, sincronización, caché, resolución, descarga,
+  extracción segura, procedencia, actualizaciones y publicación básica.
+- Comandos `repo`, `trust`, `download`, `updates`, `update`, `cache`, `pack`
+  y `repo build`; búsqueda e info remota y salida JSON.
+- Catálogo `index.toml` con secuencia, expiración, hashes y tamaños.
+- Id de paquete remoto `repo/id@version` con registro de procedencia.
+- `docs/repository-spec.md`, `docs/package-format.md`,
+  `docs/trust-model.md` y `docs/remote-security.md`.
+- `examples/remote-repository/` con catálogo firmado por una clave de prueba
+  (la clave privada NO se incluye).
+
+### Seguridad
+
+- HTTPS obligatorio; TLS sin desactivación; máximo 3 redirecciones;
+  streaming con hash; límites de catálogo, archivo y descompresión.
+- Sin confianza automática: la clave se autoriza explícitamente y queda
+  asociada a un repositorio.
+- Protección contra catálogos antiguos, expirados, modificados y con firma
+  inválida.
+- Extracción tar.zst con validación por entrada; sin enlaces ni archivos
+  especiales.
+
+### Dependencias
+
+- `ureq`, `ed25519-dalek`, `tar`, `zstd`, `semver` y `url`, justificadas en
+  Cargo.toml. Binario release: 5,08 MB (objetivo < 8 MB).
+
+### Estado
+
+- Las verificaciones críticas heredadas de v0.1.2/v0.2.0 siguen pendientes y
+  documentadas en docs/technical-debt.md.
+- No se declara apto para producción.
+
 ## [0.2.0] — 2026-11-29 — Local Library
 
 Nueva biblioteca local de rices sobre el motor verificado de v0.1.2.

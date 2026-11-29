@@ -1,0 +1,90 @@
+schema_version = 1
+
+[repository]
+id = "demo"
+name = "RiceKit Demo Repository"
+description = "Test-only repository with throwaway keys"
+sequence = 1
+generated_at = "2026-11-29T00:00:00Z"
+expires_at = "2099-01-01T00:00:00Z"
+
+[[packages]]
+id = "tokyo-night"
+name = "Tokyo Night"
+version = "1.0.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+tags = [
+    "dark",
+    "cyberpunk",
+]
+distributions = ["arch"]
+compositors = ["hyprland"]
+components = [
+    "hyprland",
+    "waybar",
+]
+archive = "packages/tokyo-night-1.0.0.tar.zst"
+archive_sha256 = "sha256:4850d485d943b9dc51048b9fdd5cb3aa7e0f4aa4372183ea7b74721134e496ff"
+archive_size = 448
+
+[[packages]]
+id = "tokyo-night"
+name = "Tokyo Night"
+version = "1.1.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+tags = [
+    "dark",
+    "cyberpunk",
+]
+distributions = ["arch"]
+compositors = ["hyprland"]
+components = [
+    "hyprland",
+    "waybar",
+]
+archive = "packages/tokyo-night-1.1.0.tar.zst"
+archive_sha256 = "sha256:ed4784d2fef1d694dab3be0d78968b0bd72835e0a53d5ec9900eb087d2017fc7"
+archive_size = 449
+
+[[packages]]
+id = "nord-frost"
+name = "Nord Frost"
+version = "1.0.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+tags = [
+    "dark",
+    "minimal",
+]
+distributions = ["arch"]
+compositors = ["hyprland"]
+components = ["hyprland"]
+archive = "packages/nord-frost-1.0.0.tar.zst"
+archive_sha256 = "sha256:d8034ae4d7547cb3430a19fbbb0e932e92e472b4d04939794b204fdaa36e29b6"
+archive_size = 404
+
+[[packages]]
+id = "gruvbox"
+name = "Gruvbox"
+version = "1.2.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+tags = [
+    "retro",
+    "warm",
+]
+distributions = ["arch"]
+compositors = ["hyprland"]
+components = [
+    "hyprland",
+    "kitty",
+]
+archive = "packages/gruvbox-1.2.0.tar.zst"
+archive_sha256 = "sha256:8997f4317bb62071a63b8bee45d08fc23e3145bb968a7da540c98276f66da1ce"
+archive_size = 436

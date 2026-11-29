@@ -1,0 +1,18 @@
+schema_version = 2
+id = "20261129-043014-45362-18ec69bd81fcfa3e"
+operation = "download"
+started_at = "2026-11-29T04:30:14Z"
+updated_at = "2026-11-29T04:30:14Z"
+phase = "ABORTED"
+target_rice = "demo/tokyo-night"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "aborted"
+finished_at = "2026-11-29T04:30:14Z"
+status = "aborted"
+rice_id = "demo/tokyo-night"
+files = []
+
+[components_target]

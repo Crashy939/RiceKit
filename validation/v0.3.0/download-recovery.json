@@ -1,0 +1,44 @@
+{
+  "sync_publishing": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "catalog_preserved": true,
+    "pending_after": true
+  },
+  "package_downloaded": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "no_partial_package": true,
+    "pending_after": true
+  },
+  "package_verified": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "no_partial_package": true,
+    "pending_after": true
+  },
+  "extracting": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "no_partial_package": true,
+    "pending_after": true
+  },
+  "importing": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "no_partial_package": true,
+    "pending_after": true
+  },
+  "provenance_write": {
+    "hook_reached": true,
+    "exit": -9,
+    "recover_exit": 0,
+    "no_partial_package": true,
+    "pending_after": true
+  }
+}

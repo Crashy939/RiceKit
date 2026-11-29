@@ -1,0 +1,33 @@
+{
+  "binary_bytes": 5080696,
+  "startup": {
+    "median": 1.76,
+    "min": 1.33,
+    "max": 2.66
+  },
+  "doctor": {
+    "median": 2.27,
+    "min": 1.87,
+    "max": 3.9
+  },
+  "local_list": {
+    "median": 1.85,
+    "min": 1.79,
+    "max": 1.96
+  },
+  "local_search": {
+    "median": 1.96,
+    "min": 1.75,
+    "max": 3.44
+  },
+  "remote_search": {
+    "median": 2.19,
+    "min": 1.94,
+    "max": 2.5
+  },
+  "verify_all": {
+    "median": 2.14,
+    "min": 2.04,
+    "max": 2.21
+  }
+}

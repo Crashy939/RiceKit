@@ -8,7 +8,7 @@ use clap::{Parser, Subcommand};
 #[derive(Debug, Parser)]
 #[command(
     name = "ricectl",
-    version = "0.2.0",
+    version = "0.3.0",
     about = "RiceKit — declarative Linux desktop rice manager",
     long_about = None
 )]
@@ -73,7 +73,7 @@ pub enum Command {
         json: bool,
     },
 
-    /// Search the local library.
+    /// Search the local library and optionally cached remote catalogs.
     Search {
         query: String,
         #[arg(long)]
@@ -82,6 +82,12 @@ pub enum Command {
         favorite: bool,
         #[arg(long)]
         compatible: bool,
+        #[arg(long)]
+        remote: bool,
+        #[arg(long)]
+        repo: Option<String>,
+        #[arg(long)]
+        all: bool,
         #[arg(long)]
         json: bool,
     },
@@ -128,6 +134,47 @@ pub enum Command {
         include_current: bool,
     },
 
+    /// Administer remote repositories.
+    Repo {
+        #[command(subcommand)]
+        action: RepoCommand,
+    },
+
+    /// Administer trusted public keys.
+    Trust {
+        #[command(subcommand)]
+        action: TrustCommand,
+    },
+
+    /// Download and import a remote package (never applies it).
+    Download {
+        /// repository/package[@version] or package[@version].
+        package: String,
+        #[arg(long)]
+        dry_run: bool,
+    },
+
+    /// List available updates for locally imported remote packages.
+    Updates {
+        #[arg(long)]
+        json: bool,
+    },
+
+    /// Download a newer version into the local library (does not apply it).
+    Update { package: String },
+
+    /// Inspect or clean the remote cache.
+    Cache {
+        #[command(subcommand)]
+        action: CacheCommand,
+    },
+
+    /// Pack a local rice into tar.zst.
+    Pack {
+        source: std::path::PathBuf,
+        destination: std::path::PathBuf,
+    },
+
     /// Inspect or repair the local library.
     Library {
         #[command(subcommand)]
@@ -166,6 +213,71 @@ pub enum Command {
     Transactions {
         #[arg(long)]
         id: Option<String>,
+    },
+}
+
+/// Subcommands of `ricectl repo`.
+#[derive(Debug, Subcommand)]
+pub enum RepoCommand {
+    Add {
+        id: String,
+        url: String,
+    },
+    Remove {
+        id: String,
+    },
+    List {
+        #[arg(long)]
+        json: bool,
+    },
+    Info {
+        id: String,
+        #[arg(long)]
+        json: bool,
+    },
+    Enable {
+        id: String,
+    },
+    Disable {
+        id: String,
+    },
+    Sync {
+        id: Option<String>,
+    },
+    Build {
+        source: std::path::PathBuf,
+        output: std::path::PathBuf,
+    },
+}
+
+/// Subcommands of `ricectl trust`.
+#[derive(Debug, Subcommand)]
+pub enum TrustCommand {
+    Add {
+        repository: String,
+        public_key: String,
+    },
+    List {
+        #[arg(long)]
+        json: bool,
+    },
+    Info {
+        key: String,
+        #[arg(long)]
+        json: bool,
+    },
+    Remove {
+        key: String,
+    },
+}
+
+/// Subcommands of `ricectl cache`.
+#[derive(Debug, Subcommand)]
+pub enum CacheCommand {
+    Info,
+    Clean {
+        #[arg(long)]
+        dry_run: bool,
     },
 }
 

@@ -1,0 +1,23 @@
+schema_version = 1
+
+[entries."nord-frost@1.0.0"]
+repository = "demo"
+repository_url = "http://127.0.0.1:8768/index.toml"
+id = "nord-frost"
+version = "1.0.0"
+archive_hash = "sha256:d8034ae4d7547cb3430a19fbbb0e932e92e472b4d04939794b204fdaa36e29b6"
+package_hash = "sha256:089748b5760858f0c250ef0265f40fd74197f1514882f42c09f4b41f48866511"
+key_id = "b6c4add16f4697b3"
+signature_status = "VERIFIED"
+downloaded_at = "2026-11-29T04:30:58Z"
+
+[entries."tokyo-night@1.0.0"]
+repository = "demo"
+repository_url = "http://127.0.0.1:8768/index.toml"
+id = "tokyo-night"
+version = "1.0.0"
+archive_hash = "sha256:4850d485d943b9dc51048b9fdd5cb3aa7e0f4aa4372183ea7b74721134e496ff"
+package_hash = "sha256:4029975657a48ca488957df3683b3ee3881dffd10dd1a78df358afa86f49ed35"
+key_id = "b6c4add16f4697b3"
+signature_status = "VERIFIED"
+downloaded_at = "2026-11-29T04:30:58Z"

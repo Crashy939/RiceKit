@@ -1,0 +1,66 @@
+{
+  "repo_add": {
+    "exit": 0
+  },
+  "invalid_url": {
+    "exit": 1
+  },
+  "repo_list_json": 1,
+  "sync_untrusted": {
+    "exit": 0,
+    "message": true
+  },
+  "trust_add": {
+    "exit": 0
+  },
+  "trust_list_json": 1,
+  "sync": {
+    "output": "demo  VERIFIED  catalog sequence 1",
+    "verified": true
+  },
+  "remote_search": {
+    "found": true,
+    "json_items": 2
+  },
+  "remote_info": {
+    "has_signature": true,
+    "has_repository": true
+  },
+  "download_dry_run": {
+    "plan": true,
+    "no_import": true
+  },
+  "download": {
+    "imported": true,
+    "not_applied": true
+  },
+  "library_after_download": {
+    "contains": true
+  },
+  "updates": {
+    "json_schema": 1
+  },
+  "apply_from_library": {
+    "exit": 0,
+    "active": true
+  },
+  "rollback": {
+    "exit": 0,
+    "inactive": true
+  },
+  "disabled_download": {
+    "exit": 1,
+    "message": true
+  },
+  "repo_removed_library_intact": {
+    "contains": true
+  },
+  "cache": {
+    "info": true,
+    "clean_dry": true
+  },
+  "http_404": {
+    "exit": 0,
+    "reported": false
+  }
+}

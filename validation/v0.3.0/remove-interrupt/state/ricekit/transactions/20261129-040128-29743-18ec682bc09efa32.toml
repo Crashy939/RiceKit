@@ -1,0 +1,18 @@
+schema_version = 2
+id = "20261129-040128-29743-18ec682bc09efa32"
+operation = "remove"
+started_at = "2026-11-29T04:01:28Z"
+updated_at = "2026-11-29T04:01:28Z"
+phase = "ROLLED_BACK"
+target_rice = "remove-rice"
+plan = []
+started_operations = []
+completed_operations = []
+errors = ["no previous state snapshot; confirmed state left unchanged"]
+final_result = "recovered"
+finished_at = "2026-11-29T04:01:28Z"
+status = "recovered"
+rice_id = "remove-rice"
+files = []
+
+[components_target]

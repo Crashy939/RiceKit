@@ -1,0 +1,19 @@
+schema_version = 1
+[rice]
+id = "nord-frost"
+name = "Nord Frost"
+version = "1.0.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+tags = ["dark", "minimal"]
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[dependencies]
+[components]
+compositor = "hyprland"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.conf"
+target = "hypr/hyprland.conf"

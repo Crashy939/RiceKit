@@ -1,0 +1,43 @@
+schema_version = 1
+
+[[rices]]
+id = "nord-frost"
+name = "Nord Frost"
+version = "1.0.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+imported_at = "2026-11-29T04:30:58Z"
+source_type = "local"
+relative_path = "rices/nord-frost/1.0.0"
+content_hash = "sha256:089748b5760858f0c250ef0265f40fd74197f1514882f42c09f4b41f48866511"
+integrity = "verified"
+favorite = false
+tags = [
+    "dark",
+    "minimal",
+]
+components = 1
+file_count = 3
+size_bytes = 460
+
+[[rices]]
+id = "tokyo-night"
+name = "Tokyo Night"
+version = "1.0.0"
+author = "RiceKit Test"
+description = "Test-only rice for the remote repository demo"
+license = "MIT"
+imported_at = "2026-11-29T04:30:58Z"
+source_type = "local"
+relative_path = "rices/tokyo-night/1.0.0"
+content_hash = "sha256:4029975657a48ca488957df3683b3ee3881dffd10dd1a78df358afa86f49ed35"
+integrity = "verified"
+favorite = false
+tags = [
+    "dark",
+    "cyberpunk",
+]
+components = 2
+file_count = 4
+size_bytes = 568
