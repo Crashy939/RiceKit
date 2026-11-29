@@ -1,0 +1,10 @@
+{
+  "deps_commands": ["check", "info", "list", "plan", "install", "unused", "history", "recover"],
+  "apply_install_deps": true,
+  "combined_dry_run": true,
+  "json_output": true,
+  "mock_install_successful": true,
+  "interrupted_installs_recovered": 2,
+  "scale_dependencies_tested": [5, 10, 50, 100, 1000],
+  "real_packages_installed": 0
+}

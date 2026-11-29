@@ -37,6 +37,39 @@ pub fn parse_query_output(output: &str) -> std::collections::BTreeSet<String> {
         .collect()
 }
 
+/// Returns installed package names with versions from one `pacman -Q`.
+pub fn installed_versions() -> std::collections::BTreeMap<String, String> {
+    let mut result = std::collections::BTreeMap::new();
+    if !pacman_available() {
+        return result;
+    }
+    if let Ok(output) = process::run("pacman", &["-Q"]) {
+        if output.status.success() {
+            for line in String::from_utf8_lossy(&output.stdout).lines() {
+                let mut parts = line.split_whitespace();
+                if let (Some(name), Some(version)) = (parts.next(), parts.next()) {
+                    if valid_package_name(name) {
+                        result.insert(name.to_string(), version.to_string());
+                    }
+                }
+            }
+        }
+    }
+    result
+}
+
+/// Pacman version string, if available.
+pub fn version() -> Option<String> {
+    let output = process::run("pacman", &["--version"]).ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .next()
+        .map(|line| line.trim().to_string())
+}
+
 /// Queries all installed packages with a single `pacman -Q` invocation.
 pub fn installed_set() -> std::collections::BTreeSet<String> {
     if !pacman_available() {

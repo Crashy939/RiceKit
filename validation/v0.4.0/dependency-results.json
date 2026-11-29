@@ -1,0 +1,56 @@
+{
+  "check": {
+    "exit": 0,
+    "installed": [
+      "hyprpaper",
+      "kitty"
+    ],
+    "missing": [],
+    "optional_satisfied": 1
+  },
+  "info": {
+    "exit": 0
+  },
+  "list": {
+    "exit": 0
+  },
+  "plan": {
+    "exit": 0,
+    "packages": [
+      "rofi",
+      "waybar"
+    ],
+    "authorization": true
+  },
+  "install_dry_run": {
+    "exit": 0,
+    "no_changes": true
+  },
+  "install": {
+    "exit": 0,
+    "message": "Packages to install: rofi, waybar\nAuthorize dependency installation? [y/N] Dependencies installed and verified."
+  },
+  "check_after": {
+    "satisfied": "Satisfied",
+    "required_satisfied": 4
+  },
+  "history": {
+    "exit": 0,
+    "has_record": true
+  },
+  "unused": {
+    "exit": 0
+  },
+  "apply_combined_dry_run": {
+    "exit": 0,
+    "phases": true
+  },
+  "real_pacman_check": {
+    "exit": 0,
+    "uses_pacman": true
+  },
+  "repo_policy_gate": {
+    "status": "SKIPPED",
+    "reason": "no authorized disposable environment for real privileged installation"
+  }
+}

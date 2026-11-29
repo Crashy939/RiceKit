@@ -9,6 +9,8 @@
 /validation/**/sandbox/
 /validation/**/sandboxes/
 /validation/**/stress/
+/validation/**/interrupt/
+/validation/**/scale/
 /tmp/
 *.tmp
 

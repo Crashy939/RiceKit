@@ -1,0 +1,8 @@
+{
+  "public_https_test": "SKIPPED - no authorized HTTPS test repository",
+  "tls_validation_enabled_in_code": true,
+  "certificate_verification_disabled": false,
+  "expired_certificate_test": "SKIPPED",
+  "wrong_hostname_test": "SKIPPED",
+  "localhost_http_test_only_debug": true
+}

@@ -34,3 +34,17 @@ completar. v0.2.0 NO las sustituye ni las declara aprobadas.
 La incorporación de repositorios remotos aumenta la prioridad de TD-006,
 TD-007, TD-008 y TD-012..014. No se declara distribución segura mientras
 continúen pendientes.
+
+## Ampliación v0.4.0
+
+| ID | Descripción | Riesgo | Severidad | Estado | Entorno requerido | Criterio de resolución | Versión objetivo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TD-015 | Instalación real con Pacman | Paquetes no verificados en VM | HIGH | SKIPPED | VM Arch desechable autorizada | Ciclo check/plan/install/verify real | v0.5.0 |
+| TD-016 | Separación de privilegios real | sudo no probado con root | HIGH | SKIPPED | entorno desechable con root | rechazo como root y elevación puntual | v0.5.0 |
+| TD-017 | ENOSPC durante instalación | Estado inconsistente | HIGH | SKIPPED | tmpfs/ENOSPC | recuperación verificada | v0.5.0 |
+| TD-018 | TLS real con CA pública | Catálogo no verificado contra CA real | MEDIUM | SKIPPED | repositorio HTTPS de prueba | sync con certificado válido | v0.5.0 |
+| TD-019 | cargo audit | Vulnerabilidades desconocidas | MEDIUM | SKIPPED | cargo-audit instalado | auditoría sin findings | v0.5.0 |
+| TD-020 | Paquetes virtuales/proveedores | Ambigüedad no resuelta | LOW | PARTIAL | casos con provides reales | selección explícita probada | v0.5.0 |
+
+Mientras TD-015..TD-019 sigan pendientes, la instalación privilegiada
+permanece deshabilitada por defecto y no se declara segura para uso general.

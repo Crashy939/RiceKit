@@ -1,5 +1,49 @@
 # Changelog
 
+## [0.4.0] — 2026-11-29 — Dependency Manager
+
+Gestión declarativa de dependencias sin reemplazar a Pacman.
+
+### Preparación
+
+- Rama `develop/v0.4.0` desde el tag `v0.3.0` (commit `124720a`).
+- Ejecutadas las 104 pruebas de la versión anterior.
+- Privilegios, TLS real, ENOSPC y cargo audit permanecen SKIPPED y documentados.
+
+### Añadido
+
+- Módulo `src/dependencies/` con backend Pacman, backend simulado de pruebas
+  (solo debug), política de nombres, resolución, planificación, verificación,
+  inventario, transacciones y recuperación.
+- Comandos `deps check/info/list/plan/install/unused/history/recover` y
+  `apply --install-deps` con dry-run combinado.
+- Salida JSON para consultas de dependencias.
+- Integración de `doctor` con Pacman, elevación y operaciones pendientes.
+- Documentación: `dependency-manager.md`, `package-manager-backends.md`,
+  `privilege-model.md` y `dependency-security.md`.
+
+### Seguridad
+
+- Instalación privilegiada deshabilitada por defecto; se requiere configuración
+  explícita y confirmación del usuario.
+- Sin `-Sy`, sin `--noconfirm`, sin shell, sin `-E`, sin sudoers, sin
+  desinstalación y sin manipulación de `db.lck`.
+- Nombres de paquetes validados estrictamente; catálogos remotos no pueden
+  controlar opciones ni rutas de Pacman.
+
+### Pruebas
+
+- Conservadas las pruebas anteriores; añadidas pruebas unitarias de policy,
+  inventario y transacciones, más escenarios con backend simulado.
+- Estrategia de escala con 5 a 1000 dependencias sintéticas.
+- Binario release 5,33 MB; arranque 1,68 ms; resolución local típica <100 ms.
+
+### Limitaciones
+
+- No se ejecutaron instalaciones reales con Pacman por falta de entorno
+  desechable autorizado.
+- No se declara apta para instalación automática general.
+
 ## [0.3.0] — 2026-11-29 — Remote Repositories
 
 Repositorios remotos descentralizados sobre la biblioteca local de v0.2.0.

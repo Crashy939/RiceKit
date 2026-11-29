@@ -6,12 +6,17 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use clap::Parser;
-use ricekit::cli::{CacheCommand, Cli, Command, LibraryCommand, RepoCommand, TrustCommand};
+use ricekit::cli::{
+    CacheCommand, Cli, Command, DepsCommand, LibraryCommand, RepoCommand, TrustCommand,
+};
 use ricekit::core::{apply, backup, recovery, rollback, state, transaction, LibraryLock};
+use ricekit::dependencies::{
+    backends, inventory, planner, resolver, transaction as dep_tx, verifier, Dependencies,
+};
 use ricekit::error::{Result, RiceKitError};
 use ricekit::library::{self, query::Filters, JsonOutput, JsonRice, Library};
 use ricekit::manifest;
-use ricekit::remote::{self, resolver, Remote};
+use ricekit::remote::{self, resolver as remote_resolver, Remote};
 use ricekit::system::filesystem::{open_append, RicekitPaths};
 use ricekit::system::{self, process};
 use tracing::Level;
@@ -53,9 +58,12 @@ fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
                 command_info(&library, rice, *json)
             }
         }
-        Command::Apply { rice, dry_run, yes } => {
-            command_apply(&library, paths, rice, *dry_run, *yes)
-        }
+        Command::Apply {
+            rice,
+            dry_run,
+            yes,
+            install_deps,
+        } => command_apply(&library, paths, rice, *dry_run, *yes, *install_deps),
         Command::Import { path, dry_run } => command_import(&library, paths, path, *dry_run),
         Command::List {
             verbose,
@@ -123,6 +131,26 @@ fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
             LibraryCommand::Check => command_library_check(&library),
             LibraryCommand::Repair { dry_run } => command_library_repair(&library, paths, *dry_run),
         },
+        Command::Deps { action } => match action {
+            DepsCommand::Check { rice, json } => command_deps_check(paths, &library, rice, *json),
+            DepsCommand::Info { rice } => command_deps_info(paths, &library, rice),
+            DepsCommand::List { rice } => command_deps_list(paths, &library, rice),
+            DepsCommand::Plan {
+                rice,
+                include_optional,
+                json,
+            } => command_deps_plan(paths, &library, rice, *include_optional, *json),
+            DepsCommand::Install {
+                rice,
+                dry_run,
+                include_optional,
+            } => command_deps_install(paths, &library, rice, *dry_run, *include_optional),
+            DepsCommand::Unused { json } => command_deps_unused(paths, *json),
+            DepsCommand::History { verbose, id } => {
+                command_deps_history(paths, *verbose, id.as_deref())
+            }
+            DepsCommand::Recover { dry_run } => command_deps_recover(paths, *dry_run),
+        },
         Command::Repo { action } => match action {
             RepoCommand::Add { id, url } => command_repo_add(paths, &remote, id, url),
             RepoCommand::Remove { id } => command_repo_remove(paths, &remote, id),
@@ -177,6 +205,24 @@ fn confirm(prompt: &str) -> Result<bool> {
 fn command_doctor(paths: &RicekitPaths) -> Result<()> {
     let report = system::doctor(paths)?;
     println!("RiceKit System Diagnostics\n");
+    if let Some(version) = backends::pacman::packages_version() {
+        println!("[OK] Pacman version: {version}");
+    } else {
+        println!("[WARN] Pacman version: unavailable");
+    }
+    if Path::new(backends::pacman::SUDO).is_file() {
+        println!("[OK] Privilege elevation available");
+    } else {
+        println!("[WARN] Privilege elevation unavailable");
+    }
+    match dep_tx::pending(paths) {
+        Ok(pending) if pending.is_empty() => {
+            println!("[OK] No pending RiceKit dependency operations")
+        }
+        Ok(pending) => println!("[WARN] Pending dependency operations: {}", pending.len()),
+        Err(error) => println!("[WARN] Cannot read dependency operations: {error}"),
+    }
+    println!("Dependency management: Restricted (privileged installation disabled by default)");
     for diagnostic in &report.diagnostics {
         println!(
             "[{}] {}: {}",
@@ -343,7 +389,29 @@ fn command_apply(
     spec: &str,
     dry_run: bool,
     yes: bool,
+    install_deps: bool,
 ) -> Result<()> {
+    if install_deps {
+        let (resolved, manifest) = library.info(spec)?;
+        let deps = Dependencies::open(paths)?;
+        let backend = deps.backend()?;
+        let report = resolver::resolve(backend.as_ref(), &manifest)?;
+        let plan = planner::build_plan(backend.as_ref(), &report, false)?;
+        if dry_run {
+            print_combined_plan(&report, &plan, &resolved);
+            println!("\nNo packages were installed. No files were modified. No processes were restarted.");
+            return Ok(());
+        }
+        if !plan.packages.is_empty() {
+            install_with_consent(paths, &deps, backend.as_ref(), spec, &manifest, &plan)?;
+            let verified = verifier::verify_after_install(backend.as_ref(), &manifest)?;
+            if verified.required_satisfied != verified.required.len() {
+                return Err(RiceKitError::Validation(
+                    "required dependencies are still missing after installation".into(),
+                ));
+            }
+        }
+    }
     apply_resolved(library, paths, spec, dry_run, yes)
 }
 
@@ -907,11 +975,11 @@ fn command_backups(paths: &RicekitPaths) -> Result<()> {
 fn remote_component_has(
     paths: &RicekitPaths,
     repo: Option<&str>,
-    hit: &resolver::RemoteHit,
+    hit: &remote_resolver::RemoteHit,
     component: &str,
 ) -> bool {
     let repo = repo.unwrap_or(&hit.repository);
-    let Ok(catalog) = resolver::load_catalog(paths, repo) else {
+    let Ok(catalog) = remote_resolver::load_catalog(paths, repo) else {
         return false;
     };
     catalog
@@ -1113,7 +1181,7 @@ fn command_download(
     spec: &str,
     dry_run: bool,
 ) -> Result<()> {
-    let package = resolver::parse_ref(spec)?;
+    let package = remote_resolver::parse_ref(spec)?;
     let outcome = remote.download(&package, dry_run)?;
     println!("Repository: {}", outcome.repository);
     println!("Package: {}@{}", outcome.id, outcome.version);
@@ -1157,7 +1225,7 @@ fn command_updates(remote: &Remote, json: bool) -> Result<()> {
 }
 
 fn command_update(paths: &RicekitPaths, remote: &Remote, spec: &str) -> Result<()> {
-    let reference = resolver::parse_ref(spec)?;
+    let reference = remote_resolver::parse_ref(spec)?;
     let outcome = remote.download(&reference, false)?;
     println!(
         "Downloaded and imported {}@{} into the local library.",
@@ -1212,8 +1280,8 @@ fn command_remote_info(
     spec: &str,
     json: bool,
 ) -> Result<()> {
-    let reference = resolver::parse_ref(spec)?;
-    let (repo, catalog, package) = resolver::find_package(paths, &reference)?;
+    let reference = remote_resolver::parse_ref(spec)?;
+    let (repo, catalog, package) = remote_resolver::find_package(paths, &reference)?;
     let _ = catalog;
     if json {
         let item = JsonRice {
@@ -1251,6 +1319,384 @@ fn command_remote_info(
     println!("Tags: {}", package.tags.join(", "));
     println!("Expected integrity: {}", package.archive_sha256);
     let _ = library;
+    Ok(())
+}
+
+fn deps_target(
+    library: &Library,
+    spec: &str,
+) -> Result<(
+    ricekit::library::selection::ResolvedRice,
+    manifest::Manifest,
+)> {
+    library.info(spec)
+}
+
+fn status_label(status: &backends::DependencyStatus) -> &'static str {
+    match status {
+        backends::DependencyStatus::Installed => "OK",
+        backends::DependencyStatus::Missing => "MISSING",
+        backends::DependencyStatus::Available => "AVAILABLE",
+        backends::DependencyStatus::Unavailable => "UNAVAILABLE",
+        backends::DependencyStatus::VersionMismatch => "VERSION_MISMATCH",
+        backends::DependencyStatus::Provided => "PROVIDED",
+        backends::DependencyStatus::AmbiguousProvider => "AMBIGUOUS_PROVIDER",
+        backends::DependencyStatus::UnsupportedSource => "UNSUPPORTED_SOURCE",
+        backends::DependencyStatus::Unknown => "UNKNOWN",
+    }
+}
+
+fn print_resolution(report: &resolver::ResolutionReport) {
+    println!("\nREQUIRED DEPENDENCIES");
+    for item in &report.required {
+        println!("[{:<10}] {}", status_label(&item.status), item.name);
+    }
+    println!("\nOPTIONAL DEPENDENCIES");
+    for item in &report.optional {
+        println!("[{:<10}] {}", status_label(&item.status), item.name);
+    }
+    println!(
+        "\nRequired satisfied: {}/{}",
+        report.required_satisfied,
+        report.required.len()
+    );
+    println!(
+        "Optional satisfied: {}/{}",
+        report.optional_satisfied,
+        report.optional.len()
+    );
+    println!("\nStatus: {}", report.status);
+}
+
+fn command_deps_check(
+    paths: &RicekitPaths,
+    library: &Library,
+    spec: &str,
+    json: bool,
+) -> Result<()> {
+    let (_, rice) = deps_target(library, spec)?;
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let report = resolver::resolve(backend.as_ref(), &rice)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&report)?);
+        return Ok(());
+    }
+    println!("Rice: {} {}", report.rice_id, report.version);
+    print_resolution(&report);
+    Ok(())
+}
+
+fn command_deps_info(paths: &RicekitPaths, library: &Library, spec: &str) -> Result<()> {
+    let (resolved, rice) = deps_target(library, spec)?;
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let report = resolver::resolve(backend.as_ref(), &rice)?;
+    println!("Rice: {} {}", report.rice_id, report.version);
+    println!(
+        "Source: {}",
+        if resolved.from_library {
+            "local library"
+        } else {
+            "external directory"
+        }
+    );
+    println!("Backend: {}", backend.name());
+    for item in report.required.iter().chain(report.optional.iter()) {
+        println!("\n{}", item.name);
+        println!("  status: {}", item.status.as_str());
+        println!("  reason: {}", item.reason);
+        if let Some(version) = &item.installed_version {
+            println!("  installed version: {version}");
+        }
+        for candidate in &item.candidates {
+            println!(
+                "  candidate: {} {} ({})",
+                candidate.name,
+                candidate.version.clone().unwrap_or_default(),
+                candidate.repository.clone().unwrap_or_default()
+            );
+        }
+    }
+    Ok(())
+}
+
+fn command_deps_list(paths: &RicekitPaths, library: &Library, spec: &str) -> Result<()> {
+    let (_, rice) = deps_target(library, spec)?;
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let report = resolver::resolve(backend.as_ref(), &rice)?;
+    println!("Required ({}):", report.required.len());
+    for item in &report.required {
+        println!("  {}", item.name);
+    }
+    println!("Optional ({}):", report.optional.len());
+    for item in &report.optional {
+        println!("  {}", item.name);
+    }
+    Ok(())
+}
+
+fn print_install_plan(report: &resolver::ResolutionReport, plan: &backends::InstallationPlan) {
+    println!("DEPENDENCY INSTALLATION PLAN\n");
+    println!("Rice: {} {}", report.rice_id, report.version);
+    println!("\nAlready installed:");
+    for item in report.required.iter().chain(report.optional.iter()) {
+        if item.status == backends::DependencyStatus::Installed {
+            println!("  {}", item.name);
+        }
+    }
+    println!("\nPackages to install:");
+    for package in &plan.packages {
+        println!("  {}", package.name);
+    }
+    println!("\nEstimated download: {} bytes", plan.download_size);
+    println!("Estimated installed size: {} bytes", plan.installed_size);
+    for warning in &plan.warnings {
+        println!("  [WARN] {warning}");
+    }
+    println!("\nSystem changes require authorization.");
+    println!("No changes have been made.");
+}
+
+fn command_deps_plan(
+    paths: &RicekitPaths,
+    library: &Library,
+    spec: &str,
+    include_optional: bool,
+    json: bool,
+) -> Result<()> {
+    let (_, rice) = deps_target(library, spec)?;
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let report = resolver::resolve(backend.as_ref(), &rice)?;
+    let plan = planner::build_plan(backend.as_ref(), &report, include_optional)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&plan)?);
+        return Ok(());
+    }
+    print_install_plan(&report, &plan);
+    Ok(())
+}
+
+fn manual_install_hint(plan: &backends::InstallationPlan) -> String {
+    let names: Vec<_> = plan.packages.iter().map(|p| p.name.as_str()).collect();
+    format!("sudo /usr/bin/pacman -S --needed -- {}", names.join(" "))
+}
+
+fn install_with_consent(
+    paths: &RicekitPaths,
+    deps: &Dependencies,
+    backend: &dyn backends::PackageManager,
+    spec: &str,
+    rice: &manifest::Manifest,
+    plan: &backends::InstallationPlan,
+) -> Result<()> {
+    if backend.name() == "pacman" && !deps.config().privileged_installation {
+        return Err(RiceKitError::Validation(format!(
+            "privileged installation is disabled by local policy. Install manually: {}",
+            manual_install_hint(plan)
+        )));
+    }
+    if deps.config().require_confirmation {
+        println!(
+            "Packages to install: {}",
+            plan.packages
+                .iter()
+                .map(|p| p.name.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+        if !confirm("Authorize dependency installation?")? {
+            return Err(RiceKitError::Cancelled);
+        }
+    }
+    let initial = backend
+        .installed_packages()?
+        .packages
+        .keys()
+        .cloned()
+        .collect();
+    let rice_hash = resolver_hash(rice);
+    let mut tx = dep_tx::DependencyTransaction::begin(
+        paths,
+        spec,
+        rice_hash,
+        plan.packages.iter().map(|p| p.name.clone()).collect(),
+        initial,
+    )?;
+    tx.authorized = true;
+    tx.update(paths, dep_tx::DependencyPhase::Installing)?;
+    let result = backend.install(plan)?;
+    tx.pacman_result = Some(result.message.clone());
+    tx.update(paths, dep_tx::DependencyPhase::Verifying)?;
+    let verified = verifier::verify_after_install(backend, rice)?;
+    let final_packages: Vec<String> = backend
+        .installed_packages()?
+        .packages
+        .keys()
+        .cloned()
+        .collect();
+    tx.new_packages = final_packages
+        .iter()
+        .filter(|name| !tx.initial_state.contains(name))
+        .cloned()
+        .collect();
+    tx.final_state = final_packages;
+    let phase = if result.success && verified.required_satisfied == verified.required.len() {
+        dep_tx::DependencyPhase::Completed
+    } else {
+        dep_tx::DependencyPhase::Failed
+    };
+    tx.finish(paths, phase)?;
+    if !result.success {
+        return Err(RiceKitError::System(format!(
+            "dependency installation failed: {}",
+            result.message
+        )));
+    }
+    {
+        let _lock = LibraryLock::acquire(paths)?;
+        let mut inventory = inventory::DependencyInventory::load(paths)?;
+        let names: Vec<String> = plan.packages.iter().map(|p| p.name.clone()).collect();
+        inventory.record(
+            &rice.rice.id,
+            &names,
+            backend.name() == "pacman",
+            &tx.initial_state,
+        );
+        inventory.save(paths)?;
+    }
+    Ok(())
+}
+
+fn resolver_hash(rice: &manifest::Manifest) -> Option<String> {
+    Some(format!("{}@{}", rice.rice.id, rice.rice.version))
+}
+
+fn command_deps_install(
+    paths: &RicekitPaths,
+    library: &Library,
+    spec: &str,
+    dry_run: bool,
+    include_optional: bool,
+) -> Result<()> {
+    let (_, rice) = deps_target(library, spec)?;
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let report = resolver::resolve(backend.as_ref(), &rice)?;
+    let plan = planner::build_plan(backend.as_ref(), &report, include_optional)?;
+    if dry_run {
+        print_install_plan(&report, &plan);
+        return Ok(());
+    }
+    if plan.packages.is_empty() {
+        println!("All required dependencies are already satisfied.");
+        return Ok(());
+    }
+    install_with_consent(paths, &deps, backend.as_ref(), spec, &rice, &plan)?;
+    println!("Dependencies installed and verified.");
+    Ok(())
+}
+
+fn print_combined_plan(
+    report: &resolver::ResolutionReport,
+    plan: &backends::InstallationPlan,
+    resolved: &ricekit::library::selection::ResolvedRice,
+) {
+    println!("RICEKIT INSTALLATION PLAN\n");
+    println!("Rice: {}@{}", resolved.id, resolved.version);
+    println!("\nPHASE 1: DEPENDENCIES");
+    for item in &report.required {
+        let action = match item.status {
+            backends::DependencyStatus::Installed => "KEEP",
+            _ => "INSTALL",
+        };
+        println!("[{action}] {}", item.name);
+    }
+    for item in &report.optional {
+        println!("[OPTIONAL] {}", item.name);
+    }
+    println!("\nPHASE 2: CONFIGURATION");
+    println!("  [BACKUP] Managed configuration");
+    println!("  [APPLY] {}", resolved.id);
+    println!("\nPHASE 3: ACTIVATION");
+    println!("  [RECONCILE] managed components");
+    println!(
+        "\nAdministrative authorization required: {}",
+        !plan.packages.is_empty()
+    );
+}
+
+fn command_deps_unused(paths: &RicekitPaths, json: bool) -> Result<()> {
+    let inventory = inventory::DependencyInventory::load(paths)?;
+    let unused = inventory.unused();
+    if json {
+        println!("{}", serde_json::to_string_pretty(&unused)?);
+        return Ok(());
+    }
+    println!("PACKAGES WITHOUT RICE REFERENCES\n");
+    for name in &unused {
+        println!("{name}");
+    }
+    println!("\nThese packages may still be used by your system.");
+    println!("No packages were removed.");
+    Ok(())
+}
+
+fn command_deps_history(paths: &RicekitPaths, verbose: bool, id: Option<&str>) -> Result<()> {
+    let mut transactions = dep_tx::list(paths)?;
+    if let Some(id) = id {
+        transactions.retain(|tx| tx.id == id);
+    }
+    for tx in &transactions {
+        println!(
+            "{}  {}  {}  {:?}",
+            tx.id,
+            tx.rice,
+            tx.packages.len(),
+            tx.phase
+        );
+        if verbose {
+            println!("    result: {:?}", tx.pacman_result);
+            println!("    errors: {:?}", tx.errors);
+        }
+    }
+    if transactions.is_empty() {
+        println!("No dependency operations recorded.");
+    }
+    Ok(())
+}
+
+fn command_deps_recover(paths: &RicekitPaths, dry_run: bool) -> Result<()> {
+    let pending = dep_tx::pending(paths)?;
+    if pending.is_empty() {
+        println!("No dependency operations require recovery.");
+        return Ok(());
+    }
+    let deps = Dependencies::open(paths)?;
+    let backend = deps.backend()?;
+    let installed = backend.installed_packages()?.packages;
+    for mut tx in pending {
+        if dry_run {
+            println!("[PLAN] reconcile {}", tx.id);
+            continue;
+        }
+        tx.final_state = installed.keys().cloned().collect();
+        tx.new_packages = tx
+            .final_state
+            .iter()
+            .filter(|name| !tx.initial_state.contains(name))
+            .cloned()
+            .collect();
+        let phase = if tx.packages.iter().all(|name| installed.contains_key(name)) {
+            dep_tx::DependencyPhase::Completed
+        } else {
+            dep_tx::DependencyPhase::Failed
+        };
+        tx.finish(paths, phase)?;
+        println!("[RECONCILED] {} -> {:?}", tx.id, phase);
+    }
     Ok(())
 }
 
