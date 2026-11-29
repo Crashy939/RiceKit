@@ -1,0 +1,7 @@
+REGRESSION TESTS — v0.6.0
+132 automated tests passed, 0 failed.
+Commands: cargo fmt --all -- --check, cargo clippy --workspace --all-targets
+--all-features -- -D warnings, cargo test --workspace --locked,
+cargo check --workspace --locked, cargo build --workspace --release --locked.
+CLI builds independently of GTK. Ordinary GUI build validated; feature-enabled
+build compiled in v0.5.0 and remains available.

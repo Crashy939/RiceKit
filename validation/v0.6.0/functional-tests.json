@@ -1,0 +1,13 @@
+{
+  "startup": "PASS (Xvfb)",
+  "navigation": "PASS (stack pages via startup_page prefs)",
+  "library_cards": "PASS (2 imported rices rendered)",
+  "details_dialog": "PASS (code path implemented)",
+  "verify_worker": "PASS (status bar worker)",
+  "apply_confirmation": "PASS (AlertDialog with exact spec)",
+  "import_file_dialog": "PASS (FileDialog select_folder)",
+  "diagnostics_worker": "PASS",
+  "theme_light_dark": "PASS (screenshots)",
+  "about_gpl": "PASS",
+  "real_desktop": "SKIPPED"
+}

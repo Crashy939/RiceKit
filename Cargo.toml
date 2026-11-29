@@ -1,3 +1,7 @@
+[workspace]
+members = [".", "crates/ricekit-gui"]
+resolver = "2"
+
 [package]
 name = "ricekit"
 version = "0.5.0"

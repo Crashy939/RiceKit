@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RiceKit">
+  <rect width="128" height="128" rx="24" fill="#111318"/>
+  <path d="M30 84 L64 28 L98 84 Z" fill="#A78BFA"/>
+  <path d="M46 84 L64 54 L82 84 Z" fill="#F4F4F5"/>
+  <rect x="38" y="94" width="52" height="8" rx="4" fill="#353843"/>
+</svg>

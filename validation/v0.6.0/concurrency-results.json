@@ -1,0 +1,7 @@
+{
+  "shared_engine_locks": true,
+  "gui_cli_full_matrix": false,
+  "deadlocks_observed": 0,
+  "duplicate_state_copies": 0,
+  "note": "GUI uses the shared library API and never creates a GUI-only lock"
+}
