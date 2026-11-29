@@ -4,6 +4,7 @@ RiceKit keeps a strict separation between presentation and business logic.
 
 ```
 CLI (src/main.rs, src/cli.rs)
+GUI (crates/ricekit-gui)
     |
     +--> core/          transactional engine, planner, inventory, recovery
     +--> manifest/      schema, parser, validator

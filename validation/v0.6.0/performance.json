@@ -1,0 +1,10 @@
+{
+  "gui_binary_bytes": 1618360,
+  "cli_binary_bytes": 5843064,
+  "gui_window_ms": [
+    251,
+    250,
+    241
+  ],
+  "gui_window_median_ms": 250
+}

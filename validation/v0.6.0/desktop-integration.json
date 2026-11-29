@@ -1,0 +1,9 @@
+{
+  "real_wayland_session": false,
+  "reason": "only Xvfb/X11 used; primary desktop not touched",
+  "real_hyprland_application": false,
+  "desktop_entry_validated": true,
+  "desktop_entry_hint": "multiple main categories",
+  "autostart_installed": false,
+  "daemon_processes": 0
+}

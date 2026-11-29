@@ -25,3 +25,16 @@ Development blockers differ from distribution blockers. Real desktop
 verification is required to enable ordinary unattended rotation. Real
 privileged installation verification is required to enable the `real-install`
 build capability in distribution builds.
+
+## GUI additions (v0.6.0)
+
+| ID | Item | Severity | Status | Environment | Resolution | Target |
+| --- | --- | --- | --- | --- | --- | --- |
+| TD-017 | Real Wayland GUI interaction test | MEDIUM | PARTIAL | disposable Wayland desktop | launch/click/resize in real session | v0.7.0 |
+| TD-018 | Real desktop rice application from GUI | CRITICAL | SKIPPED | disposable Hyprland desktop | apply/verify compositor options | v0.7.0 |
+| TD-019 | GUI/CLI concurrency matrix | HIGH | PARTIAL | shared XDG sandbox | full matrix with real locks | v0.7.0 |
+| TD-020 | GUI search over 1000 entries | LOW | PARTIAL | synthetic library | measured responsive search | v0.7.0 |
+| TD-021 | License audit with tooling | MEDIUM | SKIPPED | license scanner installed | clean report or documented exceptions | v0.7.0 |
+| TD-022 | Repository key rotation | MEDIUM | NOT IMPLEMENTED | design + test repo | rotation/revocation verified | v0.7.0+ |
+
+The GTK interface does not resolve these engine limitations.

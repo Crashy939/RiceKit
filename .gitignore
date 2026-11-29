@@ -7,12 +7,14 @@
 
 # Sandboxes y evidencias volátiles (los informes sanitizados se conservan)
 /validation/**/sandbox/
+/validation/**/gui-env/
 /validation/**/sandboxes/
 /validation/**/stress/
 /validation/**/interrupt/
 /validation/**/interrupt-*/
 /validation/**/scale/
 /validation/**/sandbox/
+/validation/**/gui-env/
 /tmp/
 *.tmp
 

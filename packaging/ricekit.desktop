@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=RiceKit
+Comment=Manage and customize your Linux desktop
+Exec=ricekit
+Icon=ricekit
+Terminal=false
+Categories=Settings;Utility;
+StartupNotify=true
+Keywords=desktop;rice;hyprland;dotfiles;
