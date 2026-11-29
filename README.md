@@ -1,168 +1,100 @@
 # RiceKit
 
-**CLI-first, ligero y reversible:** gestor de personalizaciones de escritorio
-Linux (`rices`) basado en manifiestos TOML y dotfiles.
+RiceKit is a lightweight, CLI-first manager for Linux desktop customizations
+("rices"). It uses declarative TOML manifests, XDG directories and reversible
+transactions. The initial platform is Arch Linux with Hyprland.
 
-La versión 0.4.0 añade gestión declarativa de dependencias sobre Pacman:
-consulta, resolución, planes, instalación con consentimiento explícito,
-verificación posterior, transacciones y recuperación. RiceKit coordina a
-Pacman sin reemplazarlo; la instalación privilegiada está deshabilitada por
-defecto mientras permanezcan pendientes las verificaciones críticas de
-entorno.
+## Features
 
-Ver CHANGELOG.md, docs/dependency-manager.md, docs/privilege-model.md y
-validation/v0.4.0/summary.md.
+- Local library with versioned, immutable packages and SHA-256 integrity.
+- Signed remote repositories with explicit trust and safe tar.zst downloads.
+- Transactional apply, backup, rollback and crash recovery.
+- Dependency inspection, planning and optional Pacman installation.
+- Scheduled rice rotation using user systemd timers (build-time gated).
+- JSON output for all query commands.
+- No permanent daemon and no administrative privileges for normal operation.
 
-v0.1.1 añade bloqueo exclusivo mediante `flock`, transacciones persistentes
-con recuperación, conservación de permisos y metadatos, inventario de archivos
-gestionados, planificador central, dry-run detallado y reconciliación de
-componentes. Ver [CHANGELOG.md](CHANGELOG.md).
+See `CHANGELOG.md` for release history and `docs/` for specifications.
 
-## Instalación
+## Build and install
 
 ```sh
-cargo build --release
+cargo build --release --locked
 install -Dm755 target/release/ricectl ~/.local/bin/ricectl
 ```
 
-No se requiere ningún servicio en segundo plano.
+Optional build-time capabilities (disabled by default):
 
-## Uso
+```sh
+cargo build --release --features real-install,unattended-rotation
+```
+
+These features are only for authorized integration testing after the required
+real-world security checks pass.
+
+## Quick start
 
 ```sh
 ricectl --help
-ricectl --version          # ricectl 0.1.0
 ricectl doctor
 ricectl validate ./examples/tokyo-night
 ricectl info ./examples/tokyo-night
 ricectl apply ./examples/tokyo-night --dry-run
 ricectl apply ./examples/tokyo-night
 ricectl status
-ricectl status --verbose
-ricectl backups
-ricectl backup
-ricectl rollback --dry-run
 ricectl rollback
-ricectl transactions
-ricectl transactions --id <id>
-ricectl recover --dry-run
-ricectl recover
+```
 
+Library and remote repositories:
+
+```sh
 ricectl import ./examples/tokyo-night
-ricectl import ./examples/tokyo-night --dry-run
 ricectl list
-ricectl list --favorites
 ricectl search dark
-ricectl info tokyo-night
-ricectl apply tokyo-night
-ricectl verify --all
 ricectl favorite tokyo-night
-ricectl export tokyo-night ./exports/
-ricectl random --dry-run
-ricectl library check
-ricectl library repair --dry-run
-
+ricectl verify --all
 ricectl repo add demo https://example.org/index.toml
 ricectl trust add demo ./test-key.pub
 ricectl repo sync
-ricectl search tokyo --remote
 ricectl download demo/tokyo-night@1.1.0
 ricectl updates
-ricectl cache info
-ricectl pack ./tokyo-night ./tokyo-night-1.0.0.tar.zst
+```
 
+Dependencies and rotation:
+
+```sh
 ricectl deps check tokyo-night
 ricectl deps plan tokyo-night
 ricectl deps install tokyo-night --dry-run
 ricectl apply tokyo-night --install-deps --dry-run
-ricectl deps history
-ricectl deps recover
+ricectl collection create daily-desktops
+ricectl collection add daily-desktops tokyo-night@1.0.0
+ricectl rotation approve tokyo-night@1.0.0
+ricectl rotation status
+ricectl rotation next --dry-run
 ```
 
-`ricectl apply` valida el manifiesto, comprueba compatibilidad y
-dependencias, muestra el plan, pide confirmación, crea un respaldo, aplica los
-dotfiles, recarga los componentes disponibles y verifica el resultado. Si
-algo falla, restaura automáticamente el respaldo.
-
-Se incluyen dos rices de ejemplo (`tokyo-night` y `nord-frost`) para probar
-el cambio entre configuraciones.
-
-## Estructura de datos (XDG)
+## Storage
 
 ```
-~/.config/ricekit/config.toml
-~/.local/share/ricekit/rices/
-~/.local/share/ricekit/backups/
-~/.local/state/ricekit/state.toml
-~/.local/state/ricekit/transactions/
-~/.local/state/ricekit/logs/
-~/.cache/ricekit/temporary/
+~/.config/ricekit/
+~/.local/share/ricekit/library/
+~/.local/state/ricekit/
+~/.cache/ricekit/
 ```
 
-Todas las rutas respetan `XDG_CONFIG_HOME`, `XDG_DATA_HOME`,
-`XDG_STATE_HOME` y `XDG_CACHE_HOME`. Los destinos de los dotfiles son relativos
-a `$XDG_CONFIG_HOME` (por defecto `~/.config`).
+All paths honor XDG environment variables.
 
-## Seguridad
+## Security notes
 
-- Rechaza ejecutarse como `root`.
-- No ejecuta comandos desde cadenas interpretadas por una shell.
-- No ejecuta scripts ni código arbitrario procedente de un rice.
-- Bloquea rutas absolutas, `..`, enlaces simbólicos y destinos dentro de la
-  propia configuración de RiceKit.
-- Crea un respaldo antes de escribir y pide confirmación (salvo `--yes`).
-- Incluye `--dry-run` y un bloqueo que impide aplicaciones simultáneas.
-- Avisa cuando una configuración contiene mecanismos de ejecución automática.
-- Registra cada operación en `transactions/` y en `logs/ricekit.log`.
+- RiceKit refuses to run as root.
+- Privileged dependency installation is unavailable in ordinary builds.
+- Unattended rotation is unavailable until real desktop verification passes.
+- A valid manifest or signature is not a guarantee that dotfiles are safe.
+- Use only trusted local rices on the primary desktop.
 
-La validación **no garantiza** que los dotfiles sean seguros: usa únicamente
-rices locales de confianza.
+See `docs/technical-debt.md` for unresolved verifications.
 
-### Limitaciones conocidas de v0.1.1
+## License
 
-- Solo se restauran permisos (`0o777`), mtime y contenido. No se restauran
-  propietarios (UID/GID), ACL, atributos extendidos ni bits setuid/setgid/sticky.
-- No se promete atomicidad global del sistema de archivos ni del escritorio:
-  la recuperación se basa en transacciones persistentes y acciones
-  compensatorias.
-- Solo se detienen procesos iniciados por RiceKit y verificados mediante su
-  PID y la variable `RICEKIT_MANAGED`; los componentes bajo demanda e
-  interactivos (Rofi, Kitty) nunca se cierran automáticamente.
-- Sin sesión de Hyprland no se puede recargar ni verificar el compositor; se
-  informa explícitamente de la limitación.
-- Los archivos con modificaciones manuales bloquean apply/rollback hasta que
-  el usuario los resuelva.
-- No se instalan ni desinstalan paquetes, no hay interfaz gráfica ni acceso a
-  red.
-
-## Arquitectura
-
-La CLI solo interpreta argumentos y muestra resultados. Toda la lógica está
-en la biblioteca `ricekit`:
-
-```
-CLI (src/cli.rs, src/main.rs)
-        |
-        v
-CORE (src/core/)  ---  MANIFEST (src/manifest/)
-        |                  parser / schema / validator
-        +--- SYSTEM (src/system/) --- packages / filesystem / process
-        |
-        +--- ADAPTERS (src/adapters/) --- hyprland / waybar / rofi /
-                                          kitty / hyprpaper / cava
-```
-
-Ver [docs/architecture.md](docs/architecture.md) y
-[docs/manifest-spec.md](docs/manifest-spec.md).
-
-## Desarrollo
-
-```sh
-cargo test
-cargo clippy --all-targets
-cargo build --release
-```
-
-## Licencia
-
-MIT. Ver [LICENSE](LICENSE).
+MIT. See `LICENSE`.

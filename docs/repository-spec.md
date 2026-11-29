@@ -1,6 +1,6 @@
-# Formato de repositorio remoto (v0.3.0)
+# Remote repository specification
 
-## Catálogo `index.toml`
+## Catalog (index.toml)
 
 ```toml
 schema_version = 1
@@ -8,7 +8,7 @@ schema_version = 1
 [repository]
 id = "demo"
 name = "Demo Repository"
-description = "..."
+description = "Test repository"
 sequence = 1
 generated_at = "2026-11-29T00:00:00Z"
 expires_at = "2099-01-01T00:00:00Z"
@@ -18,9 +18,9 @@ id = "tokyo-night"
 name = "Tokyo Night"
 version = "1.1.0"
 author = "Community"
-description = "..."
+description = "Dark desktop"
 license = "MIT"
-tags = ["dark", "cyberpunk"]
+tags = ["dark"]
 distributions = ["arch"]
 compositors = ["hyprland"]
 components = ["hyprland", "waybar"]
@@ -29,35 +29,32 @@ archive_sha256 = "sha256:..."
 archive_size = 4500000
 ```
 
-Reglas:
+`sequence` must never decrease. The same sequence with different content is
+rejected. Expired catalogs block downloads; cached searches remain informative.
 
-- `schema_version` debe ser `1`.
-- `sequence` nunca debe disminuir. Un mismo sequence con contenido distinto se
-  rechaza.
-- `expires_at` se compara con la hora UTC local; un catálogo expirado no
-  permite descargas, aunque sí búsquedas informativas.
-- Las rutas relativas se resuelven contra la URL del catálogo, nunca contra
-  el directorio de trabajo. No se aceptan rutas que cambien de origen.
-- `archive_sha256` puede llevar prefijo `sha256:` o ser hexadecimal puro.
-- Tamaño máximo del catálogo: 16 MiB; entradas: 10000.
+Relative paths resolve against the catalog URL and must stay on the same
+origin. Catalog limit 16 MiB, packages 10000.
 
-## Firma
+## Signature
 
-El archivo `index.toml.sig` contiene 64 bytes en hexadecimal (128 caracteres).
-La firma Ed25519 cubre **los bytes exactos** de `index.toml`, no una
-reconstrucción TOML. La clave pública se registra con `ricectl trust add`.
+`index.toml.sig` contains a 64-byte Ed25519 signature in hex. It covers the
+exact bytes of `index.toml`, not a reconstructed TOML value. Public keys are
+authorized per repository with `ricectl trust add`.
 
-## Identidad
+## Identity
 
-`repository/package@version`. Dos repositorios pueden publicar el mismo ID y
-versión; RiceKit no asume que sean el mismo contenido. La biblioteca local es
-inmutable: si el contenido difiere, la importación se rechaza.
+`repository/package@version`. Two repositories may publish the same id and
+version; RiceKit does not assume identical content. Local packages are
+immutable; conflicting content is rejected.
 
-## Almacenamiento
+## Storage
 
-- Repositorios: `$XDG_CONFIG_HOME/ricekit/repositories.toml`
-- Claves: `$XDG_CONFIG_HOME/ricekit/trusted-keys/keys.toml`
-- Estado remoto: `$XDG_STATE_HOME/ricekit/remote-state.toml`
-- Procedencia: `$XDG_STATE_HOME/ricekit/provenance.toml`
-- Catálogos en caché: `$XDG_CACHE_HOME/ricekit/remote/catalogs/`
-- Descargas y staging: `$XDG_CACHE_HOME/ricekit/remote/`
+```
+$XDG_CONFIG_HOME/ricekit/repositories.toml
+$XDG_CONFIG_HOME/ricekit/trusted-keys/keys.toml
+$XDG_STATE_HOME/ricekit/remote-state.toml
+$XDG_STATE_HOME/ricekit/provenance.toml
+$XDG_CACHE_HOME/ricekit/remote/catalogs/
+$XDG_CACHE_HOME/ricekit/remote/downloads/
+$XDG_CACHE_HOME/ricekit/remote/staging/
+```

@@ -216,6 +216,14 @@ impl PackageManager for PacmanBackend {
     }
 
     fn install(&self, plan: &InstallationPlan) -> Result<InstallationResult> {
+        // PRE-002: editing config.toml is never sufficient. The capability
+        // must be compiled in explicitly for authorized integration testing.
+        if !cfg!(feature = "real-install") {
+            return Err(RiceKitError::Validation(format!(
+                "privileged installation is unavailable in this build. Install manually: {}",
+                super::super::manual_hint(plan)
+            )));
+        }
         if !self.config.privileged_installation {
             return Err(RiceKitError::Validation(
                 "privileged dependency installation is disabled by local policy; install packages manually".into(),

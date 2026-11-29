@@ -1,0 +1,10 @@
+{
+  "real_session_tested": false,
+  "reason": "no disposable authorized desktop",
+  "configuration_format": "Lua",
+  "scheduled_applications": 0,
+  "manual_isolated_applications": 1,
+  "invalid_config_recovery_tested": false,
+  "unmanaged_processes_affected": 0,
+  "original_configuration_integrity": "preserved"
+}

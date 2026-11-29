@@ -1,0 +1,11 @@
+{
+  "sequential_order": "PASS",
+  "sequential_wraparound": "PASS",
+  "random_excludes_current_via_eligibility": "PASS",
+  "shuffle_no_repeat_within_cycle": "PASS",
+  "shuffle_cycle_boundary": "PASS",
+  "empty_collection": "PASS",
+  "single_entry": "PASS",
+  "failed_execution_does_not_advance_cursor": "PASS",
+  "persistent_cursor_and_bag": "PASS"
+}

@@ -1,6 +1,6 @@
 [package]
 name = "ricekit"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -17,6 +17,13 @@ path = "src/main.rs"
 [lib]
 name = "ricekit"
 path = "src/lib.rs"
+
+[features]
+default = []
+# Build-time capability gates for operations that have not passed the
+# mandatory real-world verification. Ordinary builds never enable them.
+real-install = []
+unattended-rotation = []
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }

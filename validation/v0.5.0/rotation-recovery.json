@@ -1,0 +1,23 @@
+{
+  "rotation_selected": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "idempotent": true
+  },
+  "rotation_applying": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "idempotent": true
+  },
+  "rotation_committing": {
+    "hook_reached": true,
+    "exit": -9,
+    "pending_detected": true,
+    "recover_exit": 0,
+    "idempotent": true
+  }
+}

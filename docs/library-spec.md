@@ -1,103 +1,55 @@
-# Especificación de la biblioteca local (v0.2.0)
+# Local library specification
 
-## Almacenamiento
+## Storage
 
 ```
-$XDG_DATA_HOME/ricekit/library/
-├── rices/
-│   └── <rice-id>/<version>/
-│       ├── rice.toml
-│       ├── ricekit-integrity.toml
-│       ├── dotfiles/
-│       └── assets opcionales
-└── staging/                 # mismo filesystem que rices/ para rename atómico
-
+$XDG_DATA_HOME/ricekit/library/rices/<id>/<version>/
+    rice.toml
+    ricekit-integrity.toml
+    dotfiles/
+    preview.webp (optional)
+    wallpapers/ (optional)
+$XDG_DATA_HOME/ricekit/library/staging/
 $XDG_STATE_HOME/ricekit/library.toml
-$XDG_CACHE_HOME/ricekit/     # sin estado de biblioteca; solo temporales del motor
+$XDG_CACHE_HOME/ricekit/
 ```
 
-El directorio original de un rice nunca se usa como almacenamiento permanente:
-la importación copia los archivos a `staging/` y publica con `rename`.
+The original rice directory is never used as permanent storage. Packages are
+copies, not symlinks.
 
-## Registro (`library.toml`)
+## Registry
 
-```toml
-schema_version = 1
+`library.toml` uses `schema_version = 1` and `[[rices]]` entries containing id,
+name, version, author, description, license, import time, source type, relative
+path, content hash, integrity status, favorite flag, tags, component count,
+file count and size. Writes are atomic. The active rice is never duplicated
+here; it comes from `state.toml`.
 
-[[rices]]
-id = "tokyo-night"
-name = "Tokyo Night"
-version = "1.0.0"
-author = "Community"
-description = "..."
-license = "MIT"
-imported_at = "2026-11-28T12:00:00Z"
-source_type = "local"
-relative_path = "rices/tokyo-night/1.0.0"
-content_hash = "sha256:..."
-integrity = "verified"
-favorite = false
-tags = ["dark", "cyberpunk"]
-components = 5
-file_count = 7
-size_bytes = 12345
-```
+## Identifiers
 
-El rice activo **no** se duplica en el registro: se obtiene de `state.toml`.
+Letters (lowercase ASCII), digits and hyphens; maximum 64 characters. No
+slashes, spaces, control characters or path navigation. The visible name is
+never used as a directory name.
 
-## Identificadores
+## Versions
 
-Letras ASCII minúsculas, dígitos y guiones; máximo 64 caracteres; sin rutas,
-espacios ni caracteres de control. El ID se usa como directorio, nunca el
-nombre visible.
+Semantic versions with an optional pre-release suffix. Bare ids resolve to the
+newest stable version. Pre-releases are selected only when no stable version
+exists. Comparison is numeric, never lexicographic.
 
-## Versiones
+## Integrity
 
-Se admiten versiones `MAJOR.MINOR.PATCH` con prelanzamiento opcional. La
-selección por ID elige la versión estable más reciente. Si solo existen
-prelanzamientos, se elige el mayor de ellos y se documenta. La comparación es
-numérica, no lexicográfica.
+Each package contains `ricekit-integrity.toml` with relative path, size and
+SHA-256 per file plus a deterministic aggregate hash. Verification runs after
+import, before apply and on request. A modified package is marked inconsistent
+and cannot be applied. Integrity is not a safety guarantee.
 
-`ricectl info` y `ricectl apply` aceptan `id@version` para selección explícita.
+## Import limits
 
-## Integridad
+Manifest 1 MiB, files 20000, total size 1 GiB, depth 32. Symlinks, hard links,
+FIFOs, sockets and device files are rejected.
 
-`ricekit-integrity.toml` guarda ruta, tamaño y SHA-256 de cada archivo, más un
-hash agregado determinista. Se verifica tras importar, antes de aplicar y con
-`ricectl verify`. Un paquete modificado se marca como inconsistente y no puede
-aplicarse desde la biblioteca. La verificación no evalúa si el contenido es
-seguro.
+## Commands
 
-## Comandos
-
-```
-ricectl import <path> [--dry-run]
-ricectl list [--verbose] [--favorites] [--compatible] [--all-versions] [--tag TAG] [--json]
-ricectl search <query> [--component NAME] [--favorite] [--compatible] [--json]
-ricectl info <rice> [--json]
-ricectl verify <rice> | --all [--json]
-ricectl remove <rice> [--all-versions]
-ricectl favorite <rice>
-ricectl unfavorite <rice>
-ricectl export <rice> <destination>
-ricectl random [--favorites] [--tag TAG] [--dry-run] [--include-current]
-ricectl library check
-ricectl library repair [--dry-run]
-```
-
-`ricectl apply <rice>` acepta ruta local, ID o `ID@versión`. Los comandos de
-consulta pueden emitir JSON con `schema_version`.
-
-## Límites de importación
-
-- Manifiesto: 1 MiB.
-- Archivos: 20000.
-- Tamaño total: 1 GiB.
-- Profundidad: 32 niveles.
-- Se rechazan symlinks, hardlinks, FIFOs, sockets y dispositivos.
-
-## Bloqueos
-
-Orden global de adquisición: biblioteca -> estado -> configuración. `apply`,
-`backup`, `rollback`, `recover`, `import`, `remove`, `export` y
-`library repair` comparten este orden.
+`import`, `list`, `search`, `info`, `verify`, `remove`, `favorite`,
+`unfavorite`, `export`, `random`, `library check`, `library repair`.

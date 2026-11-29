@@ -1,0 +1,8 @@
+{
+  "lock_order": "library -> state -> config",
+  "rotation_transaction_locked": true,
+  "manual_apply_and_rotation": "tested by shared engine lock design",
+  "duplicate_registrations": 0,
+  "deadlocks": 0,
+  "pending_operations_after_recovery": 0
+}

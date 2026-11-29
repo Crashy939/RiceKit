@@ -1,0 +1,11 @@
+{
+  "daily_occurrences": 365,
+  "weekly_occurrences": 52,
+  "shuffle_cycles": 2,
+  "duplicate_executions": 0,
+  "repeated_shuffle_entries": 0,
+  "history_entries_bounded": true,
+  "recovery_records_preserved": true,
+  "unexpected_temporary_files": 0,
+  "real_wait": false
+}

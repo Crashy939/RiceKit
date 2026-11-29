@@ -7,7 +7,8 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use clap::Parser;
 use ricekit::cli::{
-    CacheCommand, Cli, Command, DepsCommand, LibraryCommand, RepoCommand, TrustCommand,
+    CacheCommand, Cli, CollectionCommand, Command, DepsCommand, LibraryCommand, RepoCommand,
+    RotationCommand, TrustCommand,
 };
 use ricekit::core::{apply, backup, recovery, rollback, state, transaction, LibraryLock};
 use ricekit::dependencies::{
@@ -17,6 +18,9 @@ use ricekit::error::{Result, RiceKitError};
 use ricekit::library::{self, query::Filters, JsonOutput, JsonRice, Library};
 use ricekit::manifest;
 use ricekit::remote::{self, resolver as remote_resolver, Remote};
+use ricekit::rotation::{
+    self, approval::Approval, history, scheduler, session, transaction as rot_tx,
+};
 use ricekit::system::filesystem::{open_append, RicekitPaths};
 use ricekit::system::{self, process};
 use tracing::Level;
@@ -130,6 +134,47 @@ fn dispatch(cli: &Cli, paths: &RicekitPaths) -> Result<()> {
         Command::Library { action } => match action {
             LibraryCommand::Check => command_library_check(&library),
             LibraryCommand::Repair { dry_run } => command_library_repair(&library, paths, *dry_run),
+        },
+        Command::Collection { action } => match action {
+            CollectionCommand::Create { name } => command_collection_create(paths, name),
+            CollectionCommand::Add { name, rice } => {
+                command_collection_add(paths, &library, name, rice)
+            }
+            CollectionCommand::Remove { name, rice } => {
+                command_collection_remove(paths, name, rice)
+            }
+            CollectionCommand::Reorder {
+                name,
+                rice,
+                position,
+            } => command_collection_reorder(paths, name, rice, *position),
+            CollectionCommand::List { json } => command_collection_list(paths, *json),
+            CollectionCommand::Info { name, json } => command_collection_info(paths, name, *json),
+            CollectionCommand::Delete { name } => command_collection_delete(paths, name),
+        },
+        Command::Rotation { action } => match action {
+            RotationCommand::Configure => command_rotation_configure(paths),
+            RotationCommand::Schedule { dry_run } => command_rotation_schedule(paths, *dry_run),
+            RotationCommand::Enable => command_rotation_enable(paths, true),
+            RotationCommand::Disable => command_rotation_enable(paths, false),
+            RotationCommand::Pause => command_rotation_pause(paths, true),
+            RotationCommand::Resume => command_rotation_pause(paths, false),
+            RotationCommand::Status { verbose, json } => {
+                command_rotation_status(paths, *verbose, *json)
+            }
+            RotationCommand::Next { dry_run } => command_rotation_next(paths, &library, *dry_run),
+            RotationCommand::Previous { dry_run } => command_rotation_previous(paths, *dry_run),
+            RotationCommand::Run { scheduled, dry_run } => {
+                command_rotation_run(paths, *scheduled, *dry_run)
+            }
+            RotationCommand::History { verbose, json } => {
+                command_rotation_history(paths, *verbose, *json)
+            }
+            RotationCommand::Doctor { json } => command_rotation_doctor(paths, *json),
+            RotationCommand::Recover { dry_run } => command_rotation_recover(paths, *dry_run),
+            RotationCommand::Approve { rice } => command_rotation_approve(paths, &library, rice),
+            RotationCommand::Revoke { rice } => command_rotation_revoke(paths, rice),
+            RotationCommand::Approvals { json } => command_rotation_approvals(paths, *json),
         },
         Command::Deps { action } => match action {
             DepsCommand::Check { rice, json } => command_deps_check(paths, &library, rice, *json),
@@ -1696,6 +1741,464 @@ fn command_deps_recover(paths: &RicekitPaths, dry_run: bool) -> Result<()> {
         };
         tx.finish(paths, phase)?;
         println!("[RECONCILED] {} -> {:?}", tx.id, phase);
+    }
+    Ok(())
+}
+
+fn command_collection_create(paths: &RicekitPaths, name: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut collections = rotation::collection::Collections::load(paths)?;
+    collections.create(name)?;
+    collections.save(paths)?;
+    let mut config = rotation::config::RotationConfig::load(paths)?;
+    if config.rotation.collection.is_empty() {
+        config.rotation.collection = name.to_string();
+        config.save(paths)?;
+    }
+    println!("Collection created: {name}");
+    Ok(())
+}
+
+fn split_pin(rice: &str) -> Result<(String, Option<String>)> {
+    match rice.split_once('@') {
+        Some((id, version)) if !id.is_empty() && !version.is_empty() => {
+            Ok((id.to_string(), Some(version.to_string())))
+        }
+        Some((id, _)) => Ok((id.to_string(), None)),
+        None => Ok((rice.to_string(), None)),
+    }
+}
+
+fn command_collection_add(
+    paths: &RicekitPaths,
+    library: &Library,
+    name: &str,
+    rice: &str,
+) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let (id, version) = split_pin(rice)?;
+    let entry = rotation::collection::Collections::pinned_entry(library, &id, version.as_deref())?;
+    let mut collections = rotation::collection::Collections::load(paths)?;
+    collections.add(name, entry)?;
+    collections.save(paths)?;
+    println!("Added {rice} to {name}");
+    Ok(())
+}
+
+fn command_collection_remove(paths: &RicekitPaths, name: &str, rice: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let (id, version) = split_pin(rice)?;
+    let version = version
+        .ok_or_else(|| RiceKitError::Validation("version is required for removal".into()))?;
+    let mut collections = rotation::collection::Collections::load(paths)?;
+    collections.remove(name, &id, &version)?;
+    collections.save(paths)?;
+    println!("Removed {id}@{version} from {name}");
+    Ok(())
+}
+
+fn command_collection_reorder(
+    paths: &RicekitPaths,
+    name: &str,
+    rice: &str,
+    position: usize,
+) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let (id, version) = split_pin(rice)?;
+    let version = version
+        .ok_or_else(|| RiceKitError::Validation("version is required for reorder".into()))?;
+    let mut collections = rotation::collection::Collections::load(paths)?;
+    collections.reorder(name, &id, &version, position)?;
+    collections.save(paths)?;
+    println!("Moved {id}@{version} to position {position} in {name}");
+    Ok(())
+}
+
+fn command_collection_list(paths: &RicekitPaths, json: bool) -> Result<()> {
+    let collections = rotation::collection::Collections::load(paths)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&collections)?);
+        return Ok(());
+    }
+    for (name, entries) in &collections.collections {
+        println!("{name}: {} pinned package(s)", entries.len());
+    }
+    if collections.collections.is_empty() {
+        println!("No collections configured.");
+    }
+    Ok(())
+}
+
+fn command_collection_info(paths: &RicekitPaths, name: &str, json: bool) -> Result<()> {
+    let collections = rotation::collection::Collections::load(paths)?;
+    let entries = collections
+        .collections
+        .get(name)
+        .ok_or_else(|| RiceKitError::Validation(format!("collection not found: {name}")))?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(entries)?);
+        return Ok(());
+    }
+    println!("Collection: {name}");
+    for (index, entry) in entries.iter().enumerate() {
+        println!(
+            "  {index}. {}@{}  approved={}",
+            entry.id, entry.version, entry.approved
+        );
+    }
+    Ok(())
+}
+
+fn command_collection_delete(paths: &RicekitPaths, name: &str) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut collections = rotation::collection::Collections::load(paths)?;
+    collections.delete(name)?;
+    collections.save(paths)?;
+    println!("Collection deleted: {name}. Packages were not removed.");
+    Ok(())
+}
+
+fn command_rotation_approve(paths: &RicekitPaths, library: &Library, rice: &str) -> Result<()> {
+    let resolved = library.resolve(rice)?;
+    let record = resolved
+        .record
+        .ok_or_else(|| RiceKitError::Validation("package must be in the local library".into()))?;
+    println!("Package: {}@{}", record.id, record.version);
+    println!("Content hash: {}", record.content_hash);
+    println!(
+        "Source: {}",
+        if resolved.from_library {
+            "local library"
+        } else {
+            "external"
+        }
+    );
+    println!(
+        "Provenance: {:?}",
+        ricekit::remote::provenance::ProvenanceStore::load(paths)?.get(&record.id, &record.version)
+    );
+    println!("Declared dependencies: {:?}", record.tags);
+    println!("Limitations: desktop configurations may execute code; approval is not a security guarantee.");
+    if !confirm("Approve this exact package for unattended rotation?")? {
+        return Err(RiceKitError::Cancelled);
+    }
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut approvals = rotation::approval::Approvals::load(paths)?;
+    approvals.approve(Approval::new_approval(
+        &record.id,
+        &record.version,
+        &record.content_hash,
+        "local",
+    ))?;
+    approvals.save(paths)?;
+    println!("Approved {}@{}", record.id, record.version);
+    Ok(())
+}
+
+fn command_rotation_revoke(paths: &RicekitPaths, rice: &str) -> Result<()> {
+    let (id, version) = split_pin(rice)?;
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut approvals = rotation::approval::Approvals::load(paths)?;
+    let version = version.ok_or_else(|| RiceKitError::Validation("version is required".into()))?;
+    approvals.revoke(&id, &version)?;
+    approvals.save(paths)?;
+    println!("Revoked {id}@{version}");
+    Ok(())
+}
+
+fn command_rotation_approvals(paths: &RicekitPaths, json: bool) -> Result<()> {
+    let approvals = rotation::approval::Approvals::load(paths)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&approvals)?);
+        return Ok(());
+    }
+    for (key, value) in &approvals.entries {
+        println!("{}  {}  {}", key, value.content_hash, value.approved_at);
+    }
+    if approvals.entries.is_empty() {
+        println!("No approvals recorded.");
+    }
+    Ok(())
+}
+
+fn command_rotation_configure(paths: &RicekitPaths) -> Result<()> {
+    let config = rotation::config::RotationConfig::load(paths)?;
+    println!(
+        "Rotation configuration: {}",
+        paths.config_dir().join("rotation.toml").display()
+    );
+    println!("  enabled: {}", config.rotation.enabled);
+    println!("  collection: {}", config.rotation.collection);
+    println!("  strategy: {:?}", config.rotation.selection);
+    println!(
+        "  schedule: {:?} at {}",
+        config.schedule.kind, config.schedule.time
+    );
+    Ok(())
+}
+
+fn command_rotation_schedule(paths: &RicekitPaths, dry_run: bool) -> Result<()> {
+    let config = rotation::config::RotationConfig::load(paths)?;
+    let expression = scheduler::calendar_expression(&config)?;
+    let executable = std::env::current_exe()?.display().to_string();
+    let (service, timer) = rotation::backends::systemd::generate_units(&executable, &expression)?;
+    rotation::backends::systemd::validate_units(&service, &timer)?;
+    println!("Service unit:\n{service}");
+    println!("Timer unit:\n{timer}");
+    if dry_run {
+        println!("No units were installed.");
+        return Ok(());
+    }
+    if !confirm("Install and enable user systemd rotation units?")? {
+        return Err(RiceKitError::Cancelled);
+    }
+    rotation::backends::systemd::install(paths, &service, &timer)?;
+    println!(
+        "Timer status: {}",
+        rotation::backends::systemd::timer_status()
+    );
+    Ok(())
+}
+
+fn command_rotation_enable(paths: &RicekitPaths, enable: bool) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut config = rotation::config::RotationConfig::load(paths)?;
+    config.rotation.enabled = enable;
+    config.save(paths)?;
+    println!(
+        "Rotation {}",
+        if enable {
+            "enabled in configuration"
+        } else {
+            "disabled in configuration"
+        }
+    );
+    if !enable {
+        let _ = rotation::backends::systemd::disable(paths);
+    }
+    Ok(())
+}
+
+fn command_rotation_pause(paths: &RicekitPaths, pause: bool) -> Result<()> {
+    let _lock = LibraryLock::acquire(paths)?;
+    let mut state = rotation::selection::RotationState::load(paths)?;
+    state.paused = pause;
+    state.pause_reason = if pause {
+        "paused by user".into()
+    } else {
+        String::new()
+    };
+    if !pause {
+        rotation::recovery::clear_recovery(&mut state);
+    }
+    state.save(paths)?;
+    println!("Rotation {}", if pause { "paused" } else { "resumed" });
+    Ok(())
+}
+
+fn command_rotation_status(paths: &RicekitPaths, verbose: bool, json: bool) -> Result<()> {
+    let config = rotation::config::RotationConfig::load(paths)?;
+    let state = rotation::selection::RotationState::load(paths)?;
+    let collections = rotation::collection::Collections::load(paths)?;
+    let approvals = rotation::approval::Approvals::load(paths)?;
+    let entries = collections
+        .collections
+        .get(&config.rotation.collection)
+        .cloned()
+        .unwrap_or_default();
+    let (_, candidates, _) = rotation::executor::eligible_candidates(paths)?;
+    let eligible = candidates
+        .iter()
+        .filter(|c| c.eligibility == rotation::eligibility::Eligibility::Eligible)
+        .count();
+    if json {
+        let value = serde_json::json!({
+            "schema_version": 1,
+            "enabled": config.rotation.enabled,
+            "paused": state.paused,
+            "collection": config.rotation.collection,
+            "strategy": format!("{:?}", config.rotation.selection),
+            "current": state.current,
+            "eligible": eligible,
+            "timer": rotation::backends::systemd::timer_status(),
+            "recovery_required": state.recovery_required
+        });
+        println!("{value}");
+        return Ok(());
+    }
+    println!("RICEKIT ROTATION STATUS\n");
+    println!(
+        "Status: {}",
+        if state.recovery_required {
+            "Recovery required"
+        } else if state.paused {
+            "Paused"
+        } else if config.rotation.enabled {
+            "Enabled"
+        } else {
+            "Disabled"
+        }
+    );
+    println!("Collection: {}", config.rotation.collection);
+    println!("Selection: {:?}", config.rotation.selection);
+    println!(
+        "Schedule: {:?} at {}",
+        config.schedule.kind, config.schedule.time
+    );
+    println!("Current rice: {:?}", state.current);
+    println!("Eligible packages: {eligible}");
+    println!(
+        "Approved entries: {}",
+        entries
+            .iter()
+            .filter(|e| approvals.is_approved(&e.id, &e.version, &e.content_hash))
+            .count()
+    );
+    println!(
+        "Timer status: {}",
+        rotation::backends::systemd::timer_status()
+    );
+    if verbose {
+        println!("Pause reason: {}", state.pause_reason);
+    }
+    Ok(())
+}
+
+fn rotation_selected(paths: &RicekitPaths) -> Result<String> {
+    let (config, candidates, state) = rotation::executor::eligible_candidates(paths)?;
+    let chosen = rotation::executor::choose(&config, &candidates, &state).ok_or_else(|| {
+        RiceKitError::Validation("no eligible approved package is available".into())
+    })?;
+    Ok(format!("{}@{}", chosen.id, chosen.version))
+}
+
+fn command_rotation_next(paths: &RicekitPaths, _library: &Library, dry_run: bool) -> Result<()> {
+    let spec = rotation_selected(paths)?;
+    if !dry_run && !confirm(&format!("Apply next rotation rice {spec}?"))? {
+        return Err(RiceKitError::Cancelled);
+    }
+    let result = rotation::Rotation::open(paths).run(&spec, false, dry_run)?;
+    println!("Rotation next: {} -> {}", result.selected, result.result);
+    Ok(())
+}
+
+fn command_rotation_previous(paths: &RicekitPaths, dry_run: bool) -> Result<()> {
+    let history = history::RotationHistory::load(paths)?;
+    let previous = history
+        .records
+        .iter()
+        .rev()
+        .find(|record| record.result == "SUCCESS")
+        .and_then(|record| record.selected.clone())
+        .ok_or_else(|| RiceKitError::Validation("no previous successful rotation found".into()))?;
+    let result = rotation::Rotation::open(paths).run(&previous, false, dry_run)?;
+    println!(
+        "Rotation previous: {} -> {}",
+        result.selected, result.result
+    );
+    Ok(())
+}
+
+fn command_rotation_run(paths: &RicekitPaths, scheduled: bool, dry_run: bool) -> Result<()> {
+    let spec = if scheduled {
+        rotation::scheduler::should_run(
+            &rotation::config::RotationConfig::load(paths)?,
+            &rotation::selection::RotationState::load(paths)?,
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_secs(),
+        )?;
+        rotation_selected(paths)?
+    } else {
+        rotation_selected(paths)?
+    };
+    let result = rotation::Rotation::open(paths).run(&spec, scheduled, dry_run)?;
+    println!("Rotation run: {} -> {}", result.selected, result.result);
+    Ok(())
+}
+
+fn command_rotation_history(paths: &RicekitPaths, verbose: bool, json: bool) -> Result<()> {
+    let history = history::RotationHistory::load(paths)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&history)?);
+        return Ok(());
+    }
+    println!("ROTATION HISTORY\n");
+    for record in &history.records {
+        println!(
+            "{}  {}  {}",
+            record.executed_at,
+            record.selected.clone().unwrap_or_default(),
+            record.result
+        );
+        if verbose {
+            println!(
+                "    core: {:?} reason: {}",
+                record.core_transaction, record.failure_reason
+            );
+        }
+    }
+    if history.records.is_empty() {
+        println!("No rotation history.");
+    }
+    Ok(())
+}
+
+fn command_rotation_doctor(paths: &RicekitPaths, json: bool) -> Result<()> {
+    let config = rotation::config::RotationConfig::load(paths)?;
+    let state = rotation::selection::RotationState::load(paths)?;
+    let session = session::assess();
+    let unattended = cfg!(feature = "unattended-rotation");
+    if json {
+        let value = serde_json::json!({
+            "schema_version": 1,
+            "enabled": config.rotation.enabled,
+            "session": session.as_str(),
+            "unattended_capability": unattended,
+            "timer": rotation::backends::systemd::timer_status(),
+            "paused": state.paused,
+            "recovery_required": state.recovery_required
+        });
+        println!("{value}");
+        return Ok(());
+    }
+    println!("RICEKIT ROTATION DOCTOR\n");
+    println!("Status: {}", if state.paused { "Paused" } else { "Active" });
+    println!("Collection: {}", config.rotation.collection);
+    println!("Strategy: {:?}", config.rotation.selection);
+    println!("Session: {}", session.as_str());
+    println!(
+        "Unattended capability: {}",
+        if unattended {
+            "available"
+        } else {
+            "unavailable in this build"
+        }
+    );
+    println!("Timer: {}", rotation::backends::systemd::timer_status());
+    println!(
+        "Reason: {}",
+        if unattended {
+            "none"
+        } else {
+            "Desktop verification required."
+        }
+    );
+    Ok(())
+}
+
+fn command_rotation_recover(paths: &RicekitPaths, dry_run: bool) -> Result<()> {
+    let messages = rotation::Rotation::open(paths).recover(dry_run)?;
+    if messages.is_empty() {
+        println!("No unfinished rotation operations.");
+    }
+    for message in messages {
+        println!("{message}");
+    }
+    let pending = rot_tx::pending(paths)?;
+    if !pending.is_empty() {
+        println!("Pending core rotation transactions: {}", pending.len());
     }
     Ok(())
 }

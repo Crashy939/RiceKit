@@ -8,7 +8,7 @@ use clap::{Parser, Subcommand};
 #[derive(Debug, Parser)]
 #[command(
     name = "ricectl",
-    version = "0.4.0",
+    version = "0.5.0",
     about = "RiceKit — declarative Linux desktop rice manager",
     long_about = None
 )]
@@ -137,6 +137,18 @@ pub enum Command {
         include_current: bool,
     },
 
+    /// Manage named collections of pinned rices.
+    Collection {
+        #[command(subcommand)]
+        action: CollectionCommand,
+    },
+
+    /// Configure and run desktop rotation.
+    Rotation {
+        #[command(subcommand)]
+        action: RotationCommand,
+    },
+
     /// Inspect and manage rice dependencies.
     Deps {
         #[command(subcommand)]
@@ -222,6 +234,97 @@ pub enum Command {
     Transactions {
         #[arg(long)]
         id: Option<String>,
+    },
+}
+
+/// Subcommands of `ricectl collection`.
+#[derive(Debug, Subcommand)]
+pub enum CollectionCommand {
+    Create {
+        name: String,
+    },
+    Add {
+        name: String,
+        rice: String,
+    },
+    Remove {
+        name: String,
+        rice: String,
+    },
+    Reorder {
+        name: String,
+        rice: String,
+        position: usize,
+    },
+    List {
+        #[arg(long)]
+        json: bool,
+    },
+    Info {
+        name: String,
+        #[arg(long)]
+        json: bool,
+    },
+    Delete {
+        name: String,
+    },
+}
+
+/// Subcommands of `ricectl rotation`.
+#[derive(Debug, Subcommand)]
+pub enum RotationCommand {
+    Configure,
+    Schedule {
+        #[arg(long)]
+        dry_run: bool,
+    },
+    Enable,
+    Disable,
+    Pause,
+    Resume,
+    Status {
+        #[arg(long)]
+        verbose: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    Next {
+        #[arg(long)]
+        dry_run: bool,
+    },
+    Previous {
+        #[arg(long)]
+        dry_run: bool,
+    },
+    Run {
+        #[arg(long)]
+        scheduled: bool,
+        #[arg(long)]
+        dry_run: bool,
+    },
+    History {
+        #[arg(long)]
+        verbose: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    Doctor {
+        #[arg(long)]
+        json: bool,
+    },
+    Recover {
+        #[arg(long)]
+        dry_run: bool,
+    },
+    Approve {
+        rice: String,
+    },
+    Revoke {
+        rice: String,
+    },
+    Approvals {
+        #[arg(long)]
+        json: bool,
     },
 }
 

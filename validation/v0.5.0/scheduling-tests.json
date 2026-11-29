@@ -1,0 +1,11 @@
+{
+  "daily_365_occurrences": "PASS",
+  "weekly_52_occurrences": "PASS",
+  "missed_execution_skip": "PASS",
+  "missed_execution_catch_up": "PASS",
+  "invalid_schedule_rejected": "PASS",
+  "custom_expression_injection_rejected": "PASS",
+  "on_login": "PARTIAL - no verified session-ready event",
+  "timezone": "PARTIAL - local times treated as UTC in this build",
+  "daylight_saving": "NOT_IMPLEMENTED"
+}
