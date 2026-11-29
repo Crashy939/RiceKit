@@ -1,0 +1,25 @@
+REGRESSION VERIFICATION — v0.6.2 baseline (develop/v0.6.2)
+
+Source: 74ddc206ff044d49504044d3cde511741c485a19 (tag v0.6.1 evidence commit)
+Working tree at start: clean.
+
+Commands executed:
+  cargo fmt --all -- --check                                  PASS
+  cargo clippy --workspace --all-targets --all-features -- -D warnings   PASS
+  cargo test --workspace --locked                             PASS
+  cargo check --workspace --locked                            PASS
+  cargo build --workspace --release --locked                  PASS
+
+Automated tests: 135 passed (132 engine + 3 headless presentation-model
+tests). New engine tests in v0.6.2: 0. New presentation tests: 0. New widget
+interaction tests: 0. No failing test was removed.
+
+Independent CLI build: verified in v0.6.1 by `ldd` (no GTK/GLib libraries in
+ricectl) and `cargo build --release --locked -p ricekit`. No code changed in
+v0.6.2, so this result is inherited, not re-executed.
+
+Build features: default. `real-install` and `unattended-rotation` remain
+disabled; no test hook was introduced.
+
+NOTE: Passing these regressions does not satisfy GATE A, B or C. They confirm
+only that the inherited source still builds and passes its automated suite.

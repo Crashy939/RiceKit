@@ -1,0 +1,15 @@
+{
+  "status": "SKIPPED",
+  "reason": "no disposable desktop and no interrupted transaction generated through GUI controls",
+  "interrupted_transaction_generated": false,
+  "pending_recovery_detected_by_gui": false,
+  "inspect_transaction": "SKIPPED",
+  "preview_recovery": "SKIPPED",
+  "execute_recovery_through_gui": "SKIPPED",
+  "preview_rollback": "SKIPPED",
+  "restore_previous_configuration": "SKIPPED",
+  "restored_files_verified": false,
+  "restored_permissions_verified": false,
+  "idempotence_checked": false,
+  "cli_recovery_independently_available": true
+}

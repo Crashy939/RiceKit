@@ -1,0 +1,84 @@
+{
+  "GATE_A_graphical_reliability": {
+    "status": "PARTIAL",
+    "required": [
+      "complete application plan",
+      "functional confirmation",
+      "detailed results",
+      "functional rollback",
+      "functional recovery",
+      "actual GUI interaction tests",
+      "GUI/CLI concurrency"
+    ],
+    "passed": [
+      "GUI launch and page navigation under Xvfb"
+    ],
+    "failed": [],
+    "blocked": [
+      "complete grouped plan dialog",
+      "detailed result dialog",
+      "GUI-driven rollback",
+      "GUI-driven recovery",
+      "widget interaction tests",
+      "GUI/CLI concurrency"
+    ],
+    "reason": "ENV-001 blocker prevents the desktop-dependent acceptance tests; several GUI workflows remain partial"
+  },
+  "GATE_B_desktop_reliability": {
+    "status": "SKIPPED",
+    "required": [
+      "real Wayland session",
+      "real GUI-driven Hyprland application",
+      "real rollback",
+      "invalid configuration recovery",
+      "managed component lifecycle",
+      "original files and permissions restored"
+    ],
+    "reason": "No disposable Arch/Hyprland environment prepared; primary desktop deliberately untouched",
+    "gate_cannot_pass_without": "ENV-001"
+  },
+  "GATE_C_content_security": {
+    "status": "PARTIAL",
+    "required": [
+      "sandboxed image decoding",
+      "enforced decoded limits",
+      "bounded caches",
+      "filesystem safety",
+      "ENOSPC recovery",
+      "no unresolved critical defects"
+    ],
+    "passed": [
+      "compressed size and format gate before decoding",
+      "plain-text metadata sanitization"
+    ],
+    "blocked": [
+      "Glycin/sandboxed decoder",
+      "decoded dimension/pixel/allocation limits",
+      "bounded thumbnail caches",
+      "filesystem race protection",
+      "ENOSPC recovery"
+    ],
+    "reason": "Only pre-decode checks exist; fault-injection resources and decoder integration unavailable"
+  },
+  "GATE_D_remote_distribution": {
+    "status": "SKIPPED",
+    "required": [
+      "real HTTPS verification",
+      "trust enforcement",
+      "archive extraction security",
+      "resource exhaustion tests",
+      "dependency vulnerability audit",
+      "license compatibility review"
+    ],
+    "reason": "No controlled TLS fixtures; cargo-audit and license scanner unavailable"
+  },
+  "GATE_E_optional_capabilities": {
+    "status": "RESTRICTED",
+    "real_install": "disabled and unverified",
+    "unattended_rotation": "disabled and unverified",
+    "reason": "No authorized disposable Arch environment or real systemd session"
+  },
+  "mandatory_gates_passed": false,
+  "release_tag_created": false,
+  "reason_no_tag": "Gates A, B and C are mandatory and did not pass"
+}

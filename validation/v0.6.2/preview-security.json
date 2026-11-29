@@ -1,0 +1,39 @@
+{
+  "status": "PARTIAL",
+  "sandboxed_decoder": "NOT_IMPLEMENTED",
+  "pipeline": "single pre-check in ricekit_gui::preview_allowed before gtk::Picture loads a path",
+  "compressed_input_limit_bytes": 16777216,
+  "max_width": "not enforced",
+  "max_height": "not enforced",
+  "max_pixels": "not enforced",
+  "max_decoded_allocation": "not enforced",
+  "max_concurrent_decoders": "not enforced",
+  "thumbnail_width": "not implemented",
+  "thumbnail_memory_cache_bytes": "not implemented",
+  "thumbnail_disk_cache_bytes": "not implemented",
+  "decoding_timeout_seconds": "not implemented",
+  "animated_images": "not explicitly rejected by decoder (no decoder integration)",
+  "content_validation": "extension and size only; actual decoded content not validated before GTK decode",
+  "untrusted_svg": "rejected by extension allowlist",
+  "checked_arithmetic": "not applicable (no dimension calculations implemented)",
+  "tests_recorded": [
+    "preview_rejects_unsupported_and_oversized_files (v0.6.1)"
+  ],
+  "untested_cases": [
+    "valid PNG/JPEG/WebP decode",
+    "truncated images",
+    "malformed images",
+    "wrong extensions",
+    "oversized dimensions",
+    "excessive pixels",
+    "excessive allocation",
+    "highly compressed oversized content",
+    "concurrent decoders",
+    "decoder timeout",
+    "decoder failure",
+    "cache eviction",
+    "cancellation"
+  ],
+  "actual_decoded_memory_measured": false,
+  "fallback": "placeholder shown when pre-check fails"
+}
