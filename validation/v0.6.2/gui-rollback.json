@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "interaction": "AT-SPI accessible actions on Review Rollback and Confirm Rollback",
+  "transaction_id": "20261130-041339-1883-18ecb76a9f819d68",
+  "result": "Configuration files restored",
+  "original_file_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17",
+  "original_permissions": "644 tester:tester",
+  "runtime_restored": {
+    "gaps_in": 5,
+    "gaps_out": 20,
+    "border_size": 1
+  },
+  "active_rice": "none",
+  "pending_recovery": false,
+  "unmanaged_processes_affected": 0,
+  "evidence": [
+    "screenshots/native-wayland-rollback-review.png",
+    "screenshots/native-wayland-restored.png"
+  ]
+}

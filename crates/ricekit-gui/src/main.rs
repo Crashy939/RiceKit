@@ -12,6 +12,10 @@ use ricekit::system::filesystem::RicekitPaths;
 fn main() {
     let application = gtk::Application::builder()
         .application_id("org.ricekit.RiceKit")
+        // Each launcher owns its window and its own validated session
+        // context. A second process must never forward activation to an
+        // instance started under a different display backend or compositor.
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
         .build();
 
     application.connect_activate(|app| {

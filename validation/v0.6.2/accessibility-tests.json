@@ -1,0 +1,18 @@
+{
+  "atspi_available": true,
+  "session_bus": "unix:path=/tmp/dbus-O4LNVsiVNB,guid=d4e513c31db7801644da27f66b0cf3a0",
+  "gtk_a11y": "atspi",
+  "application_discovered": "ricekit (role application)",
+  "controls": {
+    "Review Application": "PASS (button Apply action click)",
+    "Confirm Apply": "PASS (accessible action click)",
+    "Cancel Application": "PASS (accessible action click)",
+    "Review Rollback": "PASS (accessible action click)",
+    "Confirm Rollback": "PASS (accessible action click)",
+    "Cancel Rollback": "PASS (accessible action click)",
+    "Inspect Result": "present (action not separately exercised)"
+  },
+  "mechanism": "Atspi.Accessible.do_action(0) on visible GTK buttons discovered by role and name",
+  "state_synchronization": "wait for accessible controls to appear rather than fixed sleeps",
+  "bypassed_engine": false
+}

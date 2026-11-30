@@ -1,5 +1,5 @@
 {
-  "status": "PASS (engine CLI apply) / BLOCKED (GUI attribution)",
+  "status": "PASS (native Wayland GUI apply and rollback)",
   "distinction": {
     "files_written": true,
     "configuration_reloaded": true,
@@ -34,6 +34,11 @@
   "lua_source_scanned_for_arbitrary_behavior": false,
   "rollback_on_verification_failure": "implemented via the existing fail_apply recovery path",
   "offline_file_restoration_independent": true,
-  "gui_driven_apply_verified": false,
-  "note": "See checkpoint.md: the GUI confirmation dialog did not appear with the active-session environment, so the verified apply remains a CLI result."
+  "gui_driven_apply_verified": true,
+  "note": "Verified through AT-SPI accessible actions on visible GTK controls; no CLI apply or rollback was substituted.",
+  "gui_driven_rollback_verified": true,
+  "evidence": [
+    "native-wayland-interaction.json",
+    "gui-rollback.json"
+  ]
 }

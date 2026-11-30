@@ -1,0 +1,16 @@
+{
+  "root_cause_apply": "The previous AlertDialog-based confirmation did not present reliably when the GUI process carried an active Hyprland session. The click path was replaced by an in-window review page built from ordinary GTK buttons.",
+  "root_cause_rollback": "Same modal-dialog presentation problem; rollback review now uses the same in-window review page.",
+  "main_thread_blocking_detected": true,
+  "main_thread_fix": "Plan generation, compositor queries, integrity checks and transaction execution now run in worker threads; the GTK main thread only presents state.",
+  "instance_conflict": "GApplication was unique, so a launcher with a new environment could forward activation to an older process. NON_UNIQUE is now set.",
+  "worker_communication_failure": false,
+  "dialog_presentation_failure": true,
+  "implemented_correction": "Structured trace events, in-window review pages, accessible identifiers, worker-based plan/execute flow, explicit session context, NON_UNIQUE application.",
+  "cases": {
+    "A_xvfb_without_session": "PARTIAL: navigation worked; card-button clicks unreliable",
+    "B_xvfb_with_valid_session": "PARTIAL: same click unreliability before the review-page fix",
+    "C_native_wayland_with_session": "PASS after fix via AT-SPI actions",
+    "D_native_wayland_without_context": "NOT_TESTED (application launches offline; recovery remains available)"
+  }
+}

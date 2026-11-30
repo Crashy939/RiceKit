@@ -12,7 +12,9 @@ use ricekit::rotation;
 use ricekit::system::filesystem::RicekitPaths;
 
 use crate::prefs::{GuiPrefs, ThemePref};
-use crate::worker::{self, Msg};
+use crate::worker::{self, Msg, PlanAction, SessionContext};
+use std::cell::RefCell;
+use std::rc::Rc;
 
 const CSS: &str = "
 window { background: #111318; color: #F4F4F5; }
@@ -26,6 +28,12 @@ window { background: #111318; color: #F4F4F5; }
 
 fn send(sender: &Sender<Msg>, message: Msg) {
     let _ = sender.send_blocking(message);
+}
+
+fn accessible<W: IsA<gtk::Widget> + IsA<gtk::Accessible>>(widget: &W, name: &str, id: &str) {
+    widget.set_widget_name(id);
+    widget.set_tooltip_text(Some(name));
+    widget.update_property(&[gtk::accessible::Property::Label(name)]);
 }
 
 pub fn apply_theme(prefs: &GuiPrefs) {
@@ -153,6 +161,7 @@ fn overview_page(
     paths: &RicekitPaths,
     window: &gtk::ApplicationWindow,
     sender: &Sender<Msg>,
+    context: &SessionContext,
 ) -> gtk::Widget {
     let box_ = gtk::Box::new(gtk::Orientation::Vertical, 12);
     box_.set_margin_top(18);
@@ -193,23 +202,21 @@ fn overview_page(
         worker::spawn_diagnostics(doctor_paths.clone(), doctor_sender.clone())
     });
     let rollback = gtk::Button::with_label("Restore Previous Configuration");
+    accessible(&rollback, "Review Rollback", "review-rollback");
     let rollback_sender = sender.clone();
     let rollback_paths = paths.clone();
-    let rollback_window = window.clone();
+    let rollback_context = context.clone();
     rollback.connect_clicked(move |_| {
-        confirm(
-            &rollback_window,
-            "Restore previous configuration?",
-            "The last backup will be restored. No packages will be removed.",
-            {
-                let sender = rollback_sender.clone();
-                let paths = rollback_paths.clone();
-                move |answer| {
-                    if answer == 1 {
-                        worker::spawn_rollback(paths.clone(), sender.clone())
-                    }
-                }
-            },
+        worker::trace(
+            "USER_CANCELLED",
+            "n/a",
+            "not-applicable",
+            "rollback review requested",
+        );
+        worker::spawn_prepare_rollback(
+            rollback_paths.clone(),
+            rollback_context.clone(),
+            rollback_sender.clone(),
         );
     });
     actions.append(&doctor);
@@ -223,6 +230,7 @@ fn details_dialog(
     paths: &RicekitPaths,
     spec: &str,
     sender: &Sender<Msg>,
+    context: &SessionContext,
 ) {
     let library = Library::open(paths);
     let info = library.info(spec);
@@ -270,22 +278,14 @@ fn details_dialog(
     let a_sender = sender.clone();
     let a_paths = paths.clone();
     let a_spec = spec.to_string();
-    let a_window = window.clone();
+    let a_context = context.clone();
     apply.connect_clicked(move |_| {
-        let plan = Library::open(&a_paths)
-            .info(&a_spec)
-            .map(|(_resolved, manifest)| format!(
-                "Package: {}@{}\nFiles managed: {}\nDependencies: required {} / optional {}\nA backup will be created before changes.",
-                manifest.rice.id, manifest.rice.version,
-                manifest.dotfiles.len(), manifest.dependencies.required.len(), manifest.dependencies.optional.len()
-            ))
-            .unwrap_or_else(|error| error.to_string());
-        confirm(&a_window, &format!("Apply {a_spec}?"), &plan, {
-            let sender = a_sender.clone();
-            let paths = a_paths.clone();
-            let spec = a_spec.clone();
-            move |answer| if answer == 1 { worker::spawn_apply(paths.clone(), spec.clone(), sender.clone()) }
-        });
+        worker::spawn_prepare_apply(
+            a_paths.clone(),
+            a_spec.clone(),
+            a_context.clone(),
+            a_sender.clone(),
+        );
     });
     let favorite = gtk::Button::with_label("Favorite");
     let f_paths = paths.clone();
@@ -358,6 +358,7 @@ fn library_page(
     paths: &RicekitPaths,
     window: &gtk::ApplicationWindow,
     sender: &Sender<Msg>,
+    context: &SessionContext,
 ) -> gtk::Widget {
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 10);
     outer.set_margin_top(18);
@@ -381,6 +382,7 @@ fn library_page(
         .and_then(|s| s.active)
         .map(|a| a.rice_id);
     let active_for_sort = active_id.clone();
+    let context_for_sort = context.clone();
     sort_by_date.connect_toggled({
         let flow = flow.clone();
         let paths = paths.clone();
@@ -407,6 +409,7 @@ fn library_page(
                     &sender,
                     &record,
                     active_for_sort.as_deref(),
+                    &context_for_sort,
                 ));
             }
         }
@@ -419,6 +422,7 @@ fn library_page(
             sender,
             record,
             active_id.as_deref(),
+            context,
         ));
     }
 
@@ -484,6 +488,7 @@ fn library_card(
     sender: &Sender<Msg>,
     record: &ricekit::library::registry::LibraryRecord,
     active_id: Option<&str>,
+    context: &SessionContext,
 ) -> gtk::Widget {
     let title = format!("{} {}", record.name, record.version);
     let detail = format!(
@@ -526,26 +531,22 @@ fn library_card(
     let d_window = window.clone();
     let d_sender = sender.clone();
     let d_spec = spec.clone();
-    details.connect_clicked(move |_| details_dialog(&d_window, &d_paths, &d_spec, &d_sender));
+    let d_context = context.clone();
+    details.connect_clicked(move |_| {
+        details_dialog(&d_window, &d_paths, &d_spec, &d_sender, &d_context)
+    });
     let apply = gtk::Button::with_label("Apply");
     let a_sender = sender.clone();
     let a_paths = paths.clone();
     let a_spec = spec.clone();
-    let a_window = window.clone();
+    let a_context = context.clone();
     apply.connect_clicked(move |_| {
-        let plan = format!(
-            "Package {a_spec}\nA backup will be created before any configuration file is modified."
+        worker::spawn_prepare_apply(
+            a_paths.clone(),
+            a_spec.clone(),
+            a_context.clone(),
+            a_sender.clone(),
         );
-        confirm(&a_window, &format!("Apply {a_spec}?"), &plan, {
-            let sender = a_sender.clone();
-            let paths = a_paths.clone();
-            let spec = a_spec.clone();
-            move |answer| {
-                if answer == 1 {
-                    worker::spawn_apply(paths.clone(), spec.clone(), sender.clone())
-                }
-            }
-        });
     });
     actions.append(&verify);
     actions.append(&details);
@@ -885,8 +886,9 @@ fn approve_package(paths: &RicekitPaths, spec: &str) -> ricekit::error::Result<S
 
 fn backups_page(
     paths: &RicekitPaths,
-    window: &gtk::ApplicationWindow,
+    _window: &gtk::ApplicationWindow,
     sender: &Sender<Msg>,
+    context: &SessionContext,
 ) -> gtk::Widget {
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 8);
     outer.set_margin_top(18);
@@ -912,24 +914,12 @@ fn backups_page(
         }
     });
     let rollback = gtk::Button::with_label("Restore Previous Configuration");
+    accessible(&rollback, "Review Rollback", "review-rollback");
     let r_sender = sender.clone();
     let r_paths = paths.clone();
-    let r_window = window.clone();
+    let r_context = context.clone();
     rollback.connect_clicked(move |_| {
-        confirm(
-            &r_window,
-            "Restore previous configuration?",
-            "Only the last backup is restored. No packages are removed.",
-            {
-                let sender = r_sender.clone();
-                let paths = r_paths.clone();
-                move |answer| {
-                    if answer == 1 {
-                        worker::spawn_rollback(paths.clone(), sender.clone())
-                    }
-                }
-            },
-        );
+        worker::spawn_prepare_rollback(r_paths.clone(), r_context.clone(), r_sender.clone());
     });
     outer.append(&create);
     outer.append(&rollback);
@@ -1009,18 +999,153 @@ pub fn build_ui(app: &gtk::Application, paths: RicekitPaths, prefs: GuiPrefs) {
     let stack = gtk::Stack::new();
     stack.set_transition_type(gtk::StackTransitionType::SlideLeftRight);
     let (sender, receiver) = async_channel::unbounded::<Msg>();
+    let context = worker::capture_session_context();
+
+    // In-window review pages: modal dialogs proved unreliable when the
+    // application carries an active compositor session. All consent flows
+    // use ordinary, accessible GTK buttons inside the application window.
+    let apply_state: Rc<RefCell<(String, String)>> =
+        Rc::new(RefCell::new((String::new(), String::new())));
+    let rollback_state: Rc<RefCell<String>> = Rc::new(RefCell::new(String::new()));
+
+    let apply_review = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    apply_review.set_margin_top(18);
+    apply_review.set_margin_start(18);
+    let apply_title = gtk::Label::new(Some("Application Review"));
+    apply_title.add_css_class("title");
+    apply_title.set_xalign(0.0);
+    let apply_detail = gtk::Label::new(Some("No application plan is under review."));
+    apply_detail.set_wrap(true);
+    apply_detail.set_xalign(0.0);
+    let apply_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    let apply_cancel = gtk::Button::with_label("Cancel Application");
+    accessible(&apply_cancel, "Cancel Application", "cancel-application");
+    let apply_confirm = gtk::Button::with_label("Confirm Apply");
+    accessible(&apply_confirm, "Confirm Apply", "confirm-apply");
+    apply_buttons.append(&apply_cancel);
+    apply_buttons.append(&apply_confirm);
+    apply_review.append(&apply_title);
+    apply_review.append(&apply_detail);
+    apply_review.append(&apply_buttons);
+
+    let rollback_review = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    rollback_review.set_margin_top(18);
+    rollback_review.set_margin_start(18);
+    let rollback_title = gtk::Label::new(Some("Rollback Review"));
+    rollback_title.add_css_class("title");
+    rollback_title.set_xalign(0.0);
+    let rollback_detail = gtk::Label::new(Some("No rollback is under review."));
+    rollback_detail.set_wrap(true);
+    rollback_detail.set_xalign(0.0);
+    let rollback_buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    let rollback_cancel = gtk::Button::with_label("Cancel Rollback");
+    accessible(&rollback_cancel, "Cancel Rollback", "cancel-rollback");
+    let rollback_confirm = gtk::Button::with_label("Confirm Rollback");
+    accessible(&rollback_confirm, "Confirm Rollback", "confirm-rollback");
+    rollback_buttons.append(&rollback_cancel);
+    rollback_buttons.append(&rollback_confirm);
+    rollback_review.append(&rollback_title);
+    rollback_review.append(&rollback_detail);
+    rollback_review.append(&rollback_buttons);
+
+    let result_page = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    result_page.set_margin_top(18);
+    result_page.set_margin_start(18);
+    let result_title = gtk::Label::new(Some("Operation Result"));
+    result_title.add_css_class("title");
+    result_title.set_xalign(0.0);
+    let result_detail = gtk::Label::new(Some("No operation has been executed yet."));
+    result_detail.set_wrap(true);
+    result_detail.set_xalign(0.0);
+    let inspect = gtk::Button::with_label("Inspect Result");
+    accessible(&inspect, "Inspect Result", "inspect-result");
+    let rollback_from_result = gtk::Button::with_label("Review Rollback");
+    accessible(&rollback_from_result, "Review Rollback", "review-rollback");
+    result_page.append(&result_title);
+    result_page.append(&result_detail);
+    result_page.append(&inspect);
+    result_page.append(&rollback_from_result);
+    {
+        let paths = paths.clone();
+        let sender = sender.clone();
+        let context = context.clone();
+        rollback_from_result.connect_clicked(move |_| {
+            worker::spawn_prepare_rollback(paths.clone(), context.clone(), sender.clone());
+        });
+    }
+
+    {
+        let stack = stack.clone();
+        let state = apply_state.clone();
+        apply_cancel.connect_clicked(move |_| {
+            worker::trace(
+                "USER_CANCELLED",
+                &state.borrow().0,
+                "cancelled",
+                "apply review",
+            );
+            stack.set_visible_child_name("library");
+        });
+    }
+    {
+        let stack = stack.clone();
+        let paths = paths.clone();
+        let sender = sender.clone();
+        let state = apply_state.clone();
+        apply_confirm.connect_clicked(move |_| {
+            let (id, spec) = state.borrow().clone();
+            if spec.is_empty() {
+                return;
+            }
+            worker::trace("USER_CONFIRMED", &id, "confirmed", &spec);
+            stack.set_visible_child_name("operation-result");
+            worker::spawn_execute_apply(paths.clone(), spec, id, sender.clone());
+        });
+    }
+    {
+        let stack = stack.clone();
+        let state = rollback_state.clone();
+        rollback_cancel.connect_clicked(move |_| {
+            worker::trace(
+                "USER_CANCELLED",
+                &state.borrow(),
+                "cancelled",
+                "rollback review",
+            );
+            stack.set_visible_child_name("overview");
+        });
+    }
+    {
+        let stack = stack.clone();
+        let paths = paths.clone();
+        let sender = sender.clone();
+        let state = rollback_state.clone();
+        rollback_confirm.connect_clicked(move |_| {
+            let id = state.borrow().clone();
+            if id.is_empty() {
+                return;
+            }
+            worker::trace("USER_CONFIRMED", &id, "confirmed", "rollback");
+            stack.set_visible_child_name("operation-result");
+            worker::spawn_execute_rollback(paths.clone(), id, sender.clone());
+        });
+    }
+    {
+        let stack = stack.clone();
+        inspect.connect_clicked(move |_| stack.set_visible_child_name("operation-result"));
+    }
 
     add_page(
         &stack,
         "overview",
         "Overview",
-        overview_page(&paths, &window, &sender),
+        overview_page(&paths, &window, &sender, &context),
     );
     add_page(
         &stack,
         "library",
         "Library",
-        library_page(&paths, &window, &sender),
+        library_page(&paths, &window, &sender, &context),
     );
     add_page(
         &stack,
@@ -1074,7 +1199,7 @@ pub fn build_ui(app: &gtk::Application, paths: RicekitPaths, prefs: GuiPrefs) {
         &stack,
         "backups",
         "Backups",
-        backups_page(&paths, &window, &sender),
+        backups_page(&paths, &window, &sender, &context),
     );
     add_page(
         &stack,
@@ -1088,6 +1213,15 @@ pub fn build_ui(app: &gtk::Application, paths: RicekitPaths, prefs: GuiPrefs) {
         "Settings",
         settings_page(&prefs, &window),
     );
+
+    add_page(&stack, "apply-review", "Application Review", apply_review);
+    add_page(
+        &stack,
+        "rollback-review",
+        "Rollback Review",
+        rollback_review,
+    );
+    add_page(&stack, "operation-result", "Operation Result", result_page);
 
     if let Some(page) = stack.child_by_name(&prefs.startup_page) {
         stack.set_visible_child(&page);
@@ -1112,13 +1246,61 @@ pub fn build_ui(app: &gtk::Application, paths: RicekitPaths, prefs: GuiPrefs) {
     window.set_child(Some(&root));
 
     let status_receiver = status.clone();
+    let stack_receiver = stack.clone();
+    let apply_title_receiver = apply_title.clone();
+    let apply_detail_receiver = apply_detail.clone();
+    let rollback_title_receiver = rollback_title.clone();
+    let rollback_detail_receiver = rollback_detail.clone();
+    let result_title_receiver = result_title.clone();
+    let result_detail_receiver = result_detail.clone();
+    let apply_state_receiver = apply_state.clone();
+    let rollback_state_receiver = rollback_state.clone();
     glib::spawn_future_local(async move {
         while let Ok(message) = receiver.recv().await {
             match message {
-                Msg::Stage(text) => status_receiver.set_label(&format!("Working: {text}")),
+                Msg::Stage(text) => {
+                    status_receiver.set_label(&format!("Working: {text}"));
+                    result_detail_receiver.set_label(&format!("Working: {text}"));
+                }
                 Msg::Done(text) => status_receiver.set_label(&text),
-                Msg::Error(text) => status_receiver.set_label(&format!("Error: {text}")),
+                Msg::Error(text) => {
+                    status_receiver.set_label(&format!("Error: {text}"));
+                    result_title_receiver.set_label("Operation failed");
+                    result_detail_receiver.set_label(&text);
+                    stack_receiver.set_visible_child_name("operation-result");
+                }
                 Msg::Refresh => status_receiver.set_label("State refreshed."),
+                Msg::PlanReady {
+                    id,
+                    title,
+                    detail,
+                    action,
+                } => {
+                    worker::trace("REVIEW_CREATED", &id, "created", &title);
+                    match action {
+                        PlanAction::Apply(spec) => {
+                            apply_title_receiver.set_label(&title);
+                            apply_detail_receiver.set_label(&detail);
+                            *apply_state_receiver.borrow_mut() = (id.clone(), spec);
+                            stack_receiver.set_visible_child_name("apply-review");
+                        }
+                        PlanAction::Rollback => {
+                            rollback_title_receiver.set_label(&title);
+                            rollback_detail_receiver.set_label(&detail);
+                            *rollback_state_receiver.borrow_mut() = id.clone();
+                            stack_receiver.set_visible_child_name("rollback-review");
+                        }
+                    }
+                    worker::trace("REVIEW_PRESENTED", &id, "presented", "in-window review");
+                    status_receiver.set_label("Awaiting confirmation.");
+                }
+                Msg::OperationResult { id, title, detail } => {
+                    worker::trace("OPERATION_RESULT_PRESENTED", &id, "presented", &title);
+                    result_title_receiver.set_label(&title);
+                    result_detail_receiver.set_label(&detail);
+                    stack_receiver.set_visible_child_name("operation-result");
+                    status_receiver.set_label(&title);
+                }
             }
         }
     });
