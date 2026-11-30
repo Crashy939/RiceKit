@@ -1,0 +1,11 @@
+{
+  "status": "PARTIAL",
+  "fault_point": "BEFORE_PROCESS_IDENTITY_PERSISTENCE",
+  "marker_reached": true,
+  "interruption": "SIGKILL via harness after marker",
+  "pending_transaction_detected": true,
+  "recovery_required_enforced": true,
+  "gui_recovery_executed": true,
+  "second_recovery": "No transactions require recovery (idempotent)",
+  "unrelated_processes_affected": 0
+}

@@ -1,11 +1,87 @@
 {
-  "status": "SKIPPED",
-  "reason": "Ordinary release binaries deliberately exclude test hooks; dedicated integration-test build not created in this phase",
-  "affected": [
-    "FAIL-006",
-    "FAIL-008",
-    "LIFE-010",
-    "TEST-008 interrupted lifecycle phases"
-  ],
-  "ordinary_release_test_hooks_enabled": false
+  "FAIL-006-verification": {
+    "test_id": "FAIL-006-verification",
+    "point": "BEFORE_RUNTIME_VERIFICATION",
+    "operation": "apply --yes",
+    "reached": true,
+    "marker": "BEFORE_RUNTIME_VERIFICATION",
+    "kill": false,
+    "output": "RiceKit v0.6.1\nOperation plan: none -> rice-lua-a\n\nFILES\n\n[UPDATE] hypr/hyprland.lua\n\nCOMPONENTS\n\n[START] hyprland\n\nSUMMARY\n\nFiles created: 0\nFiles updated: 1\nFiles removed: 0\nFiles restored: 0\nComponents started: 1\nComponents stopped: 0\nComponents reloaded: 0\nConflicts: 0\n[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\"] keep=[] warnings=[]\nerror: injected fault at BEFORE_RUNTIME_VERIFICATION\nAutomatic rollback completed: 1 restored, 0 removed. Transaction 20261130-103141-55745-18eccc0b867ac585 marked rolled_back.\n",
+    "state": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "waybar": "",
+      "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}"
+    },
+    "fault_point_reached": true,
+    "build": "integration-test"
+  },
+  "FAIL-006-start": {
+    "test_id": "FAIL-006-start",
+    "point": "BEFORE_COMPONENT_START",
+    "operation": "apply --yes",
+    "reached": true,
+    "marker": "BEFORE_COMPONENT_START",
+    "kill": false,
+    "output": " comp-a\n\nFILES\n\n[UPDATE] hypr/hyprland.lua\n[CREATE] hyprpaper/hyprpaper.conf\n[CREATE] kitty/kitty.conf\n[CREATE] waybar/config\n\nCOMPONENTS\n\n[START] hyprland\n[START] hyprpaper\n[START] kitty\n[START] waybar\n\nSUMMARY\n\nFiles created: 3\nFiles updated: 1\nFiles removed: 0\nFiles restored: 0\nComponents started: 4\nComponents stopped: 0\nComponents reloaded: 0\nConflicts: 0\n[RICEKIT_COMPONENT] plan stop=[] start=[\"waybar\"] reload=[\"hyprland\"] keep=[\"hyprpaper\", \"kitty\"] warnings=[\"Hyprpaper is a visual resource and is not started automatically\", \"Kitty is an interactive application and is not started automatically\"]\nerror: managed component waybar exited during startup verification\nAutomatic rollback completed: 1 restored, 3 removed. Transaction 20261130-103238-56111-18eccc18e22c0085 marked rolled_back.\n",
+    "state": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "waybar": "",
+      "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}"
+    },
+    "fault_point_reached": true,
+    "build": "integration-test"
+  },
+  "FAIL-008": {
+    "test_id": "FAIL-008",
+    "point": "BEFORE_ROLLBACK",
+    "operation": "rollback",
+    "reached": true,
+    "marker": "BEFORE_ROLLBACK",
+    "kill": false,
+    "output": "error: injected fault at BEFORE_ROLLBACK\n",
+    "state": {
+      "status": "Active rice: comp-a (comp-a 1.0.1)\nApplied at: 2026-11-30T10:33:24Z\nLast backup: 20261130-103315-56436-18eccc2161c82d4e",
+      "hash": "7896be6c0ef551ce2b1bb872ad2f5264c983c7109d2233e5f6b83bf1d81b0442  /home/tester/.config/hypr/hyprland.lua",
+      "waybar": "56450 waybar",
+      "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}"
+    },
+    "fault_point_reached": true,
+    "build": "integration-test"
+  },
+  "LIFE-010": {
+    "test_id": "LIFE-010",
+    "point": "BEFORE_COMPONENT_RESTORATION",
+    "operation": "rollback",
+    "reached": true,
+    "marker": "BEFORE_COMPONENT_RESTORATION",
+    "kill": false,
+    "output": "error: injected fault at BEFORE_COMPONENT_RESTORATION\n",
+    "state": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "waybar": "56842 waybar",
+      "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}"
+    },
+    "fault_point_reached": true,
+    "build": "integration-test"
+  },
+  "INTERRUPT-startup": {
+    "test_id": "INTERRUPT-startup",
+    "point": "BEFORE_PROCESS_IDENTITY_PERSISTENCE",
+    "operation": "apply --yes",
+    "reached": true,
+    "marker": "BEFORE_PROCESS_IDENTITY_PERSISTENCE",
+    "kill": true,
+    "output": "RiceKit v0.6.1\nOperation plan: none -> comp-a\n\nFILES\n\n[UPDATE] hypr/hyprland.lua\n[CREATE] hyprpaper/hyprpaper.conf\n[CREATE] kitty/kitty.conf\n[CREATE] waybar/config\n\nCOMPONENTS\n\n[START] hyprland\n[START] hyprpaper\n[START] kitty\n[START] waybar\n\nSUMMARY\n\nFiles created: 3\nFiles updated: 1\nFiles removed: 0\nFiles restored: 0\nComponents started: 4\nComponents stopped: 0\nComponents reloaded: 0\nConflicts: 0\n[RICEKIT_COMPONENT] plan stop=[] start=[\"waybar\"] reload=[\"hyprland\"] keep=[\"hyprpaper\", \"kitty\"] warnings=[\"Hyprpaper is a visual resource and is not started automatically\", \"Kitty is an interactive application and is not started automatically\"]\n",
+    "state": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "hash": "7896be6c0ef551ce2b1bb872ad2f5264c983c7109d2233e5f6b83bf1d81b0442  /home/tester/.config/hypr/hyprland.lua",
+      "waybar": "57254 waybar",
+      "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}"
+    },
+    "fault_point_reached": true,
+    "build": "integration-test"
+  }
 }

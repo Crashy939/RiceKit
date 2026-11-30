@@ -281,6 +281,7 @@ pub fn spawn_managed(
         fs::create_dir_all(parent)?;
     }
     fs::write(&path, child.id().to_string())?;
+    crate::system::faults::fault("BEFORE_PROCESS_IDENTITY_PERSISTENCE")?;
     let identity = ManagedIdentity {
         pid: child.id(),
         component: name.to_string(),
@@ -353,11 +354,13 @@ pub fn stop_managed(paths: &super::filesystem::RicekitPaths, name: &str) -> Resu
     let pid = identity.pid;
     let flag = "-TERM";
     let output = run("kill", &[flag, &pid.to_string()])?;
+    crate::system::faults::fault("AFTER_TERMINATION_REQUEST")?;
     if !output.status.success() {
         return Ok(ManagedOutcome::Failed(format!(
             "TERM could not be delivered to verified managed {name} (pid {pid})"
         )));
     }
+    crate::system::faults::fault("BEFORE_TERMINATION_VERIFICATION")?;
     for _ in 0..40 {
         if !Path::new("/proc").join(pid.to_string()).exists() || process_is_zombie(pid) {
             remove_records(paths, name);

@@ -39,3 +39,8 @@ Managed component correction phase:
   component_tests::obsolete_component_is_planned_for_stop,
   and corrected fake-waybar harnesses.
   Total automated tests: 147 passed, 0 failed.
+
+Fault-injection phase:
+  New test: faults_are_noops_without_configuration
+  Total automated tests: 148 passed, 0 failed.
+  Ordinary release build verified to ignore RICEKIT_TEST_FAULT.

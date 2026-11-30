@@ -28,20 +28,19 @@
   "GATE_B_desktop_reliability": {
     "status": "PARTIAL",
     "passed": [
-      "three-rice sequences",
-      "five invalid-configuration scenarios",
-      "managed Waybar startup/shutdown/restoration after correction",
+      "all configuration failure scenarios",
       "startup failure detection",
-      "unmanaged Kitty preservation"
+      "managed component shutdown and restoration",
+      "recovery-required enforcement",
+      "idempotent GUI recovery",
+      "ordinary release excludes fault hooks"
     ],
-    "failed": [],
     "blocked": [
-      "FAIL-006",
-      "FAIL-008",
-      "LIFE-010",
-      "interrupted lifecycle phases (no release fault instrumentation)"
+      "interrupted shutdown",
+      "interrupted restoration",
+      "complete LIFE-002/003 verification"
     ],
-    "reason": "immediate component corrections passed; remaining fault scenarios not executed"
+    "reason": "interrupted component shutdown and restoration scenarios not executed"
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",

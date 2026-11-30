@@ -28,6 +28,10 @@ default = []
 # mandatory real-world verification. Ordinary builds never enable them.
 real-install = []
 unattended-rotation = []
+# Dedicated test-only build. Fault injection is compiled exclusively into
+# integration-test binaries; ordinary release builds contain no hook code and
+# rice manifests or user configuration cannot activate it.
+integration-test = []
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }

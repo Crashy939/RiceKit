@@ -8,5 +8,5 @@
   "LIFE-007": "PASS for valid identity and stale-record protection (synthetic PID reuse)",
   "LIFE-008": "PASS (Kitty terminal and persistent process preserved)",
   "LIFE-009": "PARTIAL (no duplicates observed)",
-  "LIFE-010": "SKIPPED (no release fault instrumentation)"
+  "LIFE-010": "PASS after correction (BEFORE_COMPONENT_RESTORATION fault reached, recovery-required enforced)"
 }

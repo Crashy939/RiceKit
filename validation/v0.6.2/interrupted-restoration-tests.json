@@ -1,0 +1,5 @@
+{
+  "status": "SKIPPED",
+  "reason": "Interruption points DURING_COMPONENT_RESTORATION / BEFORE_RECOVERY_COMMIT were not executed in this phase",
+  "fault_points_implemented": true
+}

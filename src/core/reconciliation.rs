@@ -113,6 +113,10 @@ pub fn apply_actions(plan: &ComponentPlan) -> Vec<String> {
         "[RICEKIT_COMPONENT] plan stop={:?} start={:?} reload={:?} keep={:?} warnings={:?}",
         plan.stop, plan.start, plan.reload, plan.keep, plan.warnings
     );
+    if let Err(error) = crate::system::faults::fault("BEFORE_COMPONENT_STOP") {
+        warnings.push(error.to_string());
+        return warnings;
+    }
     for name in &plan.stop {
         if let Some(adapter) = adapters::get(name) {
             match adapter.stop() {
@@ -129,6 +133,10 @@ pub fn apply_actions(plan: &ComponentPlan) -> Vec<String> {
                 }
             }
         }
+    }
+    if let Err(error) = crate::system::faults::fault("BEFORE_COMPONENT_START") {
+        warnings.push(error.to_string());
+        return warnings;
     }
     for name in &plan.start {
         if let Some(adapter) = adapters::get(name) {
