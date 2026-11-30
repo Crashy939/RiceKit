@@ -1,7 +1,8 @@
 RICEKIT v0.6.2 — DESKTOP ACTIVATION CHECKPOINT
 
-Source commit: ee46f3c6373c10c140bca36745b5ca9661167ca9
-  working-tree fixes; final commit recorded in revision.txt after this commit)
+Source commit: 7444e4c4be4aab2562932de90ed36d5daa49bfd1
+  (the commit that produced the release binaries tested in the VM)
+Evidence commit: ee46f3c6373c10c140bca36745b5ca9661167ca9
 VM executable hash: 5e8909e23f94b4638a9efd955839ba0b049044d86fe3bbc45fa433f87c19593c
   (ricectl), 400b51c9fdca6d08a5d13a236a06e9655d6fe52e4bf0aba8a8e34190e26a09e1
   (ricekit); both match the locally built release binaries
