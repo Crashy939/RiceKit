@@ -28,3 +28,7 @@ Note: an intermediate run showed 21 failures caused solely by the host /tmp
 tmpfs quota being exhausted by VM setup artifacts (EDQUOT in tempfile-based
 tests). After removing those artifacts, all 135 tests pass again. No source
 change was made; this was an environment issue, not a product defect.
+
+New regression test added in this phase:
+  adapters::hyprland::tests::unrelated_dotfiles_do_not_change_config_format
+Total automated tests: 143 passed, 0 failed.

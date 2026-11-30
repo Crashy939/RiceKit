@@ -1,0 +1,6 @@
+{
+  "status": "SKIPPED",
+  "reason": "Release binary has no fault hooks; debug-only instrumentation would require a separate build",
+  "recovery_required_state_observed": false,
+  "manual_instructions_available": true
+}

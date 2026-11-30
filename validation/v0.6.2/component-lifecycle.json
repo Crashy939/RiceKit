@@ -1,16 +1,43 @@
 {
-  "status": "SKIPPED",
-  "reason": "Hyprland session exists but managed component processes were not started/stopped through RiceKit GUI actions",
-  "waybar_start": "SKIPPED",
-  "waybar_shutdown": "SKIPPED",
-  "hyprpaper_activation": "SKIPPED",
-  "obsolete_service_removal": "SKIPPED",
-  "externally_managed_detection": "SKIPPED",
-  "duplicate_process_prevention": "SKIPPED",
-  "process_identity_verification": "SKIPPED",
-  "pid_reuse_protection": "SKIPPED",
-  "unmanaged_process_preservation": "SKIPPED",
-  "kitty_session_preservation": "SKIPPED",
-  "restored_state_after_rollback": "SKIPPED",
-  "note": "The VM has waybar, rofi, kitty, hyprpaper and cava installed; DESKTOP-003 still needs real process verification."
+  "LIFE-001": {
+    "status": "PASS",
+    "detail": "managed Waybar started with PID 14149; RICEKIT_MANAGED=1 verified; Kitty PID 13537 preserved"
+  },
+  "LIFE-002": {
+    "status": "PARTIAL",
+    "detail": "Waybar configuration identical between comp-a and comp-b; PID unchanged; no forced reload could be distinguished"
+  },
+  "LIFE-003": {
+    "status": "PARTIAL",
+    "detail": "unchanged component preservation observed by same PID, but plan reload classification not captured"
+  },
+  "LIFE-004": {
+    "status": "FAIL",
+    "detail": "after applying Rice C, obsolete managed Waybar PID 14149 remained running and its PID file remained; manual cleanup was required"
+  },
+  "LIFE-005": {
+    "status": "PARTIAL",
+    "detail": "configuration files and runtime values restored through GUI rollback; Waybar was not restarted during restoration in the observed sequence"
+  },
+  "LIFE-006": {
+    "status": "PASS",
+    "detail": "independently started Kitty PID 13537 with sleep 3600 remained operational across all operations"
+  },
+  "LIFE-007": {
+    "status": "PARTIAL",
+    "detail": "valid managed PID identity verified from /proc environ; stale PID protection not dynamically tested"
+  },
+  "LIFE-008": {
+    "status": "PASS",
+    "detail": "existing Kitty terminal and its persistent process preserved"
+  },
+  "LIFE-009": {
+    "status": "PARTIAL",
+    "detail": "no duplicate Waybar processes observed; one obsolete process persisted, see LIFE-004"
+  },
+  "LIFE-010": {
+    "status": "SKIPPED",
+    "reason": "no release-binary fault injection for component restoration failure"
+  },
+  "engine_fix_required": "managed Waybar shutdown must verify process termination and remove the PID file; no second engine was introduced"
 }

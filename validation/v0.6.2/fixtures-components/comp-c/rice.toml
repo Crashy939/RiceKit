@@ -1,0 +1,40 @@
+schema_version = 1
+
+[rice]
+id = "comp-c"
+name = "comp-c"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Component lifecycle fixture: gaps 2/4 border 1"
+license = "GPL-3.0-or-later"
+tags = ["test", "components"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[compatibility.hyprland]
+config_format = "lua"
+minimum_version = "0.57.0"
+
+[compatibility.hyprland.runtime]
+gaps_in = 2
+gaps_out = 4
+border_size = 1
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+terminal = "kitty"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.lua"
+target = "hypr/hyprland.lua"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"
+

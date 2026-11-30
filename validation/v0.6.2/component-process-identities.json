@@ -1,0 +1,25 @@
+{
+  "managed_waybar": {
+    "pid": 14149,
+    "started": "2026-11-30T05:42:47Z",
+    "user": "tester",
+    "executable": "waybar",
+    "evidence": [
+      "/proc/14149/environ contains RICEKIT_MANAGED=1 and RICEKIT_COMPONENT=waybar",
+      "pid file /home/tester/.local/state/ricekit/components/waybar.pid contained 14149"
+    ]
+  },
+  "unmanaged_kitty": {
+    "pid": 13537,
+    "args": "kitty sh -c sleep 3600",
+    "preserved_across_all_operations": true
+  },
+  "unmanaged_sleep": {
+    "status": "child of kitty; not separately signalled"
+  },
+  "stale_pid_after_shutdown": {
+    "status": "OBSERVED",
+    "detail": "Waybar PID 14149 and its pid file remained after applying Rice C and after CLI diagnostic apply; manual cleanup in the disposable VM was required"
+  },
+  "pid_reuse_synthetic_tests": "not executed"
+}

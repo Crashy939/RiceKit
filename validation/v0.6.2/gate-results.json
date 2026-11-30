@@ -28,24 +28,21 @@
   "GATE_B_desktop_reliability": {
     "status": "PARTIAL",
     "passed": [
-      "disposable Arch Linux VM created and booted",
-      "real Hyprland 0.57.2 Wayland session with virtual monitor",
-      "RiceKit GUI rendered under Wayland (grim screenshot)",
-      "one GUI-driven application wrote managed files and created a backup",
-      "original hyprland.conf hash and permissions restored"
+      "two three-rice sequences",
+      "five invalid-configuration scenarios with four verified automatic rollbacks",
+      "managed Waybar startup",
+      "unmanaged Kitty preservation",
+      "original files/permissions/runtime restored"
     ],
     "failed": [
-      "compositor values did not change after Rice A apply (config format mismatch)"
+      "LIFE-004 obsolete managed Waybar shutdown and stale PID cleanup"
     ],
     "blocked": [
-      "full three-rice sequence with verified compositor values",
-      "invalid configuration recovery",
-      "managed component lifecycle"
+      "FAIL-006",
+      "FAIL-008",
+      "LIFE-010 (no release fault instrumentation)"
     ],
-    "evidence": [
-      "screenshots/wayland-hyprland-gui.png",
-      "environment.md"
-    ]
+    "reason": "mandatory component shutdown verification failed; see desktop-reliability-checkpoint.md"
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",

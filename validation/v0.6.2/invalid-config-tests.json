@@ -1,0 +1,197 @@
+{
+  "FAIL-001": {
+    "package": "rice-legacy",
+    "purpose": "legacy configuration",
+    "baseline": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052032-10733-18ecbb10c052844f.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "gui_result": "Operation failed: Unable to prepare application plan: Incompatible Hyprland configuration. The active compositor uses Lua configuration, but this rice provides a legacy Hyprlang configuration. No desktop files were modified.",
+    "final": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052032-10733-18ecbb10c052844f.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "original_file_restored": true,
+    "original_permissions_restored": true,
+    "original_runtime_restored": true,
+    "incorrect_success_state": false,
+    "classification": "preflight rejection (not an automatic rollback)",
+    "files_modified_then_restored": false,
+    "reload_attempted": false
+  },
+  "FAIL-002": {
+    "package": "fail-lua-syntax",
+    "purpose": "invalid Lua syntax",
+    "baseline": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052032-10733-18ecbb10c052844f.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "gui_result": "APPLY_RESULT ['Operation failed']",
+    "final": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052344-10789-18ecbb3da2187889.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "original_file_restored": true,
+    "original_permissions_restored": true,
+    "original_runtime_restored": true,
+    "incorrect_success_state": false,
+    "classification": "post-modification runtime verification failure with automatic rollback",
+    "files_modified_then_restored": true,
+    "reload_attempted": true
+  },
+  "FAIL-003": {
+    "package": "fail-invalid-option",
+    "purpose": "invalid compositor option",
+    "baseline": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052344-10789-18ecbb3da2187889.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "gui_result": "APPLY_RESULT ['Application failed']",
+    "final": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052453-10789-18ecbb4d98d37b08.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "original_file_restored": true,
+    "original_permissions_restored": true,
+    "original_runtime_restored": true,
+    "incorrect_success_state": false,
+    "classification": "post-modification runtime verification failure with automatic rollback; config error reported by hyprctl configerrors",
+    "files_modified_then_restored": true,
+    "reload_attempted": true
+  },
+  "FAIL-004": {
+    "package": "fail-missing-module",
+    "purpose": "missing Lua module",
+    "baseline": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052453-10789-18ecbb4d98d37b08.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "gui_result": "APPLY_RESULT ['Application failed']",
+    "final": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052602-10789-18ecbb5db1c2c12f.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "original_file_restored": true,
+    "original_permissions_restored": true,
+    "original_runtime_restored": true,
+    "incorrect_success_state": false,
+    "classification": "post-modification runtime verification failure with automatic rollback",
+    "files_modified_then_restored": true,
+    "reload_attempted": true
+  },
+  "FAIL-005": {
+    "package": "fail-runtime-mismatch",
+    "purpose": "runtime assertion mismatch",
+    "baseline": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052602-10789-18ecbb5db1c2c12f.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "gui_result": "APPLY_RESULT ['Application failed']",
+    "final": {
+      "status": "No active rice.\n\nManaged files: 0",
+      "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+      "permissions": "644 tester:tester",
+      "transactions": "20261130-052710-10789-18ecbb6d85771658.toml",
+      "config_errors": "",
+      "managed": "",
+      "unmanaged": "",
+      "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+      "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+      "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+    },
+    "original_file_restored": true,
+    "original_permissions_restored": true,
+    "original_runtime_restored": true,
+    "incorrect_success_state": false,
+    "classification": "post-modification runtime assertion mismatch with automatic rollback",
+    "files_modified_then_restored": true,
+    "reload_attempted": true
+  },
+  "FAIL-006": {
+    "status": "SKIPPED",
+    "reason": "No release-binary instrumentation for forced reload failure; debug-only hooks exist but using them requires a separate debug build in the disposable VM",
+    "classification": "not tested"
+  },
+  "FAIL-007": {
+    "status": "PARTIAL",
+    "reason": "Waybar managed process started with PID 14149 but exited; engine did not report component activation failure",
+    "classification": "unresolved defect"
+  },
+  "FAIL-008": {
+    "status": "SKIPPED",
+    "reason": "Restoration-phase fault injection requires debug-only hooks not present in the release binary",
+    "classification": "not tested"
+  }
+}
