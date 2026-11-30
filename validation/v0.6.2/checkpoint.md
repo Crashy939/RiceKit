@@ -6,7 +6,7 @@ GENERAL
 
 Tested source commit: 7444e4c4be4aab2562932de90ed36d5daa49bfd1 (baseline);
   GUI corrections committed after this checkpoint
-Evidence commit: to be recorded after the evidence commit
+Evidence commit: f7b8749f4f6e01ebbfdfc1944b805475323232ad
 CLI executable hash: 5e8909e23f94b4638a9efd955839ba0b049044d86fe3bbc45fa433f87c19593c
 GUI executable hash: 5b1ecac81d1cc80d03f1462168a17ec4befa044839eeda82095f7c4ab3a652f8
 Actual GTK backend: wayland (GDK_BACKEND=wayland, verified in the structured trace)
