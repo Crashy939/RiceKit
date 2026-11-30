@@ -1,7 +1,7 @@
-tested_source_commit=74ddc206ff044d49504044d3cde511741c485a19
-baseline_tag=v0.6.1
-source_commit_recorded_in_v0.6.1=13f086474c6d326d15268b6d2987fadb539183de
-evidence_commit=05db63f04adad0862c33864c7ddf15eab4a059a0
+tested_source_commit=7444e4c4be4aab2562932de90ed36d5daa49bfd1
+vm_executable_sha256_ricectl=5e8909e23f94b4638a9efd955839ba0b049044d86fe3bbc45fa433f87c19593c
+vm_executable_sha256_ricekit=400b51c9fdca6d08a5d13a236a06e9655d6fe52e4bf0aba8a8e34190e26a09e1
 build_profile=release --locked
-build_features=default (real-install disabled, unattended-rotation disabled)
-gtk_backend_used_for_screenshots=x11 under Xvfb
+cargo_features=default (real-install and unattended-rotation disabled)
+compiler=rustc 1.100.0
+baseline_commits_reconciled=74ddc206ff044d49504044d3cde511741c485a19 (v0.6.1), 05db63f04adad0862c33864c7ddf15eab4a059a0 (v0.6.2 evidence), 7134bb06c1ffe649d4cd249068ad1843c87d2d7a (previous HEAD)
