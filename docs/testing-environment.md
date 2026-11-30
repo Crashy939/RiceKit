@@ -53,6 +53,23 @@ python3 validation/v0.6.1/measure_performance.py
 Each script recreates its own isolated environment under
 `validation/v0.6.1/`. No host configuration is touched.
 
+## Dedicated integration-test build
+
+Fault-injection instrumentation is compiled only with the Cargo feature
+`integration-test`. Ordinary release builds contain no hook code, and neither
+rice manifests nor user configuration can activate a fault.
+
+```sh
+CARGO_TARGET_DIR=target/integration-test cargo build --workspace --release \
+  --locked --features integration-test
+```
+
+The integration binaries are written to `target/integration-test/release/` and
+must never be distributed as ordinary release binaries. A fault is requested
+by the harness through `RICEKIT_TEST_FAULT`, `RICEKIT_TEST_FAULT_FILE` and
+`RICEKIT_TEST_FAULT_MODE`; the marker file proves the fault point was reached.
+Faults are one-shot so recovery is never faulted unintentionally.
+
 ## Recovery procedure
 
 For a future disposable environment: snapshot the VM before each apply,

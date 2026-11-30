@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "mechanism": "AT-SPI action on Recover button in Overview recovery banner",
+  "recovery_required_blocked_modification": true,
+  "recovered_transaction": "20261130-103627-57470-18eccc4e441e9968",
+  "second_recovery": "no destructive operation",
+  "cli_recovery_independently_available": true
+}

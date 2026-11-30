@@ -181,3 +181,6 @@ DESKTOP RELIABILITY UPDATE (DESKTOP-002/003): five invalid-configuration scenari
 
 
 MANAGED COMPONENT CORRECTION: obsolete Waybar shutdown, startup failure detection, identity verification and transactional component restoration were corrected and verified through the GUI. Root cause and evidence: component-lifecycle-checkpoint.md, lifecycle-root-cause.md, component-shutdown-tests.json, component-startup-tests.json, component-restoration-tests.json. 147 automated tests pass.
+
+
+FAULT INJECTION CLOSURE: dedicated integration-test build added with one-shot deterministic fault points; ordinary release excludes hooks (verified). FAIL-006, FAIL-008, LIFE-010 and interrupted startup reached their fault points and produced verified recovery behaviour. Interrupted shutdown and interrupted restoration remain SKIPPED; Gate B remains PARTIAL. See desktop-reliability-final.md.

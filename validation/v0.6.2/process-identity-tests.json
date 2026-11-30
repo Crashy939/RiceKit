@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "fields": [
+    "pid",
+    "component",
+    "start_ticks",
+    "exe",
+    "boot_id",
+    "user",
+    "session"
+  ],
+  "cases": {
+    "valid": "PASS",
+    "exited": "PASS",
+    "stale_record": "PASS",
+    "reused_pid_synthetic": "PASS",
+    "changed_exe": "PASS",
+    "previous_boot": "PASS",
+    "missing_evidence": "PASS"
+  },
+  "pidfd": "not implemented; /proc attribute verification used; residual PID-reuse window documented"
+}

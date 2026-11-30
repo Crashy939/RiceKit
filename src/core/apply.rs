@@ -368,6 +368,9 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
     }
     // FIX-004: a successful file transaction and reload exit code are not
     // sufficient evidence of compositor activation.
+    if let Err(error) = crate::system::faults::fault("BEFORE_RUNTIME_VERIFICATION") {
+        return fail_apply(&mut transaction, paths, error, Some(&record));
+    }
     let runtime_verification = match verify_runtime_activation(&prepared.manifest) {
         Ok(result) => result,
         Err(error) => return fail_apply(&mut transaction, paths, error, Some(&record)),
@@ -408,6 +411,7 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
         return fail_apply(&mut transaction, paths, error, Some(&record));
     }
     test_hooks::wait_at("before_commit");
+    crate::system::faults::fault("BEFORE_TRANSACTION_COMMIT")?;
     if let Err(error) = transaction.finish(paths, Phase::Committed, "success") {
         let _ = recovery::recover_all(paths, false);
         return Err(error);

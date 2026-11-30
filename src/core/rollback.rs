@@ -131,6 +131,8 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
     tx.advance(paths, Phase::RollingBack)?;
 
     test_hooks::wait_at("during_rollback");
+    crate::system::faults::fault("BEFORE_ROLLBACK")?;
+    crate::system::faults::fault("DURING_FILE_RESTORATION")?;
     let stats = match backup::restore_backup(&record, paths) {
         Ok(stats) => stats,
         Err(error) => {
@@ -198,10 +200,12 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
         .map(|(slot, name)| (slot.clone(), name.clone()))
         .collect();
     let previous_components = super::apply::previous_component_names(&current.declared_components);
+    crate::system::faults::fault("BEFORE_COMPONENT_RESTORATION")?;
     let component_plan = reconciliation::reconcile(&previous_components, &target_components);
     let warnings = reconciliation::apply_actions(&component_plan);
     let components_restored = next_state.active.is_some();
 
+    crate::system::faults::fault("BEFORE_TRANSACTION_COMMIT")?;
     tx.finish(paths, Phase::RolledBack, "rolled_back")?;
 
     Ok(RollbackOutcome {

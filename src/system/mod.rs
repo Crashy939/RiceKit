@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! System detection and diagnostics.
 
+pub mod faults;
 pub mod filesystem;
 pub mod locking;
 pub mod metadata;

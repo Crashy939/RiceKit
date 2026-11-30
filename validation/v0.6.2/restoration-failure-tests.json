@@ -1,6 +1,17 @@
 {
-  "status": "SKIPPED",
-  "reason": "Release binary has no fault hooks; debug-only instrumentation would require a separate build",
-  "recovery_required_state_observed": false,
-  "manual_instructions_available": true
+  "FAIL-008": {
+    "status": "PASS",
+    "fault_point": "BEFORE_ROLLBACK",
+    "reached": true,
+    "recovery_required_enforced": true,
+    "gui_recovery": true,
+    "idempotent": true
+  },
+  "LIFE-010": {
+    "status": "PASS",
+    "fault_point": "BEFORE_COMPONENT_RESTORATION",
+    "reached": true,
+    "recovery_required_enforced": true,
+    "required_process_state_preserved": true
+  }
 }

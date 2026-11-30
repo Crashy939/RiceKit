@@ -1,0 +1,21 @@
+{
+  "feature": "integration-test",
+  "ordinary_release": {
+    "cli_sha256": "7d43c04223b6c7186cc750ca4ca12ec667b358a2d037dfd13643f9d82ec2b0f8",
+    "gui_sha256": "a069bed09cc7982f51dfea7b0bc03fc82b099916c74ddc2a0553e7e66e69186b",
+    "hooks_enabled": false
+  },
+  "integration_release": {
+    "cli_sha256": "d8d771b4dde97d1f80bad4a5818a4c5fe0efb59067e6aa06e7a5943501c45bf2",
+    "gui_sha256": "64454f552b6fa145fc474c79aab9700e7ee2ae06a20b4e5829301ecba9f00534",
+    "target_dir": "target/integration-test/release",
+    "hooks_enabled": true
+  },
+  "ordinary_hooks_verified_disabled": true,
+  "ordinary_fault_env_test": "RICEKIT_TEST_FAULT=BEFORE_ROLLBACK produced no marker and completed normally",
+  "manifest_cannot_enable_faults": true,
+  "privileged_capabilities": [
+    "real-install: disabled",
+    "unattended-rotation: disabled"
+  ]
+}
