@@ -378,6 +378,16 @@ fn rice_config_formats(
             candidates.push(source);
         }
         for candidate in candidates {
+            // Only the compositor configuration determines Hyprland format.
+            // Other dotfiles (Waybar, Hyprpaper, Kitty, ...) are not Hyprland
+            // configuration and must not be classified as Hyprlang.
+            let is_compositor_config = matches!(
+                candidate.file_name().and_then(|value| value.to_str()),
+                Some("hyprland.lua") | Some("hyprland.conf")
+            );
+            if !is_compositor_config {
+                continue;
+            }
             let contents = fs::read_to_string(&candidate).unwrap_or_default();
             let format = config_format(&candidate, &contents);
             if format != ConfigFormat::Unknown && !formats.contains(&format) {
@@ -524,6 +534,41 @@ mod tests {
             config_format(&path, &fs::read_to_string(&path).unwrap()),
             ConfigFormat::Lua
         );
+    }
+
+    #[test]
+    fn unrelated_dotfiles_do_not_change_config_format() {
+        let root = tempfile::tempdir().unwrap();
+        let lua = root.path().join("hyprland.lua");
+        fs::write(&lua, "hl.config({ general = { gaps_in = 8 } })\n").unwrap();
+        let other = root.path().join("hyprpaper.conf");
+        fs::write(&other, "wallpaper = ,/tmp/wall.png\n").unwrap();
+        let manifest = crate::manifest::parse_str(
+            r#"
+schema_version = 1
+[rice]
+id = "fmt-test"
+name = "Format Test"
+version = "1.0.0"
+author = "Test"
+description = "test"
+license = "GPL-3.0-or-later"
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[components]
+compositor = "hyprland"
+[[dotfiles]]
+source = "hyprland.lua"
+target = "hypr/hyprland.lua"
+[[dotfiles]]
+source = "hyprpaper.conf"
+target = "hyprpaper/hyprpaper.conf"
+"#,
+        )
+        .unwrap();
+        let formats = rice_config_formats(&manifest, root.path());
+        assert_eq!(formats, vec![ConfigFormat::Lua]);
     }
 
     #[test]

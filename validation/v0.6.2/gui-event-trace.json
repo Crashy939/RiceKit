@@ -22,5 +22,20 @@
     "OPERATION_RESULT_PRESENTED",
     "ROLLBACK_REVIEW_REQUESTED"
   ],
-  "details": "Structured stderr trace includes timestamp, correlation ID, PID, thread name, stage and duration; no credentials or private file contents."
+  "details": "Structured stderr trace includes timestamp, correlation ID, PID, thread name, stage and duration; no credentials or private file contents.",
+  "new_events_observed": [
+    "PLAN_GENERATION_FAILED",
+    "OPERATION_FAILED",
+    "RUNTIME_VERIFICATION_COMPLETED",
+    "REVIEW_PRESENTED",
+    "USER_CONFIRMED",
+    "TRANSACTION_COMPLETED"
+  ],
+  "failure_correlations": {
+    "FAIL-001": "apply-1796016130018-10789",
+    "FAIL-002": "apply-1796016216977-10789",
+    "FAIL-003": "apply-1796016286553-10789",
+    "FAIL-004": "apply-1796016355240-10789",
+    "FAIL-005": "apply-1796016422716-10789"
+  }
 }

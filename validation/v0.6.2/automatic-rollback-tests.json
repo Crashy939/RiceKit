@@ -1,0 +1,19 @@
+{
+  "FAIL-002": {
+    "status": "PASS",
+    "detail": "runtime verification failed, automatic rollback completed, original hash and runtime restored"
+  },
+  "FAIL-003": {
+    "status": "PASS",
+    "detail": "hyprctl reported invalid border_size 999; runtime verification failed; automatic rollback completed"
+  },
+  "FAIL-004": {
+    "status": "PASS",
+    "detail": "missing Lua module prevented activation; runtime verification failed; automatic rollback completed"
+  },
+  "FAIL-005": {
+    "status": "PASS",
+    "detail": "declared gaps_in 12 vs active 8; runtime verification failed; automatic rollback completed; defective rice did not become active"
+  },
+  "source": "stderr RICEKIT_TRACE events OPERATION_FAILED and TRANSACTION_COMPLETED in /tmp/gui-failures.log"
+}

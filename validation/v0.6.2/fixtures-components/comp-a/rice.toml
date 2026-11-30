@@ -1,0 +1,50 @@
+schema_version = 1
+
+[rice]
+id = "comp-a"
+name = "comp-a"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Component lifecycle fixture: gaps 8/16 border 2"
+license = "GPL-3.0-or-later"
+tags = ["test", "components"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[compatibility.hyprland]
+config_format = "lua"
+minimum_version = "0.57.0"
+
+[compatibility.hyprland.runtime]
+gaps_in = 8
+gaps_out = 16
+border_size = 2
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+bar = "waybar"
+wallpaper = "hyprpaper"
+terminal = "kitty"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.lua"
+target = "hypr/hyprland.lua"
+
+[[dotfiles]]
+source = "dotfiles/waybar/config"
+target = "waybar/config"
+
+[[dotfiles]]
+source = "dotfiles/hyprpaper/hyprpaper.conf"
+target = "hyprpaper/hyprpaper.conf"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"
+

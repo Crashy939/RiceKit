@@ -175,3 +175,6 @@ file restoration verified. However, compositor activation was not verified,
 and the remaining mandatory gates are still partial. This remains an
 unfinished development candidate. No v0.6.2 tag was created; work must resume
 after the blockers above are resolved.
+
+
+DESKTOP RELIABILITY UPDATE (DESKTOP-002/003): five invalid-configuration scenarios were executed through the GUI; four post-modification failures produced verified automatic rollbacks, and the legacy package was rejected before modification. Managed Waybar startup and unmanaged Kitty preservation were verified. LIFE-004 failed: an obsolete managed Waybar process and its PID file persisted, requiring manual cleanup in the disposable VM. Gate B is PARTIAL. See desktop-reliability-checkpoint.md.
