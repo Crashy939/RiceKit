@@ -4,8 +4,8 @@ DESKTOP RELIABILITY — FINAL CHECKPOINT
 
 GENERAL
 
-Tested source commit: to be recorded after the correction commit
-Evidence commit: to be recorded after the evidence commit
+Tested source commit: 6a893f1d59094af3df19093375c4ab6a0b5aad25
+Evidence commit: 6a893f1d59094af3df19093375c4ab6a0b5aad25
 Ordinary CLI hash: 7d43c04223b6c7186cc750ca4ca12ec667b358a2d037dfd13643f9d82ec2b0f8
 Ordinary GUI hash: a069bed09cc7982f51dfea7b0bc03fc82b099916c74ddc2a0553e7e66e69186b
 Integration CLI hash: d8d771b4dde97d1f80bad4a5818a4c5fe0efb59067e6aa06e7a5943501c45bf2
