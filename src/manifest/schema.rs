@@ -55,6 +55,40 @@ pub struct Compatibility {
     pub distributions: Vec<String>,
     #[serde(default)]
     pub compositors: Vec<String>,
+    /// Optional, explicit Hyprland capability declaration. Legacy manifests
+    /// omit it and are handled conservatively by the runtime compatibility
+    /// check.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hyprland: Option<HyprlandCompatibility>,
+}
+
+/// Explicit Hyprland configuration metadata (FIX-003).
+///
+/// Publisher declarations are never sufficient runtime evidence: the engine
+/// still compares them with the actual package contents and with the active
+/// compositor before any file is modified.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HyprlandCompatibility {
+    /// `lua` or `hyprlang`. Must match the files shipped by the package.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub config_format: Option<String>,
+    /// Minimum Hyprland version required by this package.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minimum_version: Option<String>,
+    /// Deterministic runtime values that can be verified after activation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runtime: Option<HyprlandRuntimeExpectation>,
+}
+
+/// Runtime values asserted by a package after compositor activation.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HyprlandRuntimeExpectation {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gaps_in: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gaps_out: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub border_size: Option<i64>,
 }
 
 /// Runtime dependencies. Installation is always performed manually.

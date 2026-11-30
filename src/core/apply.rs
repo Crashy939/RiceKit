@@ -71,13 +71,39 @@ pub struct PreparedApply {
     pub optional_missing: Vec<String>,
 }
 
-/// Result of a successful apply.
+/// Result of runtime activation verification (FIX-004).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RuntimeVerificationStatus {
+    Verified,
+    Failed,
+    Unverified,
+    NotApplicable,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RuntimeVerification {
+    pub status: RuntimeVerificationStatus,
+    pub details: Vec<String>,
+}
+
+impl RuntimeVerification {
+    fn unverified(reason: &str) -> Self {
+        Self {
+            status: RuntimeVerificationStatus::Unverified,
+            details: vec![reason.to_string()],
+        }
+    }
+}
+
+/// Result of a successful apply. File writes and verified compositor
+/// activation are reported separately; they are not the same claim.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ApplyOutcome {
     pub rice_id: String,
     pub backup_id: String,
     pub files_applied: usize,
     pub reload_warnings: Vec<String>,
+    pub runtime_verification: RuntimeVerification,
 }
 
 /// Builds the legacy plan by expanding dotfile sources into individual files.
@@ -125,6 +151,9 @@ pub fn prepare_apply(rice_dir: &Path, paths: &RicekitPaths) -> Result<PreparedAp
     let (rice_root, manifest) = manifest::load_rice(rice_dir)?;
     let validation = manifest::validate_manifest(&manifest, &rice_root)?;
     let compatibility_warnings = manifest::validator::check_compatibility(&manifest)?;
+    // FIX-002: reject a legacy/ambiguous configuration before any file is
+    // written. Offline planning is unaffected because no session exists.
+    crate::adapters::hyprland::check_rice_compatibility(&manifest, &rice_root)?;
     let optional_missing = manifest::validator::check_dependencies(&manifest)?;
     let plan = build_plan(&manifest, &rice_root, paths)?;
     Ok(PreparedApply {
@@ -309,6 +338,12 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
     if let Err(error) = verify_files(&plan, staging.path(), paths) {
         return fail_apply(&mut transaction, paths, error, Some(&record));
     }
+    // FIX-004: a successful file transaction and reload exit code are not
+    // sufficient evidence of compositor activation.
+    let runtime_verification = match verify_runtime_activation(&prepared.manifest) {
+        Ok(result) => result,
+        Err(error) => return fail_apply(&mut transaction, paths, error, Some(&record)),
+    };
 
     transaction.advance(paths, Phase::Committing)?;
     let next_state = AppState::after_apply(
@@ -355,6 +390,7 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
         backup_id,
         files_applied: plan.summary.created + plan.summary.updated,
         reload_warnings: warnings,
+        runtime_verification,
     })
 }
 
@@ -541,6 +577,72 @@ fn verify_files(plan: &Plan, staging: &Path, paths: &RicekitPaths) -> Result<()>
         }
     }
     Ok(())
+}
+
+/// Verifies declared runtime values against the active compositor.
+///
+/// Packages without explicit runtime assertions are reported as unverified;
+/// offline operations are `NotApplicable`. Values are never injected with
+/// `hyprctl eval`, and Lua source text is never executed or scanned for
+/// arbitrary behavior.
+fn verify_runtime_activation(manifest: &Manifest) -> Result<RuntimeVerification> {
+    let expected = match manifest
+        .compatibility
+        .hyprland
+        .as_ref()
+        .and_then(|value| value.runtime.as_ref())
+    {
+        Some(value) => value,
+        None => {
+            return Ok(RuntimeVerification::unverified(
+                "no deterministic runtime assertions were declared; file application only",
+            ))
+        }
+    };
+    if crate::adapters::hyprland::effective_config().is_none() {
+        return Ok(RuntimeVerification {
+            status: RuntimeVerificationStatus::NotApplicable,
+            details: vec!["no active Hyprland session; activation cannot be verified".into()],
+        });
+    }
+    let snapshot = crate::adapters::hyprland::runtime_snapshot().map_err(|error| {
+        RiceKitError::Apply(format!("runtime verification query failed: {error}"))
+    })?;
+    let mut mismatches = Vec::new();
+    let mut check = |name: &str, expected: Option<i64>, actual: Option<i64>| {
+        if let Some(expected) = expected {
+            match actual {
+                Some(actual) if actual == expected => {}
+                Some(actual) => mismatches.push(format!(
+                    "{name}: expected {expected}, active compositor reports {actual}"
+                )),
+                None => mismatches.push(format!("{name}: expected {expected}, query unavailable")),
+            }
+        }
+    };
+    check("gaps_in", expected.gaps_in, snapshot.gaps_in);
+    check("gaps_out", expected.gaps_out, snapshot.gaps_out);
+    check("border_size", expected.border_size, snapshot.border_size);
+    if !snapshot.config_errors.is_empty() {
+        mismatches.push(format!(
+            "compositor configuration errors: {}",
+            snapshot.config_errors.join(" | ")
+        ));
+    }
+    if mismatches.is_empty() {
+        Ok(RuntimeVerification {
+            status: RuntimeVerificationStatus::Verified,
+            details: vec![format!(
+                "instance {:?}: runtime values match declared expectations",
+                snapshot.instance
+            )],
+        })
+    } else {
+        Err(RiceKitError::Apply(format!(
+            "Runtime activation verification failed: {}. Automatic rollback will be attempted.",
+            mismatches.join("; ")
+        )))
+    }
 }
 
 fn fail_apply(
