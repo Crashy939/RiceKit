@@ -4,11 +4,11 @@ NATIVE GUI ACTIVATION CHECKPOINT
 
 GENERAL
 
-Tested source commit: 7444e4c4be4aab2562932de90ed36d5daa49bfd1 (baseline);
-  GUI corrections committed after this checkpoint
+Tested source commit: f7b8749f4f6e01ebbfdfc1944b805475323232ad (exact commit
+  that produced the successful GUI executable; baseline 7444e4c4be4aab2562932de90ed36d5daa49bfd1)
 Evidence commit: f7b8749f4f6e01ebbfdfc1944b805475323232ad
 CLI executable hash: 5e8909e23f94b4638a9efd955839ba0b049044d86fe3bbc45fa433f87c19593c
-GUI executable hash: 5b1ecac81d1cc80d03f1462168a17ec4befa044839eeda82095f7c4ab3a652f8
+GUI executable hash: 01e177e25e87eaec0d9866cb5e1d0bd98b89941e9d75d968f6353448460d6438
 Actual GTK backend: wayland (GDK_BACKEND=wayland, verified in the structured trace)
 Hyprland version: 0.57.2
 Active compositor instance: 11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056

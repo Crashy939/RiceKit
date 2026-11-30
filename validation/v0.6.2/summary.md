@@ -21,6 +21,13 @@ and rollback restored the original file, permissions and runtime values 5/20/1.
 See `checkpoint.md`, `native-wayland-interaction.json`, `gui-rollback.json` and
 `runtime-activation.json`. Total automated tests: 142.
 
+DESKTOP-001 milestone: the complete three-rice sequence (original -> A -> B ->
+C -> restore B -> restore A -> restore original) was executed twice through
+AT-SPI on the native GTK Wayland GUI with all runtime assertions matching after
+every transition. See `three-rice-sequence.json`, `three-rice-sequence-run1.json`
+and `three-rice-sequence-run2.json`. Only this milestone is claimed here; the
+remaining security and reliability gates are still open.
+
 ACCEPTANCE GATES
 
 GATE A — Graphical reliability: PARTIAL.
