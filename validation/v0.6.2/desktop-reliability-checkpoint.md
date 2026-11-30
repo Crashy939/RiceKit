@@ -4,9 +4,8 @@ DESKTOP RELIABILITY CHECKPOINT
 
 GENERAL
 
-Tested source commit: to be recorded in revision.txt after the commit that
-  includes the Hyprland format-classification fix
-Evidence commit: to be recorded after the evidence commit
+Tested source commit: 903ab73042dfc9cae87934ab815583f11666e3a6
+Evidence commit: 903ab73042dfc9cae87934ab815583f11666e3a6
 CLI executable hash: d9c8074a5d412dc5dc14444a31d9628f30d38ae726c623e416fbea4ceb918291
 GUI executable hash: f6050bac87ce50f88af5519b5d3e31a0103a8720aed870dd362ee6cb6c0bf82a
 VM checkpoint: /home/Isaac/rk-vm/arch-sequence-checkpoint.qcow2 and
