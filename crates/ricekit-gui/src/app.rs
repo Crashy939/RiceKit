@@ -1061,10 +1061,17 @@ pub fn build_ui(app: &gtk::Application, paths: RicekitPaths, prefs: GuiPrefs) {
     accessible(&inspect, "Inspect Result", "inspect-result");
     let rollback_from_result = gtk::Button::with_label("Review Rollback");
     accessible(&rollback_from_result, "Review Rollback", "review-rollback");
+    let library_from_result = gtk::Button::with_label("Review Library");
+    accessible(&library_from_result, "Review Library", "review-library");
     result_page.append(&result_title);
     result_page.append(&result_detail);
     result_page.append(&inspect);
     result_page.append(&rollback_from_result);
+    result_page.append(&library_from_result);
+    {
+        let stack = stack.clone();
+        library_from_result.connect_clicked(move |_| stack.set_visible_child_name("library"));
+    }
     {
         let paths = paths.clone();
         let sender = sender.clone();

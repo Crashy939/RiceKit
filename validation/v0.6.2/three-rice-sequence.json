@@ -1,0 +1,84 @@
+{
+  "status": "PASS (three-rice sequence executed twice with identical results)",
+  "executions": 2,
+  "source_commit": "f7b8749f4f6e01ebbfdfc1944b805475323232ad",
+  "gui_executable_sha256": "01e177e25e87eaec0d9866cb5e1d0bd98b89941e9d75d968f6353448460d6438",
+  "cli_executable_sha256": "5e8909e23f94b4638a9efd955839ba0b049044d86fe3bbc45fa433f87c19593c",
+  "interaction": "AT-SPI accessible actions on native GTK Wayland controls",
+  "transitions": [
+    "original",
+    "apply_A",
+    "apply_B",
+    "apply_C",
+    "restore_B",
+    "restore_A",
+    "restore_original"
+  ],
+  "run1": {
+    "original": null,
+    "apply_A": true,
+    "apply_B": true,
+    "apply_C": true,
+    "restore_B": true,
+    "restore_A": true,
+    "restore_original": true
+  },
+  "run2": {
+    "original": null,
+    "apply_A": true,
+    "apply_B": true,
+    "apply_C": true,
+    "restore_B": true,
+    "restore_A": true,
+    "restore_original": true
+  },
+  "expected": {
+    "original": {
+      "gaps_in": 5,
+      "gaps_out": 20,
+      "border_size": 1
+    },
+    "apply_A": {
+      "gaps_in": 8,
+      "gaps_out": 16,
+      "border_size": 2
+    },
+    "apply_B": {
+      "gaps_in": 12,
+      "gaps_out": 24,
+      "border_size": 4
+    },
+    "apply_C": {
+      "gaps_in": 2,
+      "gaps_out": 4,
+      "border_size": 1
+    },
+    "restore_B": {
+      "gaps_in": 12,
+      "gaps_out": 24,
+      "border_size": 4
+    },
+    "restore_A": {
+      "gaps_in": 8,
+      "gaps_out": 16,
+      "border_size": 2
+    },
+    "restore_original": {
+      "gaps_in": 5,
+      "gaps_out": 20,
+      "border_size": 1
+    }
+  },
+  "final_original_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17",
+  "final_permissions": "644 tester:tester",
+  "final_active_rice": "none",
+  "configuration_errors": 0,
+  "unmanaged_processes_affected": 0,
+  "pending_recovery": false,
+  "evidence": [
+    "three-rice-sequence-run1.json",
+    "three-rice-sequence-run2.json",
+    "screenshots/seq-*.png",
+    "screenshots/run1/"
+  ]
+}

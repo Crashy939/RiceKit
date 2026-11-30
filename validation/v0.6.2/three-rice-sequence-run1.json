@@ -1,0 +1,141 @@
+{
+  "original": {
+    "status": "No active rice.\n\nManaged files: 0",
+    "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-045815-6789-18ecb9d982cf7ac4.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }"
+  },
+  "apply_A": {
+    "status": "Active rice: Rice A (rice-lua-a 1.0.0)\nApplied at: 2026-11-30T04:59:31Z\nLast backup: 20261130-045926-6863-18ecb9ea12815ede\n\nManaged files: 1",
+    "config_hash": "9f215f201f133c6d386d0362ae3021dba5d895ec3a12273795689a74e06118a8  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-045926-6863-18ecb9ea128baea1.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"8 8 8 8\", \"set\": true }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"16 16 16 16\", \"set\": true }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 2, \"set\": true }",
+    "gui_action": "apply 1",
+    "gui_result": "APPLY_RESULT ['Desktop configuration applied']",
+    "expected_runtime": {
+      "gaps_in": "8",
+      "gaps_out": "16",
+      "border_size": "2"
+    },
+    "runtime_match": true
+  },
+  "apply_B": {
+    "status": "Active rice: Rice B (rice-lua-b 1.0.0)\nApplied at: 2026-11-30T05:00:21Z\nLast backup: 20261130-050017-6863-18ecb9f604f043d7\n\nManaged files: 1",
+    "config_hash": "acf336d5f3010b89419b66eea8a700f98fffbdd5e1bd2ee11193ac8ea3676369  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-050017-6863-18ecb9f60517261a.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"12 12 12 12\", \"set\": true }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"24 24 24 24\", \"set\": true }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 4, \"set\": true }",
+    "gui_action": "apply 2",
+    "gui_result": "APPLY_RESULT ['Desktop configuration applied']",
+    "expected_runtime": {
+      "gaps_in": "12",
+      "gaps_out": "24",
+      "border_size": "4"
+    },
+    "runtime_match": true
+  },
+  "apply_C": {
+    "status": "Active rice: Rice C (rice-lua-c 1.0.0)\nApplied at: 2026-11-30T05:01:11Z\nLast backup: 20261130-050106-6863-18ecba0169118d2c\n\nManaged files: 1",
+    "config_hash": "2aaa52baf67dfb0a9d8df635ccec52da32e315784d91c1dda94e58350b033bbb  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-050106-6863-18ecba01691f5fdf.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"2 2 2 2\", \"set\": true }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"4 4 4 4\", \"set\": true }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": true }",
+    "gui_action": "apply 3",
+    "gui_result": "APPLY_RESULT ['Desktop configuration applied']",
+    "expected_runtime": {
+      "gaps_in": "2",
+      "gaps_out": "4",
+      "border_size": "1"
+    },
+    "runtime_match": true
+  },
+  "restore_B": {
+    "status": "Active rice: rice-lua-b (rice-lua-b 1.0.0)\nApplied at: 2026-11-30T05:01:40Z\nLast backup: 20261130-050017-6863-18ecb9f604f043d7\n\nManaged files: 1",
+    "config_hash": "acf336d5f3010b89419b66eea8a700f98fffbdd5e1bd2ee11193ac8ea3676369  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-050140-6863-18ecba09587f38d3.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"12 12 12 12\", \"set\": true }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"24 24 24 24\", \"set\": true }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 4, \"set\": true }",
+    "gui_action": "rollback",
+    "gui_result": "ROLLBACK_RESULT ['Configuration files restored', 'Backup: 20261130-050106-6863-18ecba0169118d2c\\nFiles restored: 1\\nFiles removed: 0\\nRuntime activation: not asserted for rollback; inspect the compositor if restoration is required.']",
+    "expected_runtime": {
+      "gaps_in": "12",
+      "gaps_out": "24",
+      "border_size": "4"
+    },
+    "runtime_match": true
+  },
+  "restore_A": {
+    "status": "Active rice: rice-lua-a (rice-lua-a 1.0.0)\nApplied at: 2026-11-30T05:02:14Z\nLast backup: 20261130-045926-6863-18ecb9ea12815ede\n\nManaged files: 1",
+    "config_hash": "9f215f201f133c6d386d0362ae3021dba5d895ec3a12273795689a74e06118a8  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-050214-6863-18ecba1139a32a7d.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"8 8 8 8\", \"set\": true }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"16 16 16 16\", \"set\": true }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 2, \"set\": true }",
+    "gui_action": "rollback",
+    "gui_result": "ROLLBACK_RESULT ['Configuration files restored', 'Backup: 20261130-050017-6863-18ecb9f604f043d7\\nFiles restored: 1\\nFiles removed: 0\\nRuntime activation: not asserted for rollback; inspect the compositor if restoration is required.']",
+    "expected_runtime": {
+      "gaps_in": "8",
+      "gaps_out": "16",
+      "border_size": "2"
+    },
+    "runtime_match": true
+  },
+  "restore_original": {
+    "status": "No active rice.\n\nManaged files: 0",
+    "config_hash": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17  /home/tester/.config/hypr/hyprland.lua",
+    "permissions": "644 tester:tester",
+    "transactions": "20261130-050248-6863-18ecba190f20e257.toml",
+    "config_errors": "",
+    "managed": "",
+    "unmanaged": "",
+    "recovery": "{\"enabled\":false,\"paused\":false,\"recovery_required\":false,\"schema_version\":1,\"session\":\"unavailable\",\"timer\":\"unavailable-in-this-build\",\"unattended_capability\":false}",
+    "gaps_in": "{\"option\": \"general:gaps_in\", \"css\": \"5 5 5 5\", \"set\": false }",
+    "gaps_out": "{\"option\": \"general:gaps_out\", \"css\": \"20 20 20 20\", \"set\": false }",
+    "border_size": "{\"option\": \"general:border_size\", \"int\": 1, \"set\": false }",
+    "gui_action": "rollback",
+    "gui_result": "ROLLBACK_RESULT ['Configuration files restored', 'Backup: 20261130-045926-6863-18ecb9ea12815ede\\nFiles restored: 1\\nFiles removed: 0\\nRuntime activation: not asserted for rollback; inspect the compositor if restoration is required.']",
+    "expected_runtime": {
+      "gaps_in": "5",
+      "gaps_out": "20",
+      "border_size": "1"
+    },
+    "runtime_match": true
+  }
+}
