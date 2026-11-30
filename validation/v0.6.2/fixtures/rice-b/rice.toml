@@ -1,0 +1,46 @@
+schema_version = 1
+
+[rice]
+id = "rice-b"
+name = "Rice B"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Second distinct test rice with audio visualizer instead of launcher"
+license = "GPL-3.0-or-later"
+tags = ["dark", "test-b"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+bar = "waybar"
+terminal = "kitty"
+wallpaper = "hyprpaper"
+audio = "cava"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.conf"
+target = "hypr/hyprland.conf"
+
+[[dotfiles]]
+source = "dotfiles/waybar/config"
+target = "waybar/config"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"
+
+[[dotfiles]]
+source = "dotfiles/hyprpaper/hyprpaper.conf"
+target = "hyprpaper/hyprpaper.conf"
+
+[[dotfiles]]
+source = "dotfiles/cava/config"
+target = "cava/config"
+

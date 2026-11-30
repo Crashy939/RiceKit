@@ -2,66 +2,74 @@ RICEKIT v0.6.2
 
 RELIABILITY & SECURITY REPORT
 
-Version: 0.6.2 development candidate (version metadata not bumped; no release tag)
+Version: 0.6.2 development candidate (no release tag)
 Tested source commit: 74ddc206ff044d49504044d3cde511741c485a19
-Evidence commit: e6ab5119f2b6e5e2ace83b816497c35e3cb81fb6
-Testing environment: isolated XDG directories and Xvfb/X11 for screenshots;
-no disposable Arch/Hyprland environment was prepared. The primary Wayland
-desktop was inspected but not used for any application or recovery test.
-Build capabilities: default release profile; `real-install` and
-`unattended-rotation` disabled. No test hooks present.
+Evidence commit: to be recorded in revision.txt after the final evidence commit
+Testing environment: disposable Arch Linux 2026.11.01 QEMU/KVM VM with a real
+Hyprland 0.57.2 Wayland session, dedicated test user tester, SSH and serial
+console access; interactions driven with xdotool under Xvfb inside the VM. The
+primary desktop was not modified.
+Build capabilities: default release build; `real-install` and
+`unattended-rotation` disabled.
 
 ACCEPTANCE GATES
 
 GATE A — Graphical reliability: PARTIAL.
-  Complete application plan: NOT_IMPLEMENTED. Detailed results: NOT_IMPLEMENTED.
-  GUI-driven rollback/recovery: SKIPPED. Widget interaction tests: NOT_IMPLEMENTED.
-  GUI/CLI concurrency: SKIPPED. Xvfb launch and navigation only.
-GATE B — Desktop reliability: SKIPPED.
-  No real Wayland test session, no GUI-driven application or rollback, no
-  invalid-configuration test, no component lifecycle verification.
+  GUI launch, sidebar navigation, library rendering, Apply confirmation and a
+  confirmed GUI application of rice-a@1.0.0 were executed in the VM. The
+  engine wrote 5 managed files and created backup
+  20261130-013129-1942-18ecae910a0b4ca3. Full grouped plan dialog, detailed
+  result dialog, reliable rollback dialog and widget-level tests are missing.
+GATE B — Desktop reliability: PARTIAL.
+  ENV-001 was completed: the disposable VM boots a real Hyprland Wayland
+  session and the RiceKit GUI rendered under it (grim screenshot). One GUI
+  application was performed. Compositor activation was NOT verified because
+  Rice A wrote a legacy hyprland.conf while Hyprland 0.57.2 reads
+  hyprland.lua; hyprctl continued to report gaps_in 5, gaps_out 20 and
+  border_size 1. The full three-rice sequence, invalid-configuration recovery
+  and component lifecycle remain unverified.
 GATE C — Content security: PARTIAL.
-  Pre-decode size/format gate and plain-text metadata sanitization inherited;
-  sandboxed decoder, decoded limits, bounded caches, filesystem race checks
-  and ENOSPC recovery not implemented or not executed.
+  Pre-decode size/extension checks and inert metadata rendering exist; no
+  sandboxed decoder, decoded limits, bounded caches, filesystem fault tests
+  or ENOSPC recovery.
 GATE D — Remote distribution: SKIPPED.
-  No TLS fixtures, no archive resource-exhaustion tests, no cargo audit,
-  no automated license compatibility review.
+  No controlled TLS fixtures, archive resource tests, cargo audit or license
+  scanner.
 GATE E — Optional capabilities: RESTRICTED.
-  Privileged installation and unattended rotation remain disabled by build
-  gates and unverified.
+  Privileged installation and unattended rotation remain disabled.
 
 Mandatory gates A, B and C did not pass. No v0.6.2 release tag was created.
 
 FUNCTIONAL RESULTS
 
-GUI interaction tests: 28 scenarios recorded — 2 PASS, 2 PARTIAL, 24 SKIPPED;
-0 widget-level tests added.
-GUI-driven applications: 0
-GUI-driven rollbacks: 0
-Invalid configurations rejected: 0 tested
-Automatic recoveries: 0
-Managed components started: 0
-Managed components stopped: 0
-Original content restored: NOT MEASURED
-Original permissions restored: NOT MEASURED
-Unmanaged processes affected: 0 (no desktop operation attempted)
+GUI interaction tests: 28 scenarios recorded — 9 PASS, 5 PARTIAL, 14 SKIPPED;
+0 widget-level tests added in the repository.
+GUI-driven applications: 1 (rice-a@1.0.0) with 5 managed files written.
+GUI-driven rollbacks: 0 confirmed; original file hash and permissions were
+  restored after a GUI interaction but the dialog confirmation was not
+  reliably captured.
+Invalid configurations rejected: 0 tested.
+Automatic recoveries: 0.
+Managed components started: 0 (Waybar/Hyprpaper configured but not verified
+  as processes).
+Managed components stopped: 0.
+Original content restored: PASS (sha256
+  5788cb7b1e9e08ac96a306b5d7f6bec7e8c7d569a38fb52010de95783f8f4b29).
+Original permissions restored: PASS (644 tester:tester).
+Unmanaged processes affected: 0.
 
 SECURITY
 
-Sandboxed image decoder: NOT_IMPLEMENTED (Glycin not integrated)
-Decoded resource limits: NOT_IMPLEMENTED (only compressed size and extension
-  checked before gtk::Picture loads the path)
-Cache limits: NOT_IMPLEMENTED (no thumbnail memory or disk cache)
-Filesystem race protection: SKIPPED (openat2/dirfd evaluation not performed)
-ENOSPC recovery: SKIPPED
-TLS verification: SKIPPED
-Network isolation: SKIPPED (no network namespace test)
-Root execution protection: PASS in ordinary build by construction (no root
-  operation attempted; build capability remains disabled)
-Dependency audit: SKIPPED (cargo audit unavailable)
-License audit: PARTIAL (manual review only; automated compatibility review
-  not executed)
+Sandboxed image decoder: NOT_IMPLEMENTED.
+Decoded resource limits: NOT_IMPLEMENTED (compressed size/extension only).
+Cache limits: NOT_IMPLEMENTED.
+Filesystem race protection: SKIPPED.
+ENOSPC recovery: SKIPPED.
+TLS verification: SKIPPED.
+Network isolation: SKIPPED (only user-mode NAT used for setup).
+Root execution protection: PASS by construction (ordinary build gates).
+Dependency audit: SKIPPED (cargo audit unavailable).
+License audit: PARTIAL (manual review; automated compatibility review missing).
 
 CONCURRENCY
 
@@ -74,16 +82,16 @@ Unexpected modifications: 0 (no scenario executed)
 
 PERFORMANCE
 
-CLI binary size: 5.84 MB (inherited v0.6.1 measurement)
-GUI binary size: 4.19 MB (inherited)
-Wayland startup: SKIPPED (no Wayland session for tests)
-Idle RSS: 332,772 KiB (Xvfb only)
-Idle PSS: 159,201 KiB (Xvfb only; goal <80 MiB not met)
-Peak memory: 332,772 KiB VmHWM (Xvfb only)
-Idle CPU: approximately zero over 3 seconds (Xvfb)
+CLI binary size: 5.84 MB
+GUI binary size: 4.19 MB
+Wayland startup: not measured (session used for rendering verification only)
+Idle RSS: 332,772 KiB (inherited Xvfb measurement on host)
+Idle PSS: 159,201 KiB (inherited Xvfb measurement on host)
+Peak memory: 332,772 KiB VmHWM (inherited)
+Idle CPU: approximately zero over 3 seconds (inherited Xvfb measurement)
 Thumbnail cache size: not implemented
 Search latency: not measured
-Memory growth: +128 KiB after 100 Xvfb navigation operations
+Memory growth: +128 KiB after 100 Xvfb navigation operations (inherited)
 
 TEST RESULTS
 
@@ -91,66 +99,63 @@ Previous tests: 135
 New engine tests: 0
 New presentation tests: 0
 New widget interaction tests: 0
-Executed integration scenarios: 0 (two inherited Xvfb launch checks are not
-  counted as interaction scenarios)
+Executed integration scenarios: 1 confirmed GUI apply plus 8 xdotool
+  interactions and 4 engine state checks in the disposable VM
 Passed: 135 automated tests
-Failed: 0
-Partial: 2 recorded GUI scenarios plus GATE A and GATE C
-Skipped: 24 GUI scenarios, all DESKTOP/SEC/CON/PERF integration phases,
-  GATE B and GATE D
+Failed: 0 automated; 1 integration defect (compositor activation not verified)
+Partial: GATE A, GATE B, GATE C and 5 GUI scenarios
+Skipped: 14 GUI scenarios plus DESKTOP-002, DESKTOP-003, SEC-001 (limits),
+  SEC-002, SEC-003, SEC-004, CON-001, CAP-001 and PERF-001 Wayland metrics
 
 RELEASE READINESS
 
-Safe for trusted local desktop use: PARTIAL (isolated experimental use only;
-  no real desktop verification)
+Safe for trusted local desktop use: PARTIAL (real VM apply executed, but
+  compositor activation could not be verified)
 Safe for public community distribution: NO
 Privileged installation approved: NO
 Unattended rotation approved: NO
-Ready for v0.7.0: NO — mandatory gates unresolved
+Ready for v0.7.0: NO — mandatory gates remain unresolved
 Production ready: NO
 
 BLOCKERS:
 
-B1 — ENV-001: no authorized disposable Arch Linux/Hyprland environment. KVM,
-  QEMU, virt-install, 85 GB free disk and network are available, but only
-  2.8 GiB RAM is free, no Arch ISO or VM exists, and no authorization was
-  granted for ISO download, VM creation and in-VM package installation. See
-  environment.md for BLOCKER/REASON/REQUIRED SOFTWARE/REQUIRED AUTHORIZATION/
-  PROPOSED SETUP COMMANDS/ESTIMATED STORAGE REQUIREMENT/TESTS BLOCKED.
-B2 — SEC-001: no sandboxed decoder, no decoded-image limits, no bounded
-  thumbnail caches; pre-decode checks alone do not satisfy GATE C.
-B3 — GUI-001/002/003/004: application plan, structured results and full
-  recovery/rollback controls are still partial; no widget interaction harness.
-B4 — SEC-002/003, SEC-004: no fault-injection or TLS fixtures; cargo audit and
-  cargo-deny not installed.
-B5 — CON-001: no GUI/CLI concurrency matrix executed.
+B1 — Compositor activation: the engine wrote a legacy hyprland.conf that
+  Hyprland 0.57.2 does not load. A Lua-configured rice (rice-lua) was prepared
+  but its GUI apply did not complete reliably, so `hyprctl getoption` still
+  reported default values. This must be fixed before GATE B can pass.
+B2 — GUI reliability: full grouped plan, detailed results, reliable rollback
+  confirmation, recovery UI and widget-level tests are still missing.
+B3 — Content security: no sandboxed decoder or decoded resource limits; no
+  filesystem fault or ENOSPC tests.
+B4 — Remote distribution: no TLS fixtures, cargo audit or license scanner.
+B5 — Optional capabilities: privileged installation and unattended rotation
+  remain independently unverified.
 
 REMAINING RISKS:
 
-- A real compositor may expose session, focus and process-lifecycle behavior
-  not visible under Xvfb.
-- Untrusted previews are bounded by file size and extension only; a small
-  compressed image with large decoded dimensions could exhaust memory.
-- No measured evidence that GUI and CLI transactions remain consistent under
-  concurrent execution.
-- GPL source-distribution and transitive-license compatibility remain
-  unverified by tooling.
+- Applying a rice can change files without changing the running compositor if
+  the package uses a config format the compositor does not load.
+- GUI interactions driven by synthetic input are not equivalent to real user
+  interaction on the primary desktop.
+- No concurrency or recovery verification has been performed in the VM.
+- A verified backup does not guarantee compositor state was activated.
 
 REQUIRED USER ACTIONS:
 
-1. Approve the disposable VM setup in environment.md, or supply a pre-provisioned
-   Arch/Hyprland VM with snapshot support and a dedicated test user.
-2. Authorize installing cargo-audit and cargo-deny and a fresh advisory database.
-3. After ENV-001 is available, execute TEST-001, DESKTOP-001..003, SEC-001..003,
-   CAP-001 and PERF-001 Wayland measurements before reopening the release gates.
+1. Fix the test rices to use Hyprland 0.57 Lua configuration (hl.config) and
+   rerun the three-rice GUI sequence with `hyprctl getoption` assertions.
+2. Add widget-level GUI tests and reliable rollback/recovery dialogs.
+3. Authorize installing cargo-audit, cargo-deny and a license scanner, then
+   execute GATE D.
+4. Complete SEC-001 decoder isolation, SEC-002 fault injection and CON-001
+   concurrency before enabling any optional capability.
 
 FINAL VERDICT:
 
-This is an unfinished development candidate, not a completed reliability
-release. The inherited baseline is intact: 135 automated tests pass and the
-CLI/GUI build and capability gates are unchanged. However, no mandatory
-acceptance gate passed, no real desktop operation was performed, and the
-content-security and concurrency requirements remain unverified. Per the
-mandatory execution policy, no v0.6.2 tag was created. Work must resume with
-the authorized disposable environment described in environment.md; only after
-GATES A, B and C are evidenced may this release be tagged.
+ENV-001 was successfully recovered: a disposable Arch Linux VM with a real
+Hyprland Wayland session now exists, the GUI renders under Wayland, and one
+application was genuinely driven through GUI controls with engine state and
+file restoration verified. However, compositor activation was not verified,
+and the remaining mandatory gates are still partial. This remains an
+unfinished development candidate. No v0.6.2 tag was created; work must resume
+after the blockers above are resolved.
