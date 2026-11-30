@@ -1,0 +1,53 @@
+{
+  "iteration-1": {
+    "apply": "                            ~~~~~~~~~~~~~~~^^\ngi.repository.GLib.GError: atspi_error: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken. (1)",
+    "after_start": {
+      "waybar": "25156 waybar",
+      "identity": "{\"pid\":25156,\"component\":\"waybar\",\"start_ticks\":1498030,\"exe\":\"/usr/bin/waybar\",\"boot_id\":\"c1d2730c-7714-480a-9572-9961b2a77ec4\",\"user\":\"tester\",\"session\":\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056\"}",
+      "pidfile": "25156",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "remove": "APPLY_RESULT ['Desktop configuration applied']",
+    "after_stop": {
+      "waybar": "",
+      "identity": "",
+      "pidfile": "none",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "pass": true
+  },
+  "iteration-2": {
+    "apply": "APPLY_RESULT ['Desktop configuration applied']",
+    "after_start": {
+      "waybar": "25402 waybar",
+      "identity": "{\"pid\":25402,\"component\":\"waybar\",\"start_ticks\":1515966,\"exe\":\"/usr/bin/waybar\",\"boot_id\":\"c1d2730c-7714-480a-9572-9961b2a77ec4\",\"user\":\"tester\",\"session\":\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056\"}",
+      "pidfile": "25402",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "remove": "APPLY_RESULT ['Application failed']",
+    "after_stop": {
+      "waybar": "25402 waybar",
+      "identity": "{\"pid\":25402,\"component\":\"waybar\",\"start_ticks\":1515966,\"exe\":\"/usr/bin/waybar\",\"boot_id\":\"c1d2730c-7714-480a-9572-9961b2a77ec4\",\"user\":\"tester\",\"session\":\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056\"}",
+      "pidfile": "25402",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "pass": false
+  },
+  "iteration-3": {
+    "apply": "APPLY_RESULT ['Desktop configuration applied']",
+    "after_start": {
+      "waybar": "25402 waybar",
+      "identity": "{\"pid\":25402,\"component\":\"waybar\",\"start_ticks\":1515966,\"exe\":\"/usr/bin/waybar\",\"boot_id\":\"c1d2730c-7714-480a-9572-9961b2a77ec4\",\"user\":\"tester\",\"session\":\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056\"}",
+      "pidfile": "25402",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "remove": "APPLY_RESULT ['Desktop configuration applied']",
+    "after_stop": {
+      "waybar": "",
+      "identity": "",
+      "pidfile": "none",
+      "kitty": "21502 kitty sh -c sleep 3600"
+    },
+    "pass": true
+  }
+}

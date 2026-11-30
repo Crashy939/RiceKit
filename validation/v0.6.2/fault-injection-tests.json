@@ -1,0 +1,11 @@
+{
+  "status": "SKIPPED",
+  "reason": "Ordinary release binaries deliberately exclude test hooks; dedicated integration-test build not created in this phase",
+  "affected": [
+    "FAIL-006",
+    "FAIL-008",
+    "LIFE-010",
+    "TEST-008 interrupted lifecycle phases"
+  ],
+  "ordinary_release_test_hooks_enabled": false
+}

@@ -146,6 +146,15 @@ pub fn build_plan(
     })
 }
 
+/// Converts slot -> component state into the name-keyed map used by the
+/// component reconciliation planner.
+pub fn previous_component_names(declared: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    declared
+        .iter()
+        .map(|(slot, name)| (name.clone(), slot.clone()))
+        .collect()
+}
+
 /// Runs all checks and builds the plan without touching the system.
 pub fn prepare_apply(rice_dir: &Path, paths: &RicekitPaths) -> Result<PreparedApply> {
     let (rice_root, manifest) = manifest::load_rice(rice_dir)?;
@@ -329,10 +338,29 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
     }
 
     transaction.advance(paths, Phase::ActivatingComponents)?;
-    let components =
-        reconciliation::reconcile(&confirmed.declared_components, &prepared.plan.components);
+    // State stores slot -> component name, while the planner compares by
+    // component name. Convert explicitly so obsolete managed components are
+    // recognised and stopped instead of being reported as unknown slots.
+    let previous_components = previous_component_names(&confirmed.declared_components);
+    let components = reconciliation::reconcile(&previous_components, &prepared.plan.components);
     test_hooks::wait_at("during_components");
     let warnings = reconciliation::apply_actions(&components);
+    // A process that exits shortly after a successful spawn is not a
+    // verified activation. Fail before committing a desktop transaction.
+    std::thread::sleep(std::time::Duration::from_millis(1500));
+    for name in &components.start {
+        if !crate::system::process::managed_pid_running(paths, name) {
+            let _ = crate::system::process::reconcile_stale(paths, name);
+            return fail_apply(
+                &mut transaction,
+                paths,
+                RiceKitError::Apply(format!(
+                    "managed component {name} exited during startup verification"
+                )),
+                Some(&record),
+            );
+        }
+    }
 
     transaction.advance(paths, Phase::Verifying)?;
     if let Err(error) = verify_files(&plan, staging.path(), paths) {
@@ -682,6 +710,23 @@ pub fn serialize_outcome(outcome: &ApplyOutcome) -> Result<String> {
         backup_id: &outcome.backup_id,
         files_applied: outcome.files_applied,
     })?)
+}
+
+#[cfg(test)]
+mod component_tests {
+    use super::*;
+
+    #[test]
+    fn obsolete_component_is_planned_for_stop() {
+        let mut declared = BTreeMap::new();
+        declared.insert("bar".to_string(), "waybar".to_string());
+        declared.insert("compositor".to_string(), "hyprland".to_string());
+        let previous = previous_component_names(&declared);
+        assert_eq!(previous.get("waybar").map(String::as_str), Some("bar"));
+        let plan =
+            reconciliation::reconcile(&previous, &[("compositor".into(), "hyprland".into())]);
+        assert!(plan.stop.contains(&"waybar".to_string()));
+    }
 }
 
 #[cfg(test)]

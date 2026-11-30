@@ -74,6 +74,178 @@ pub fn signal(name: &str, signal_name: &str) -> Result<bool> {
     }
 }
 
+/// Stable identity of a RiceKit-managed process (CORE-002).
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct ManagedIdentity {
+    pub pid: u32,
+    pub component: String,
+    pub start_ticks: u64,
+    pub exe: String,
+    pub boot_id: String,
+    pub user: String,
+    pub session: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ManagedOutcome {
+    Stopped,
+    AlreadyExited,
+    StaleRecordReconciled,
+    IdentityMismatch,
+    Failed(String),
+}
+
+fn identity_file(paths: &super::filesystem::RicekitPaths, name: &str) -> PathBuf {
+    paths
+        .state_dir()
+        .join("components")
+        .join(format!("{name}.identity.json"))
+}
+
+fn current_boot_id() -> String {
+    fs::read_to_string("/proc/sys/kernel/random/boot_id")
+        .unwrap_or_default()
+        .trim()
+        .to_string()
+}
+
+fn process_is_zombie(pid: u32) -> bool {
+    let Ok(stat) = fs::read_to_string(format!("/proc/{pid}/stat")) else {
+        return false;
+    };
+    let Some(after_comm) = stat.rfind(')') else {
+        return false;
+    };
+    stat[after_comm + 1..]
+        .split_whitespace()
+        .next()
+        .map(|state| state == "Z")
+        .unwrap_or(false)
+}
+
+fn process_start_ticks(pid: u32) -> Option<u64> {
+    let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    let after_comm = stat.rfind(')')? + 1;
+    stat[after_comm..].split_whitespace().nth(19)?.parse().ok()
+}
+
+fn process_exe(pid: u32) -> String {
+    fs::read_link(format!("/proc/{pid}/exe"))
+        .map(|path| path.to_string_lossy().into_owned())
+        .unwrap_or_default()
+}
+
+fn process_user(pid: u32) -> String {
+    let environ = fs::read(format!("/proc/{pid}/environ")).unwrap_or_default();
+    for entry in environ.split(|byte| *byte == 0) {
+        if let Some(value) = entry.strip_prefix(b"USER=") {
+            return String::from_utf8_lossy(value).into_owned();
+        }
+    }
+    String::new()
+}
+
+fn write_identity(
+    paths: &super::filesystem::RicekitPaths,
+    identity: &ManagedIdentity,
+) -> Result<()> {
+    let path = identity_file(paths, &identity.component);
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let temporary = path.with_extension("tmp");
+    fs::write(
+        &temporary,
+        serde_json::to_string(identity).map_err(|error| {
+            RiceKitError::System(format!("cannot serialize managed identity: {error}"))
+        })?,
+    )?;
+    fs::rename(&temporary, &path)?;
+    Ok(())
+}
+
+pub fn managed_identity(
+    paths: &super::filesystem::RicekitPaths,
+    name: &str,
+) -> Option<ManagedIdentity> {
+    serde_json::from_str(&fs::read_to_string(identity_file(paths, name)).ok()?).ok()
+}
+
+/// Verifies every recorded attribute against the running process.
+pub fn verify_identity(identity: &ManagedIdentity) -> bool {
+    let proc = Path::new("/proc").join(identity.pid.to_string());
+    if !proc.exists() || process_is_zombie(identity.pid) {
+        return false;
+    }
+    let Ok(environ) = fs::read(proc.join("environ")) else {
+        return false;
+    };
+    let component_marker = format!("RICEKIT_COMPONENT={}", identity.component);
+    if !environ
+        .split(|byte| *byte == 0)
+        .any(|entry| entry == b"RICEKIT_MANAGED=1")
+        || !environ
+            .split(|byte| *byte == 0)
+            .any(|entry| entry == component_marker.as_bytes())
+    {
+        return false;
+    }
+    let cmdline = fs::read_to_string(proc.join("cmdline"))
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if !cmdline.contains(&identity.component.to_ascii_lowercase()) {
+        return false;
+    }
+    if !identity.exe.is_empty() && process_exe(identity.pid) != identity.exe {
+        return false;
+    }
+    if identity.start_ticks != 0 && process_start_ticks(identity.pid) != Some(identity.start_ticks)
+    {
+        return false;
+    }
+    if !identity.boot_id.is_empty() && current_boot_id() != identity.boot_id {
+        return false;
+    }
+    if !identity.user.is_empty() && process_user(identity.pid) != identity.user {
+        return false;
+    }
+    true
+}
+
+fn remove_records(paths: &super::filesystem::RicekitPaths, name: &str) {
+    let _ = fs::remove_file(identity_file(paths, name));
+    let _ = fs::remove_file(managed_pid_file(paths, name));
+}
+
+/// Reconciles a record whose process is no longer running.
+pub fn reconcile_stale(paths: &super::filesystem::RicekitPaths, name: &str) -> ManagedOutcome {
+    if managed_pid_running(paths, name) {
+        return ManagedOutcome::Stopped;
+    }
+    remove_records(paths, name);
+    ManagedOutcome::StaleRecordReconciled
+}
+
+/// Bounded observation of a newly started component.
+pub fn verify_startup(paths: &super::filesystem::RicekitPaths, name: &str) -> Result<()> {
+    // A process that exits immediately can still look alive for a few
+    // milliseconds after spawn. Observe a short window before declaring
+    // startup verified.
+    std::thread::sleep(std::time::Duration::from_millis(3000));
+    for _ in 0..20 {
+        if let Some(identity) = managed_identity(paths, name) {
+            if verify_identity(&identity) {
+                return Ok(());
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    }
+    remove_records(paths, name);
+    Err(RiceKitError::System(format!(
+        "{name} exited during startup verification; no managed process was recorded"
+    )))
+}
+
 /// Path of the PID file for a component started by RiceKit.
 pub fn managed_pid_file(paths: &super::filesystem::RicekitPaths, name: &str) -> PathBuf {
     paths
@@ -109,38 +281,25 @@ pub fn spawn_managed(
         fs::create_dir_all(parent)?;
     }
     fs::write(&path, child.id().to_string())?;
+    let identity = ManagedIdentity {
+        pid: child.id(),
+        component: name.to_string(),
+        start_ticks: process_start_ticks(child.id()).unwrap_or(0),
+        exe: process_exe(child.id()),
+        boot_id: current_boot_id(),
+        user: process_user(child.id()),
+        session: std::env::var("HYPRLAND_INSTANCE_SIGNATURE").ok(),
+    };
+    write_identity(paths, &identity)?;
     Ok(true)
 }
 
 /// Returns true when the recorded PID still belongs to a RiceKit-managed
 /// process with the expected executable name.
 pub fn managed_pid_running(paths: &super::filesystem::RicekitPaths, name: &str) -> bool {
-    let Ok(contents) = fs::read_to_string(managed_pid_file(paths, name)) else {
-        return false;
-    };
-    let Ok(pid) = contents.trim().parse::<u32>() else {
-        return false;
-    };
-    verify_managed_pid(pid, name)
-}
-
-fn verify_managed_pid(pid: u32, name: &str) -> bool {
-    let proc = Path::new("/proc").join(pid.to_string());
-    let Ok(environ) = fs::read(format!("{}/environ", proc.display())) else {
-        return false;
-    };
-    if !environ
-        .split(|byte| *byte == 0)
-        .any(|entry| entry == b"RICEKIT_MANAGED=1")
-    {
-        return false;
-    }
-    fs::read_to_string(proc.join("cmdline"))
-        .map(|cmdline| {
-            cmdline
-                .to_ascii_lowercase()
-                .contains(&name.to_ascii_lowercase())
-        })
+    managed_identity(paths, name)
+        .as_ref()
+        .map(verify_identity)
         .unwrap_or(false)
 }
 
@@ -150,15 +309,13 @@ pub fn signal_managed(
     name: &str,
     signal_name: &str,
 ) -> Result<bool> {
-    let Ok(contents) = fs::read_to_string(managed_pid_file(paths, name)) else {
+    let Some(identity) = managed_identity(paths, name) else {
         return Ok(false);
     };
-    let Ok(pid) = contents.trim().parse::<u32>() else {
-        return Ok(false);
-    };
-    if !verify_managed_pid(pid, name) {
+    if !verify_identity(&identity) {
         return Ok(false);
     }
+    let pid = identity.pid;
     let flag = format!("-{signal_name}");
     let output = run("kill", &[&flag, &pid.to_string()])?;
     if output.status.success() {
@@ -171,10 +328,48 @@ pub fn signal_managed(
 }
 
 /// Stops a RiceKit-managed process and removes its PID file.
-pub fn stop_managed(paths: &super::filesystem::RicekitPaths, name: &str) -> Result<bool> {
-    let signalled = signal_managed(paths, name, "TERM")?;
-    let _ = fs::remove_file(managed_pid_file(paths, name));
-    Ok(signalled)
+pub fn stop_managed(paths: &super::filesystem::RicekitPaths, name: &str) -> Result<ManagedOutcome> {
+    let Some(identity) = managed_identity(paths, name) else {
+        // A legacy PID-only record cannot establish ownership. Reconcile it
+        // only when no matching process is running.
+        if let Ok(contents) = fs::read_to_string(managed_pid_file(paths, name)) {
+            if let Ok(pid) = contents.trim().parse::<u32>() {
+                if Path::new("/proc").join(pid.to_string()).exists() {
+                    return Ok(ManagedOutcome::IdentityMismatch);
+                }
+            }
+        }
+        remove_records(paths, name);
+        return Ok(ManagedOutcome::StaleRecordReconciled);
+    };
+    if !verify_identity(&identity) {
+        if !Path::new("/proc").join(identity.pid.to_string()).exists() {
+            remove_records(paths, name);
+            return Ok(ManagedOutcome::AlreadyExited);
+        }
+        // Never signal a process whose recorded identity no longer matches.
+        return Ok(ManagedOutcome::IdentityMismatch);
+    }
+    let pid = identity.pid;
+    let flag = "-TERM";
+    let output = run("kill", &[flag, &pid.to_string()])?;
+    if !output.status.success() {
+        return Ok(ManagedOutcome::Failed(format!(
+            "TERM could not be delivered to verified managed {name} (pid {pid})"
+        )));
+    }
+    for _ in 0..40 {
+        if !Path::new("/proc").join(pid.to_string()).exists() || process_is_zombie(pid) {
+            remove_records(paths, name);
+            return Ok(ManagedOutcome::Stopped);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    // Keep the ownership record: an unresolved managed process must be
+    // recoverable and must not be forgotten.
+    Ok(ManagedOutcome::Failed(format!(
+        "verified managed {name} (pid {pid}) did not exit within the shutdown timeout"
+    )))
 }
 
 /// Best-effort lookup of the current user name.

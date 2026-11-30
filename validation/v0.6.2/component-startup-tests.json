@@ -1,0 +1,13 @@
+{
+  "FAIL-007": {
+    "status": "PASS",
+    "mechanism": "controlled fake Waybar executable that exits immediately in the disposable VM",
+    "gui_result": "Application failed",
+    "diagnostic": "START_FAILED waybar: waybar exited during startup verification; no managed process was recorded",
+    "automatic_rollback": true,
+    "previous_rice_restored": "comp-c 1.0.1",
+    "original_file_hash_restored": true,
+    "identity_record_removed": true,
+    "valid_startup_not_rejected": "comp-a apply succeeded with real Waybar"
+  }
+}

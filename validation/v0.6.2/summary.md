@@ -178,3 +178,6 @@ after the blockers above are resolved.
 
 
 DESKTOP RELIABILITY UPDATE (DESKTOP-002/003): five invalid-configuration scenarios were executed through the GUI; four post-modification failures produced verified automatic rollbacks, and the legacy package was rejected before modification. Managed Waybar startup and unmanaged Kitty preservation were verified. LIFE-004 failed: an obsolete managed Waybar process and its PID file persisted, requiring manual cleanup in the disposable VM. Gate B is PARTIAL. See desktop-reliability-checkpoint.md.
+
+
+MANAGED COMPONENT CORRECTION: obsolete Waybar shutdown, startup failure detection, identity verification and transactional component restoration were corrected and verified through the GUI. Root cause and evidence: component-lifecycle-checkpoint.md, lifecycle-root-cause.md, component-shutdown-tests.json, component-startup-tests.json, component-restoration-tests.json. 147 automated tests pass.

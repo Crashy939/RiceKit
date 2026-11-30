@@ -32,3 +32,10 @@ change was made; this was an environment issue, not a product defect.
 New regression test added in this phase:
   adapters::hyprland::tests::unrelated_dotfiles_do_not_change_config_format
 Total automated tests: 143 passed, 0 failed.
+
+Managed component correction phase:
+  New tests: stale_identity_never_signals_an_unrelated_process,
+  immediate_exit_is_detected_during_startup_verification,
+  component_tests::obsolete_component_is_planned_for_stop,
+  and corrected fake-waybar harnesses.
+  Total automated tests: 147 passed, 0 failed.

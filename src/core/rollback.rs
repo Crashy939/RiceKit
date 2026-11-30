@@ -195,10 +195,10 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
     let target_components: Vec<(String, String)> = next_state
         .components
         .iter()
-        .map(|(name, slot)| (slot.clone(), name.clone()))
+        .map(|(slot, name)| (slot.clone(), name.clone()))
         .collect();
-    let component_plan =
-        reconciliation::reconcile(&current.declared_components, &target_components);
+    let previous_components = super::apply::previous_component_names(&current.declared_components);
+    let component_plan = reconciliation::reconcile(&previous_components, &target_components);
     let warnings = reconciliation::apply_actions(&component_plan);
     let components_restored = next_state.active.is_some();
 

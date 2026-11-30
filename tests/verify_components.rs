@@ -27,7 +27,11 @@ fn fake_waybar(root: &Path) -> String {
     let bin = root.join("bin");
     fs::create_dir_all(&bin).unwrap();
     let script = bin.join("fake-waybar");
-    fs::write(&script, "#!/bin/sh\nexec -a waybar sleep 30\n").unwrap();
+    fs::write(
+        &script,
+        "#!/bin/sh\ntrap 'exit 0' TERM\nwhile :; do sleep 1; done\n",
+    )
+    .unwrap();
     fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
     script.to_string_lossy().into_owned()
 }
@@ -51,9 +55,51 @@ fn managed_process_is_identified_and_stopped_exclusively() {
 
     let pid = fs::read_to_string(process::managed_pid_file(&paths, "waybar")).unwrap();
     assert!(pid.trim().parse::<u32>().is_ok());
-    assert!(process::stop_managed(&paths, "waybar").unwrap());
+    assert_eq!(
+        process::stop_managed(&paths, "waybar").unwrap(),
+        process::ManagedOutcome::Stopped
+    );
     assert!(!process::managed_pid_running(&paths, "waybar"));
     assert!(!process::managed_pid_file(&paths, "waybar").exists());
+    assert!(!paths
+        .state_dir()
+        .join("components/waybar.identity.json")
+        .exists());
+}
+
+#[test]
+fn stale_identity_never_signals_an_unrelated_process() {
+    let root = tempfile::tempdir().unwrap();
+    let paths = paths(root.path());
+    let directory = paths.state_dir().join("components");
+    fs::create_dir_all(&directory).unwrap();
+    let identity = serde_json::json!({
+        "pid": 1,
+        "component": "waybar",
+        "start_ticks": 0,
+        "exe": "/unrelated/executable",
+        "boot_id": "stale",
+        "user": "nobody",
+        "session": null
+    });
+    fs::write(directory.join("waybar.identity.json"), identity.to_string()).unwrap();
+    let outcome = process::stop_managed(&paths, "waybar").unwrap();
+    assert_eq!(outcome, process::ManagedOutcome::IdentityMismatch);
+    assert!(directory.join("waybar.identity.json").exists());
+}
+
+#[test]
+fn immediate_exit_is_detected_during_startup_verification() {
+    let root = tempfile::tempdir().unwrap();
+    let paths = paths(root.path());
+    let bin = root.path().join("bin");
+    fs::create_dir_all(&bin).unwrap();
+    let script = bin.join("exiting-waybar");
+    fs::write(&script, "#!/bin/sh\nexit 0\n").unwrap();
+    fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+    assert!(process::spawn_managed(&paths, "waybar", &script.to_string_lossy(), &[]).unwrap());
+    assert!(process::verify_startup(&paths, "waybar").is_err());
+    assert!(!process::managed_pid_running(&paths, "waybar"));
 }
 
 #[test]

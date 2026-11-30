@@ -28,21 +28,20 @@
   "GATE_B_desktop_reliability": {
     "status": "PARTIAL",
     "passed": [
-      "two three-rice sequences",
-      "five invalid-configuration scenarios with four verified automatic rollbacks",
-      "managed Waybar startup",
-      "unmanaged Kitty preservation",
-      "original files/permissions/runtime restored"
+      "three-rice sequences",
+      "five invalid-configuration scenarios",
+      "managed Waybar startup/shutdown/restoration after correction",
+      "startup failure detection",
+      "unmanaged Kitty preservation"
     ],
-    "failed": [
-      "LIFE-004 obsolete managed Waybar shutdown and stale PID cleanup"
-    ],
+    "failed": [],
     "blocked": [
       "FAIL-006",
       "FAIL-008",
-      "LIFE-010 (no release fault instrumentation)"
+      "LIFE-010",
+      "interrupted lifecycle phases (no release fault instrumentation)"
     ],
-    "reason": "mandatory component shutdown verification failed; see desktop-reliability-checkpoint.md"
+    "reason": "immediate component corrections passed; remaining fault scenarios not executed"
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",

@@ -1,0 +1,15 @@
+{
+  "stop_generated_after_fix": true,
+  "evidence": "[RICEKIT_COMPONENT] plan stop=[\"waybar\"] ... STOPPED waybar",
+  "operations": [
+    "START",
+    "STOP",
+    "RELOAD",
+    "PRESERVE",
+    "RECONCILE",
+    "CONFLICT",
+    "UNSUPPORTED"
+  ],
+  "shared_planner": true,
+  "separate_gui_planner": false
+}
