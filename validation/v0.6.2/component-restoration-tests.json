@@ -1,0 +1,10 @@
+{
+  "LIFE-005": {
+    "status": "PASS",
+    "sequence": "GUI apply comp-a -> GUI apply comp-c -> GUI rollback",
+    "restored_active_rice": "comp-a 1.0.1",
+    "waybar_restarted_pid": 26185,
+    "diagnostic": "[RICEKIT_COMPONENT] plan stop=[] start=[\"waybar\"] ... STARTED waybar",
+    "unmanaged_kitty_preserved": true
+  }
+}

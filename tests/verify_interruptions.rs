@@ -22,6 +22,14 @@ impl Sandbox {
         let state = root.path().join("state");
         fs::create_dir_all(root.path().join("home")).unwrap();
         fs::create_dir_all(root.path().join("emptybin")).unwrap();
+        let stub = root.path().join("emptybin/waybar");
+        fs::write(
+            &stub,
+            "#!/bin/sh\ntrap 'exit 0' TERM\nwhile :; do sleep 1; done\n",
+        )
+        .unwrap();
+        fs::set_permissions(&stub, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+
         fs::create_dir_all(config.join("hypr")).unwrap();
         fs::write(config.join("hypr/hyprland.conf"), b"original\n").unwrap();
         Self {

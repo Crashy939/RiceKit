@@ -345,7 +345,9 @@ fn correlation(prefix: &str) -> String {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|value| value.as_millis())
         .unwrap_or(0);
-    format!("{prefix}-{millis}-{}", std::process::id())
+    static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let sequence = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    format!("{prefix}-{millis}-{}-{sequence}", std::process::id())
 }
 
 /// Generates the shared-engine plan off the GTK main thread.

@@ -109,25 +109,41 @@ fn kind_label(kind: ComponentKind) -> &'static str {
 /// unverified actions are reported instead of being simulated.
 pub fn apply_actions(plan: &ComponentPlan) -> Vec<String> {
     let mut warnings = Vec::new();
+    eprintln!(
+        "[RICEKIT_COMPONENT] plan stop={:?} start={:?} reload={:?} keep={:?} warnings={:?}",
+        plan.stop, plan.start, plan.reload, plan.keep, plan.warnings
+    );
     for name in &plan.stop {
         if let Some(adapter) = adapters::get(name) {
             match adapter.stop() {
-                Ok(()) => tracing::info!(component = name, "component stopped"),
+                Ok(()) => {
+                    eprintln!("[RICEKIT_COMPONENT] STOPPED {name}");
+                    tracing::info!(component = name, "component stopped")
+                }
                 Err(AdapterError::Unsupported(_, _)) => {
                     warnings.push(format!("{name} cannot be stopped automatically"))
                 }
-                Err(error) => warnings.push(format!("could not stop {name}: {error}")),
+                Err(error) => {
+                    eprintln!("[RICEKIT_COMPONENT] STOP_FAILED {name}: {error}");
+                    warnings.push(format!("could not stop {name}: {error}"))
+                }
             }
         }
     }
     for name in &plan.start {
         if let Some(adapter) = adapters::get(name) {
             match adapter.start() {
-                Ok(()) => tracing::info!(component = name, "component started"),
+                Ok(()) => {
+                    eprintln!("[RICEKIT_COMPONENT] STARTED {name}");
+                    tracing::info!(component = name, "component started")
+                }
                 Err(AdapterError::Unsupported(_, _)) => {
                     warnings.push(format!("{name} cannot be started automatically"))
                 }
-                Err(error) => warnings.push(format!("could not start {name}: {error}")),
+                Err(error) => {
+                    eprintln!("[RICEKIT_COMPONENT] START_FAILED {name}: {error}");
+                    warnings.push(format!("could not start {name}: {error}"))
+                }
             }
         }
     }

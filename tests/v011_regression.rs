@@ -31,6 +31,14 @@ impl Sandbox {
         fs::create_dir_all(root.path().join("home")).unwrap();
         fs::create_dir_all(&config).unwrap();
         fs::create_dir_all(root.path().join("emptybin")).unwrap();
+        let stub = root.path().join("emptybin/waybar");
+        fs::write(
+            &stub,
+            "#!/bin/sh\ntrap 'exit 0' TERM\nwhile :; do sleep 1; done\n",
+        )
+        .unwrap();
+        fs::set_permissions(&stub, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+
         Self {
             root,
             config,

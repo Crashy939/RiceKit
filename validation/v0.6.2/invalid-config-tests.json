@@ -185,9 +185,8 @@
     "classification": "not tested"
   },
   "FAIL-007": {
-    "status": "PARTIAL",
-    "reason": "Waybar managed process started with PID 14149 but exited; engine did not report component activation failure",
-    "classification": "unresolved defect"
+    "status": "PASS",
+    "detail": "controlled Waybar startup failure detected; automatic rollback; previous rice restored"
   },
   "FAIL-008": {
     "status": "SKIPPED",

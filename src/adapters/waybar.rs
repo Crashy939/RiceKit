@@ -55,14 +55,24 @@ impl Adapter for WaybarAdapter {
         let paths = RicekitPaths::from_env();
         process::spawn_managed(&paths, self.name(), "waybar", &[])
             .map_err(|error| AdapterError::Command(error.to_string()))?;
+        process::verify_startup(&paths, self.name())
+            .map_err(|error| AdapterError::Command(error.to_string()))?;
         Ok(())
     }
 
     fn stop(&self) -> Result<(), AdapterError> {
         let paths = RicekitPaths::from_env();
-        process::stop_managed(&paths, self.name())
-            .map_err(|error| AdapterError::Command(error.to_string()))?;
-        Ok(())
+        match process::stop_managed(&paths, self.name())
+            .map_err(|error| AdapterError::Command(error.to_string()))?
+        {
+            process::ManagedOutcome::Stopped
+            | process::ManagedOutcome::AlreadyExited
+            | process::ManagedOutcome::StaleRecordReconciled => Ok(()),
+            process::ManagedOutcome::IdentityMismatch => Err(AdapterError::Command(
+                "managed Waybar identity mismatch; no signal was sent".into(),
+            )),
+            process::ManagedOutcome::Failed(reason) => Err(AdapterError::Command(reason)),
+        }
     }
 
     fn reload(&self) -> Result<(), AdapterError> {

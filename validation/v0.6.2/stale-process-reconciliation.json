@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "cases": {
+    "exited_process": "record removed without signalling",
+    "zombie": "treated as exited",
+    "identity_mismatch": "signal blocked and record preserved",
+    "reused_pid": "synthetic regression test PASS",
+    "legacy_pid_only_record": "reconciled only when no process with that PID exists"
+  }
+}
