@@ -1,0 +1,27 @@
+{
+  "case_a": {
+    "backend": "x11/Xvfb",
+    "session": false,
+    "result": "PARTIAL"
+  },
+  "case_b": {
+    "backend": "x11/Xvfb",
+    "session": true,
+    "result": "PARTIAL"
+  },
+  "case_c": {
+    "backend": "wayland/Hyprland",
+    "session": true,
+    "result": "PASS",
+    "mechanism": "AT-SPI accessible actions"
+  },
+  "case_d": {
+    "backend": "wayland/Hyprland",
+    "session": false,
+    "result": "SKIPPED"
+  },
+  "gtk_backend_verified_for_pass": "wayland",
+  "target_compositor_instance": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796010481_722271056",
+  "qemu_input_available": "QMP input-send-event accepted but events did not reach GTK client",
+  "ydotool_available": "devices visible to Hyprland; events did not reach GTK client"
+}

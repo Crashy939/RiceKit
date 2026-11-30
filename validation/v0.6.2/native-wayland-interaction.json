@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "gtk_backend": "wayland",
+  "pid": 1883,
+  "executable": "/opt/ricekit/ricekit",
+  "executable_sha256": "5b1ecac81d1cc80d03f1462168a17ec4befa044839eeda82095f7c4ab3a652f8",
+  "interaction": "AT-SPI accessible actions",
+  "automated": true,
+  "manual": false,
+  "sequence": [
+    "library Apply action",
+    "review presented",
+    "Cancel Application",
+    "no desktop files modified",
+    "Apply again",
+    "Confirm Apply",
+    "operation result: Desktop configuration applied"
+  ],
+  "transaction_id": "20261130-041235-1883-18ecb75bab94f9ca",
+  "backup_id": "20261130-041235-1883-18ecb75bab79525d",
+  "runtime": {
+    "gaps_in": 8,
+    "gaps_out": 16,
+    "border_size": 2
+  },
+  "configuration_errors": 0,
+  "evidence": [
+    "screenshots/native-wayland-review.png",
+    "screenshots/native-wayland-applied.png"
+  ]
+}

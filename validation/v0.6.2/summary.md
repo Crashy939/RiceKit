@@ -14,11 +14,12 @@ Build capabilities: default release build; `real-install` and
 
 UPDATE (continuation): the Hyprland format-compatibility defect was fixed in
 the shared engine, explicit manifest metadata and runtime activation
-verification were added, and four regression tests were added (139 total). See
-`checkpoint.md`, `hyprland-compatibility.json` and `runtime-activation.json`.
-The checkpoint is BLOCKED because the GUI confirmation dialog could not be
-reliably observed with the active-session environment; the verified apply and
-rollback were performed by the CLI and are not counted as GUI-driven.
+verification were added. The native GUI activation checkpoint then PASSED:
+RiceKit ran on the native GTK Wayland backend, AT-SPI accessible actions drove
+the review/cancel/confirm flow, Rice A was applied with runtime values 8/16/2,
+and rollback restored the original file, permissions and runtime values 5/20/1.
+See `checkpoint.md`, `native-wayland-interaction.json`, `gui-rollback.json` and
+`runtime-activation.json`. Total automated tests: 142.
 
 ACCEPTANCE GATES
 

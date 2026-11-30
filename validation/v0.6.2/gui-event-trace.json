@@ -1,0 +1,26 @@
+{
+  "correlation_apply": "apply-1796011949538-1883",
+  "correlation_rollback": "rollback-1796012015836-1883",
+  "events": [
+    "UI_APPLY_CLICKED",
+    "PLAN_REQUESTED",
+    "PLAN_WORKER_STARTED",
+    "PACKAGE_RESOLUTION_STARTED",
+    "PACKAGE_RESOLUTION_COMPLETED",
+    "SESSION_RESOLUTION_STARTED",
+    "SESSION_RESOLUTION_COMPLETED",
+    "PLAN_GENERATION_STARTED",
+    "PLAN_GENERATION_COMPLETED",
+    "PLAN_RESULT_RECEIVED",
+    "REVIEW_CREATED",
+    "REVIEW_PRESENTED",
+    "USER_CANCELLED",
+    "USER_CONFIRMED",
+    "EXECUTION_STARTED",
+    "RUNTIME_VERIFICATION_COMPLETED",
+    "TRANSACTION_COMPLETED",
+    "OPERATION_RESULT_PRESENTED",
+    "ROLLBACK_REVIEW_REQUESTED"
+  ],
+  "details": "Structured stderr trace includes timestamp, correlation ID, PID, thread name, stage and duration; no credentials or private file contents."
+}
