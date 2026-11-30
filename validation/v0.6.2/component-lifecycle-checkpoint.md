@@ -4,8 +4,8 @@ MANAGED COMPONENT CORRECTION CHECKPOINT
 
 GENERAL
 
-Tested source commit: to be recorded after the correction commit
-Evidence commit: to be recorded after the evidence commit
+Tested source commit: 64b3f7f7a0d2a81501625d866ac5e3a418324487
+Evidence commit: 64b3f7f7a0d2a81501625d866ac5e3a418324487
 CLI executable hash: 72df7979cac82eeb8e99ed1d89a5e86bbfc8ed04cf65a30fe6d79e0d44d3d3b0
 GUI executable hash: a069bed09cc7982f51dfea7b0bc03fc82b099916c74ddc2a0553e7e66e69186b
 Testing environment: disposable Arch Linux VM, Hyprland 0.57.2, native GTK
