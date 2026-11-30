@@ -12,6 +12,14 @@ primary desktop was not modified.
 Build capabilities: default release build; `real-install` and
 `unattended-rotation` disabled.
 
+UPDATE (continuation): the Hyprland format-compatibility defect was fixed in
+the shared engine, explicit manifest metadata and runtime activation
+verification were added, and four regression tests were added (139 total). See
+`checkpoint.md`, `hyprland-compatibility.json` and `runtime-activation.json`.
+The checkpoint is BLOCKED because the GUI confirmation dialog could not be
+reliably observed with the active-session environment; the verified apply and
+rollback were performed by the CLI and are not counted as GUI-driven.
+
 ACCEPTANCE GATES
 
 GATE A — Graphical reliability: PARTIAL.

@@ -1,0 +1,25 @@
+{
+  "status": "PASS (engine) / PARTIAL (overall)",
+  "hyprland_version_detected": "0.57.2",
+  "active_instance": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796004782_2034224654",
+  "effective_config_path": "/home/tester/.config/hypr/hyprland.lua",
+  "effective_format": "lua",
+  "format_detection": "filesystem and content based, not version-only",
+  "custom_path_support": "HYPRLAND_CONFIG honoured when present",
+  "ambiguous_session_rejected": true,
+  "legacy_rice_rejected": true,
+  "legacy_error": "Incompatible Hyprland configuration. The active compositor uses Lua configuration, but this rice provides a legacy Hyprlang configuration. No desktop files were modified.",
+  "unauthorized_file_modifications": 0,
+  "lua_rice_accepted": true,
+  "manifest_metadata": {
+    "config_format": "lua",
+    "minimum_version": "0.57.0",
+    "runtime_assertions": [
+      "gaps_in",
+      "gaps_out",
+      "border_size"
+    ]
+  },
+  "backward_compatibility": "legacy manifests without [compatibility.hyprland] remain valid and are checked against actual file contents",
+  "regression_tests": 3
+}

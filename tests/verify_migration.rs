@@ -36,6 +36,8 @@ impl Sandbox {
         command
             .env("PATH", self.root.path().join("emptybin"))
             .env("HOME", self.root.path().join("home"))
+            .env_remove("HYPRLAND_INSTANCE_SIGNATURE")
+            .env_remove("XDG_CURRENT_DESKTOP")
             .env("XDG_CONFIG_HOME", &self.paths.config_home)
             .env("XDG_DATA_HOME", &self.paths.data_home)
             .env("XDG_STATE_HOME", &self.paths.state_home)

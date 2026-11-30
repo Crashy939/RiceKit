@@ -1,0 +1,39 @@
+{
+  "status": "PASS (engine CLI apply) / BLOCKED (GUI attribution)",
+  "distinction": {
+    "files_written": true,
+    "configuration_reloaded": true,
+    "runtime_activation_verified": true,
+    "runtime_activation_failed": false,
+    "runtime_activation_unverified": false
+  },
+  "queries": [
+    "hyprctl -j getoption general.gaps_in",
+    "hyprctl -j getoption general.gaps_out",
+    "hyprctl -j getoption general.border_size",
+    "hyprctl configerrors"
+  ],
+  "instance_selected_explicitly": true,
+  "bounded_timeouts": true,
+  "expected": {
+    "gaps_in": 8,
+    "gaps_out": 16,
+    "border_size": 2
+  },
+  "actual_after_cli_apply": {
+    "gaps_in": 8,
+    "gaps_out": 16,
+    "border_size": 2
+  },
+  "actual_after_cli_rollback": {
+    "gaps_in": 5,
+    "gaps_out": 20,
+    "border_size": 1
+  },
+  "values_injected_with_eval": false,
+  "lua_source_scanned_for_arbitrary_behavior": false,
+  "rollback_on_verification_failure": "implemented via the existing fail_apply recovery path",
+  "offline_file_restoration_independent": true,
+  "gui_driven_apply_verified": false,
+  "note": "See checkpoint.md: the GUI confirmation dialog did not appear with the active-session environment, so the verified apply remains a CLI result."
+}
