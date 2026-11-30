@@ -1,0 +1,31 @@
+schema_version = 1
+
+[rice]
+id = "rice-c"
+name = "Rice C"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Minimal test rice with compositor and terminal only"
+license = "GPL-3.0-or-later"
+tags = ["minimal", "test-c"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+terminal = "kitty"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.conf"
+target = "hypr/hyprland.conf"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"
+

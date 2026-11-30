@@ -1,14 +1,26 @@
 {
-  "status": "SKIPPED",
-  "environment": "no disposable Arch/Hyprland desktop prepared",
-  "real_wayland_session_for_tests": false,
-  "gui_driven_applications": 0,
-  "gui_driven_rollbacks": 0,
-  "original_file_hashes_recorded": false,
-  "original_permissions_recorded": false,
+  "status": "PARTIAL",
+  "environment": "disposable Arch Linux QEMU VM with Hyprland 0.57.2 and virtio-gpu",
+  "real_wayland_session_for_tests": true,
+  "wayland_socket": "wayland-1",
+  "compositor": "Hyprland 0.57.2, monitor Virtual-1 1280x800",
+  "gui_rendered_under_wayland": true,
+  "gui_driven_applications": 1,
+  "gui_driven_application_id": "rice-a@1.0.0",
+  "gui_driven_backup_id": "20261130-013129-1942-18ecae910a0b4ca3",
+  "managed_files_written": 5,
   "compositor_values_verified": 0,
+  "compositor_verification_failure": "Rice A wrote hyprland.conf; Hyprland 0.57.2 uses hyprland.lua, so gaps_in/gaps_out/border_size stayed at defaults",
+  "gui_driven_rollbacks": 0,
+  "rollback_file_restoration_observed": true,
+  "original_file_hash_after_actions": "5788cb7b1e9e08ac96a306b5d7f6bec7e8c7d569a38fb52010de95783f8f4b29",
+  "original_file_hash_matches": true,
+  "original_permissions_match": true,
   "unmanaged_processes_affected": 0,
   "compositor_terminated": false,
-  "before_after_screenshots": 0,
-  "primary_desktop_modified": false
+  "primary_desktop_modified": false,
+  "evidence": [
+    "screenshots/wayland-hyprland-gui.png",
+    "screenshots/vm-apply-confirmation.png"
+  ]
 }

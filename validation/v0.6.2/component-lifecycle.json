@@ -1,6 +1,6 @@
 {
   "status": "SKIPPED",
-  "reason": "DESKTOP-003 requires real managed processes in the disposable desktop",
+  "reason": "Hyprland session exists but managed component processes were not started/stopped through RiceKit GUI actions",
   "waybar_start": "SKIPPED",
   "waybar_shutdown": "SKIPPED",
   "hyprpaper_activation": "SKIPPED",
@@ -11,5 +11,6 @@
   "pid_reuse_protection": "SKIPPED",
   "unmanaged_process_preservation": "SKIPPED",
   "kitty_session_preservation": "SKIPPED",
-  "restored_state_after_rollback": "SKIPPED"
+  "restored_state_after_rollback": "SKIPPED",
+  "note": "The VM has waybar, rofi, kitty, hyprpaper and cava installed; DESKTOP-003 still needs real process verification."
 }

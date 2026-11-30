@@ -1,84 +1,77 @@
 {
   "GATE_A_graphical_reliability": {
     "status": "PARTIAL",
-    "required": [
-      "complete application plan",
-      "functional confirmation",
-      "detailed results",
-      "functional rollback",
-      "functional recovery",
-      "actual GUI interaction tests",
-      "GUI/CLI concurrency"
-    ],
     "passed": [
-      "GUI launch and page navigation under Xvfb"
+      "GUI launch under Xvfb inside the disposable VM",
+      "sidebar navigation via xdotool clicks",
+      "library rendering of 3 then 4 imported rices",
+      "Apply confirmation dialog displayed exact package/version",
+      "confirmed GUI apply wrote Rice A configuration and created a backup",
+      "configuration file restored to the original hash and permissions"
     ],
-    "failed": [],
+    "failed": [
+      "compositor activation not verified: Hyprland 0.57.2 reads hyprland.lua, legacy hyprland.conf written by Rice A was ignored",
+      "GUI rollback confirmation dialog was not reliably observed"
+    ],
     "blocked": [
       "complete grouped plan dialog",
       "detailed result dialog",
-      "GUI-driven rollback",
-      "GUI-driven recovery",
-      "widget interaction tests",
+      "widget-level automated tests",
       "GUI/CLI concurrency"
     ],
-    "reason": "ENV-001 blocker prevents the desktop-dependent acceptance tests; several GUI workflows remain partial"
+    "evidence": [
+      "screenshots/vm-library.png",
+      "screenshots/vm-apply-confirmation.png",
+      "screenshots/vm-overview.png"
+    ]
   },
   "GATE_B_desktop_reliability": {
-    "status": "SKIPPED",
-    "required": [
-      "real Wayland session",
-      "real GUI-driven Hyprland application",
-      "real rollback",
-      "invalid configuration recovery",
-      "managed component lifecycle",
-      "original files and permissions restored"
+    "status": "PARTIAL",
+    "passed": [
+      "disposable Arch Linux VM created and booted",
+      "real Hyprland 0.57.2 Wayland session with virtual monitor",
+      "RiceKit GUI rendered under Wayland (grim screenshot)",
+      "one GUI-driven application wrote managed files and created a backup",
+      "original hyprland.conf hash and permissions restored"
     ],
-    "reason": "No disposable Arch/Hyprland environment prepared; primary desktop deliberately untouched",
-    "gate_cannot_pass_without": "ENV-001"
+    "failed": [
+      "compositor values did not change after Rice A apply (config format mismatch)"
+    ],
+    "blocked": [
+      "full three-rice sequence with verified compositor values",
+      "invalid configuration recovery",
+      "managed component lifecycle"
+    ],
+    "evidence": [
+      "screenshots/wayland-hyprland-gui.png",
+      "environment.md"
+    ]
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",
-    "required": [
-      "sandboxed image decoding",
-      "enforced decoded limits",
-      "bounded caches",
-      "filesystem safety",
-      "ENOSPC recovery",
-      "no unresolved critical defects"
-    ],
     "passed": [
-      "compressed size and format gate before decoding",
+      "pre-decode size/format gate",
       "plain-text metadata sanitization"
     ],
     "blocked": [
-      "Glycin/sandboxed decoder",
-      "decoded dimension/pixel/allocation limits",
-      "bounded thumbnail caches",
-      "filesystem race protection",
+      "sandboxed decoder",
+      "decoded limits",
+      "bounded caches",
+      "filesystem fault tests",
       "ENOSPC recovery"
     ],
-    "reason": "Only pre-decode checks exist; fault-injection resources and decoder integration unavailable"
+    "reason": "unchanged from the previous baseline"
   },
   "GATE_D_remote_distribution": {
     "status": "SKIPPED",
-    "required": [
-      "real HTTPS verification",
-      "trust enforcement",
-      "archive extraction security",
-      "resource exhaustion tests",
-      "dependency vulnerability audit",
-      "license compatibility review"
-    ],
-    "reason": "No controlled TLS fixtures; cargo-audit and license scanner unavailable"
+    "reason": "no TLS fixtures, resource-exhaustion tests, cargo audit or license scanner"
   },
   "GATE_E_optional_capabilities": {
     "status": "RESTRICTED",
     "real_install": "disabled and unverified",
-    "unattended_rotation": "disabled and unverified",
-    "reason": "No authorized disposable Arch environment or real systemd session"
+    "unattended_rotation": "disabled and unverified"
   },
   "mandatory_gates_passed": false,
   "release_tag_created": false,
-  "reason_no_tag": "Gates A, B and C are mandatory and did not pass"
+  "reason_no_tag": "Gates A, B and C remain partial; compositor activation verification failed"
 }

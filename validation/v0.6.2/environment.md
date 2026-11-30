@@ -1,73 +1,58 @@
 ENVIRONMENT REPORT — v0.6.2 (ENV-001)
 
-INSPECTION RESULTS (host not modified)
+STATUS: ENV-001 COMPLETED after the user supplied the Arch ISO at
+~/Descargas/archlinux-2026.11.01-x86_64.iso (1.3 GB, ISO 9660, bootable).
 
-Virtualization: KVM device present (/dev/kvm, crw-rw-rw- root:kvm), 8 CPU
-threads with vmx/svm flags.
-Virtualization tools: qemu-system-x86_64, virt-install, virsh and xorriso are
-installed; virt-viewer, genisoimage and cloud-localds are not.
-Disk: 85 GB free on / (468 GB total, 81% used), shared with the host.
-Memory: 7.0 GiB total, 501 MiB free, 2.8 GiB available; 4.2 GiB in use.
-Existing VMs: debian13.qcow2 (21 GB) and win11.qcow2 (81 GB), both shut off;
-neither is an Arch Linux desktop. No disposable Arch VM exists.
-Network: HTTPS reachable (archlinux.org and geo.mirror.pkgbuild.com return
-200); the earlier 403 was a HEAD request to the ISO file itself.
-Graphical tools: Xvfb, xdotool, import, grim, hyprctl, waybar, rofi, kitty,
-hyprpaper and cava are installed on the host.
-Active session: Wayland (wayland-1) — this is the PRIMARY desktop and was not
-used for any application or recovery test.
-Arch ISO: none present locally.
+DISPOSABLE ENVIRONMENT
 
-BLOCKER:
-No authorized disposable Arch Linux + Hyprland environment was available, and
-it was not created during this phase.
+  Hypervisor:      QEMU/KVM (qemu-system-x86_64 11.1.3), user-mode networking
+  Disk image:      /home/Isaac/rk-vm/arch.qcow2 (24 GiB qcow2, sparse)
+  Host port:       SSH forwarded to guest 127.0.0.1:2222
+  Serial console:  Unix socket /home/Isaac/rk-vm/serial.sock
+  Install:         Arch Linux 2026.11.01, kernel 7.3.6-arch1-1
+  Test user:       tester (password test, wheel and seat groups)
+  Software:        Hyprland 0.57.2, GTK4 4.24.2, Waybar, Rofi, Kitty,
+                   Hyprpaper, Cava, Pacman, systemd 262, seatd, openssh,
+                   Xvfb, xdotool, ImageMagick, grim, ydotool
+  Compositor:      Hyprland running with virtio-gpu DRM (/dev/dri/card0),
+                   instance signature
+                   11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796001419_670487036
+                   and a virtual monitor "Virtual-1" 1280x800.
+  Wayland proof:   grim screenshot of the real RiceKit GUI under Hyprland,
+                   stored as screenshots/wayland-hyprland-gui.png.
+  Isolation:       no host partition, package database, boot configuration or
+                   primary desktop was modified. All writes are inside the
+                   qcow2 image or under validation/v0.6.2/.
 
-REASON:
-Creating it requires downloading an Arch ISO (~1.1 GB), performing an automated
-Arch installation inside a new QEMU/KVM VM, installing the full Hyprland stack
-and a dedicated test user, then running that VM while the primary desktop is
-active. Only 2.8 GiB of RAM is available and 85 GB of shared disk space is
-free; allocating 2-4 GiB to a second graphical session risks degrading the
-primary desktop. No explicit authorization was granted for these privileged
-setup steps, and the required report format forbids executing them without it.
-Consequently ENV-001 acceptance criteria (functional disposable Hyprland
-session, verified Wayland connection, reproducible setup, restore procedure)
-are not met.
+REPRODUCTION
 
-REQUIRED SOFTWARE:
-Arch Linux live ISO, Hyprland (Lua config), GTK4, Waybar, Rofi, Kitty,
-Hyprpaper, Cava, Pacman, systemd, a dedicated test user, and libvirt/QEMU with
-snapshot support.
+Scripts are preserved in validation/v0.6.2/vm-scripts/. Order:
+  1. make_fixtures.py         — create the three test rices (on host)
+  2. install2.py              — pacstrap and configure the VM from the ISO
+  3. fix_grub.py              — enable serial GRUB console and sshd
+  4. vm_run.py                — boot the installed image in the background
+  5. ssh_cmd.py / scp_to_vm.py — run commands and copy files into the VM
 
-REQUIRED AUTHORIZATION:
-Explicit approval to download the Arch ISO, create a new libvirt VM, allocate
-approximately 20 GB of disk and 2-4 GiB of RAM, install packages inside that
-VM, and attach an isolated network. No host package or configuration change is
-proposed.
+SETUP NOTES
 
-PROPOSED SETUP COMMANDS (NOT EXECUTED):
-  curl -L -o ~/vm-images/archlinux-x86_64.iso \
-    https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
-  qemu-img create -f qcow2 ~/vm-images/ricekit-test.qcow2 20G
-  virt-install --name ricekit-test --memory 3072 --vcpus 2 \
-    --cdrom ~/vm-images/archlinux-x86_64.iso \
-    --disk ~/vm-images/ricekit-test.qcow2 --os-variant archlinux \
-    --network network=default --graphics spice
-  # Inside the VM: archinstall with a dedicated test user, then
-  # pacman -S hyprland gtk4 waybar rofi kitty hyprpaper cava
-  virsh snapshot-create-as ricekit-test clean-baseline
+- The first install attempt failed because the qcow2 image was placed on
+  /tmp (tmpfs, 721 MB free) and ext4 aborted its journal. Recreating the
+  image under /home with 84 GB free succeeded on the second pacstrap attempt.
+- GRUB initially waited on a nonexistent graphical console; serial GRUB was
+  configured and the system now boots unattended.
+- openssh had to be installed inside the guest and root password login
+  enabled before SSH automation worked.
 
-ESTIMATED STORAGE REQUIREMENT:
-Approximately 1.1 GB for the ISO plus 20 GB for the VM image; at least 25 GB
-of the 85 GB free should remain reserved for snapshots.
+RECOVERY PROCEDURE
 
-TESTS BLOCKED:
-ENV-001 acceptance, TEST-001 (Wayland scenarios 14, 27, 28), DESKTOP-001,
-DESKTOP-002, DESKTOP-003, SEC-001 (real decoded-memory measurement), SEC-002
-(ENOSPC and filesystem fault tests), SEC-003 (TLS fixtures), CAP-001
-(Pacman and systemd capabilities), PERF-001 (real Wayland measurements),
-GATE B and GATE D.
+The pristine state is the snapshot-free qcow2 plus the recorded original
+file hashes below. To restore the test desktop, roll back with the engine or
+delete/recreate the qcow2 image; the host is unaffected.
 
-REQUIRED USER ACTION:
-Approve the proposed disposable VM setup, or provide a pre-provisioned Arch
-Hyprland VM with snapshot support and a dedicated test user.
+ORIGINAL STATE RECORDED
+
+  /home/tester/.config/hypr/hyprland.conf
+    sha256 5788cb7b1e9e08ac96a306b5d7f6bec7e8c7d569a38fb52010de95783f8f4b29
+    mode 644 owner tester:tester
+  Compositor defaults before application: gaps_in 5, gaps_out 20,
+  border_size 1 (hyprctl getoption).
