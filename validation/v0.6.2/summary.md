@@ -3,7 +3,7 @@ RICEKIT v0.6.2
 RELIABILITY & SECURITY REPORT
 
 Version: 0.6.2 development candidate (no release tag)
-Tested source commit: 74ddc206ff044d49504044d3cde511741c485a19
+Tested source commit: 7444e4c4be4aab2562932de90ed36d5daa49bfd1
 Evidence commit: 05db63f04adad0862c33864c7ddf15eab4a059a0
 Testing environment: disposable Arch Linux 2026.11.01 QEMU/KVM VM with a real
 Hyprland 0.57.2 Wayland session, dedicated test user tester, SSH and serial
