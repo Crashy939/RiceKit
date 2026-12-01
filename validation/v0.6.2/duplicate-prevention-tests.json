@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL",
+  "passed": [
+    "reapplication of same rice produced no duplicate",
+    "transition between component-enabled and component-disabled rices removed obsolete process"
+  ],
+  "blocked": [
+    "recovery after interrupted startup/shutdown/restoration was not repeated as a full matrix"
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "LIFE-001": "PASS",
-  "LIFE-002": "PARTIAL (reload request not distinguishable without config-dependent observation)",
-  "LIFE-003": "PARTIAL (preservation inferred from unchanged PID)",
+  "LIFE-002": "PARTIAL (no dedicated reload-stage fault; see component-reload-tests.json)",
+  "LIFE-003": "PARTIAL (planner selects RELOAD rather than PRESERVE; see component-preservation-tests.json)",
   "LIFE-004": "PASS after correction (three shutdown sequences)",
   "LIFE-005": "PASS after correction (Waybar restarted on rollback)",
   "LIFE-006": "PASS (Kitty 21502 preserved)",
   "LIFE-007": "PASS for valid identity and stale-record protection (synthetic PID reuse)",
   "LIFE-008": "PASS (Kitty terminal and persistent process preserved)",
-  "LIFE-009": "PARTIAL (no duplicates observed)",
+  "LIFE-009": "PARTIAL (see duplicate-prevention-tests.json)",
   "LIFE-010": "PASS after correction (BEFORE_COMPONENT_RESTORATION fault reached, recovery-required enforced)"
 }

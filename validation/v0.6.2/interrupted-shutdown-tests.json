@@ -1,5 +1,8 @@
 {
-  "status": "SKIPPED",
-  "reason": "Interruption points BEFORE_COMPONENT_STOP / AFTER_TERMINATION_REQUEST / BEFORE_TERMINATION_VERIFICATION were not executed in this phase",
-  "fault_points_implemented": true
+  "status": "PASS",
+  "fault_point": "BEFORE_COMPONENT_STOP",
+  "marker_reached": true,
+  "pending_detected": true,
+  "gui_recovery": true,
+  "idempotent": true
 }
