@@ -5,7 +5,10 @@
 //! requested only through the process environment of a test harness; neither
 //! a rice manifest nor user configuration can activate them.
 
-use crate::error::{Result, RiceKitError};
+use crate::error::Result;
+#[cfg(feature = "integration-test")]
+use crate::error::RiceKitError;
+#[cfg(feature = "integration-test")]
 use std::path::Path;
 
 #[cfg(feature = "integration-test")]

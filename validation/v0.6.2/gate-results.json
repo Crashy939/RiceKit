@@ -28,19 +28,21 @@
   "GATE_B_desktop_reliability": {
     "status": "PARTIAL",
     "passed": [
-      "all configuration failure scenarios",
-      "startup failure detection",
-      "managed component shutdown and restoration",
+      "stable pidfd signalling",
+      "configuration failure recovery",
+      "component startup/shutdown/restoration",
+      "interrupted startup",
+      "interrupted shutdown",
       "recovery-required enforcement",
-      "idempotent GUI recovery",
-      "ordinary release excludes fault hooks"
+      "idempotent recovery"
     ],
     "blocked": [
-      "interrupted shutdown",
-      "interrupted restoration",
-      "complete LIFE-002/003 verification"
+      "dedicated compositor reload-stage fault",
+      "PRESERVE selection in planner",
+      "complete interrupted restoration",
+      "full duplicate-prevention matrix"
     ],
-    "reason": "interrupted component shutdown and restoration scenarios not executed"
+    "reason": "several mandatory lifecycle scenarios remain partially verified"
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",

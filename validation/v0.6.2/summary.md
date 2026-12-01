@@ -184,3 +184,6 @@ MANAGED COMPONENT CORRECTION: obsolete Waybar shutdown, startup failure detectio
 
 
 FAULT INJECTION CLOSURE: dedicated integration-test build added with one-shot deterministic fault points; ordinary release excludes hooks (verified). FAIL-006, FAIL-008, LIFE-010 and interrupted startup reached their fault points and produced verified recovery behaviour. Interrupted shutdown and interrupted restoration remain SKIPPED; Gate B remains PARTIAL. See desktop-reliability-final.md.
+
+
+GATE B CLOSURE ATTEMPT: pidfd-based stable signalling added; interrupted startup and shutdown faults reached and recovered; compositor reload-stage fault, PRESERVE planner behaviour and interrupted restoration remain open. Gate B remains PARTIAL. See desktop-reliability-final.md.

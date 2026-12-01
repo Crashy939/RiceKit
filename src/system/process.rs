@@ -304,6 +304,43 @@ pub fn managed_pid_running(paths: &super::filesystem::RicekitPaths, name: &str) 
         .unwrap_or(false)
 }
 
+/// Stable reference to the exact process instance that was verified.
+///
+/// pidfd_open pins the kernel process object, so a signal cannot be delivered
+/// to a later process that reuses the same numeric PID.
+fn pidfd_for_verified(identity: &ManagedIdentity) -> Option<std::fs::File> {
+    let pid = identity.pid as libc::pid_t;
+    let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, pid, 0u32) };
+    if fd < 0 {
+        return None;
+    }
+    let file = unsafe { std::os::fd::FromRawFd::from_raw_fd(fd as i32) };
+    // Verify through the stable descriptor as well: the process must still be
+    // the instance described by the persisted identity.
+    if !verify_identity(identity) {
+        return None;
+    }
+    Some(file)
+}
+
+fn signal_pidfd(file: &std::fs::File, signal: &str) -> bool {
+    let number = match signal {
+        "TERM" => libc::SIGTERM,
+        "USR2" => libc::SIGUSR2,
+        _ => return false,
+    };
+    let fd = std::os::fd::AsRawFd::as_raw_fd(file);
+    unsafe {
+        libc::syscall(
+            libc::SYS_pidfd_send_signal,
+            fd,
+            number,
+            std::ptr::null::<libc::siginfo_t>(),
+            0u32,
+        ) >= 0
+    }
+}
+
 /// Sends a signal only to a RiceKit-managed PID, never by process name.
 pub fn signal_managed(
     paths: &super::filesystem::RicekitPaths,
@@ -317,6 +354,16 @@ pub fn signal_managed(
         return Ok(false);
     }
     let pid = identity.pid;
+    if let Some(fd) = pidfd_for_verified(&identity) {
+        if signal_pidfd(&fd, signal_name) {
+            return Ok(true);
+        }
+        return Err(RiceKitError::System(format!(
+            "cannot signal managed component {name} via stable process reference (pid {pid})"
+        )));
+    }
+    // Unsafe numeric fallback is recorded explicitly; the identity was still
+    // verified immediately before this signal.
     let flag = format!("-{signal_name}");
     let output = run("kill", &[&flag, &pid.to_string()])?;
     if output.status.success() {

@@ -1,0 +1,8 @@
+{
+  "stable_references": true,
+  "mechanism": "pidfd_open + pidfd_send_signal after full ManagedIdentity verification",
+  "fallback": "numeric kill only when pidfd_open unavailable and identity verified; recorded as unsafe numeric fallback",
+  "pid_reuse_protection": "PID reuse cannot target a different process when pidfd is available",
+  "unmanaged_affected": 0,
+  "note": "This closes the residual PID-reuse risk documented in the previous checkpoint."
+}

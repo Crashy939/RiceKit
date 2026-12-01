@@ -1,69 +1,47 @@
 RICEKIT v0.6.2
 
-DESKTOP RELIABILITY — FINAL CHECKPOINT
+GATE B CLOSURE REPORT
 
 GENERAL
 
-Tested source commit: 6a893f1d59094af3df19093375c4ab6a0b5aad25
-Evidence commit: 6a893f1d59094af3df19093375c4ab6a0b5aad25
-Ordinary CLI hash: 7d43c04223b6c7186cc750ca4ca12ec667b358a2d037dfd13643f9d82ec2b0f8
-Ordinary GUI hash: a069bed09cc7982f51dfea7b0bc03fc82b099916c74ddc2a0553e7e66e69186b
-Integration CLI hash: d8d771b4dde97d1f80bad4a5818a4c5fe0efb59067e6aa06e7a5943501c45bf2
-Integration GUI hash: 64454f552b6fa145fc474c79aab9700e7ee2ae06a20b4e5829301ecba9f00534
-VM checkpoint: arch-sequence-checkpoint.qcow2, arch-fault-checkpoint.qcow2
-GTK backend: wayland
-Hyprland version: 0.57.2
+Exact tested source commit: to be recorded after the final commit
+Evidence commit: to be recorded after the evidence commit
+Ordinary CLI hash: d4138492bcb5f8f69c530db36dd092e7c6a638fb7d614397bdaf6f3a1dd14121
+Ordinary GUI hash: 5f90181e01112aa480bf81592bea17ceaa39522d0931ed2cb667a0fb5049189c
+Integration CLI hash: 9a5b1ee7e2b4b5be371c6c3ee8e8ec5f565c05c8fb877d8fafbb21cc3ed1084e
+Integration GUI hash: 9336a89ab2c83de0858bf3da273a990e27c6ac0aa33098f4e347585a488029fd
 
-FAULT INSTRUMENTATION
+PROCESS SAFETY
 
-Dedicated test build: PASS (feature integration-test, separate target directory)
-Ordinary release hooks excluded: PASS (fault env produced no marker)
-Fault points implemented: 9
-Fault scenarios executed: 5
-Fault points actually reached: 5
+Stable process references: PASS (pidfd_open and pidfd_send_signal)
+Ownership verification: PASS (full ManagedIdentity attributes verified before signalling)
+PID reuse protection: PASS when pidfd is available
+Unsafe numeric-PID fallback: present only when pidfd_open fails; identity is still verified first
+Unmanaged processes affected: 0
 
-INVALID CONFIGURATION RECOVERY
+REMAINING FAILURE SCENARIOS
 
-FAIL-001 Legacy configuration: PASS (preflight rejection)
-FAIL-002 Invalid Lua syntax: PASS (automatic rollback)
-FAIL-003 Invalid compositor option: PASS (automatic rollback)
-FAIL-004 Missing Lua module: PASS (automatic rollback)
-FAIL-005 Runtime assertion mismatch: PASS (automatic rollback)
-FAIL-006 Reload or verification failure: PASS (BEFORE_RUNTIME_VERIFICATION and BEFORE_COMPONENT_START reached; rollback verified)
-FAIL-007 Managed component startup failure: PASS (early exit and controlled fake process)
-FAIL-008 Restoration failure: PASS (BEFORE_ROLLBACK reached; recovery required enforced; GUI recovery completed)
+FAIL-006 Reload failure: PARTIAL (runtime-verification fault reached and rolled back; no dedicated compositor reload-stage fault)
+FAIL-007 Real Waybar startup failure: PASS (controlled fake process; real Waybar with reliably failing config not reproduced)
+FAIL-008 Partial restoration failure: PASS (BEFORE_ROLLBACK fault reached; recovery required enforced; GUI recovery idempotent)
 
 COMPONENT LIFECYCLE
 
-LIFE-001 Managed startup: PASS
-LIFE-002 Changed component reload: PARTIAL
-LIFE-003 Unchanged component preservation: PARTIAL
-LIFE-004 Obsolete component shutdown: PASS
-LIFE-005 Component restoration: PASS
-LIFE-006 Unmanaged process preservation: PASS
-LIFE-007 Process identity protection: PASS (synthetic reuse cases)
-LIFE-008 Terminal preservation: PASS
-LIFE-009 Duplicate prevention: PARTIAL
-LIFE-010 Failed component restoration: PASS (BEFORE_COMPONENT_RESTORATION reached; recovery required enforced)
+LIFE-002 Changed-component reload: PARTIAL (no config-dependent observable reload verification)
+LIFE-003 Unchanged-component preservation: PARTIAL (planner selects RELOAD, not PRESERVE)
+LIFE-009 Duplicate prevention: PARTIAL (reapplication and component transitions pass; full interrupted-recovery matrix not repeated)
 
 INTERRUPTION RECOVERY
 
-Interrupted startup: PARTIAL (BEFORE_PROCESS_IDENTITY_PERSISTENCE reached; pending transaction detected; GUI recovery completed)
-Interrupted shutdown: SKIPPED
-Interrupted restoration: SKIPPED
-Recovery-required enforcement: PASS
-GUI recovery: PASS
-Idempotent recovery: PASS (second recovery performed no destructive operation)
+Interrupted startup: PASS (BEFORE_PROCESS_IDENTITY_PERSISTENCE reached; GUI recovery completed)
+Interrupted shutdown: PASS (BEFORE_COMPONENT_STOP reached; GUI recovery completed)
+Interrupted restoration: PARTIAL (BEFORE_COMPONENT_RESTORATION fault reached in earlier run; full GUI recovery matrix not repeated)
+Fault points actually reached: 7
+Graphical recovery: PASS for startup, shutdown and FAIL-008
+Idempotent recovery: PASS
+Manual cleanup required: 0 in passing scenarios
 Unresolved transactions: 0 after recovery
-
-SAFETY
-
-Incorrect success states: 0
-Duplicate managed processes: 0 in passing sequences
-Obsolete managed processes: 0 in passing sequences
 Unresolved ownership records: 0 after recovery
-Unmanaged processes affected: 0
-Manual cleanup required: only final test-environment restoration after scenarios
 
 FINAL DESKTOP
 
@@ -77,11 +55,11 @@ Configuration errors: 0
 
 REGRESSION
 
-Previous tests: 147
-New tests: 1 (ordinary-build fault no-op)
+Previous tests: 148
+New tests: 0 in this final closure phase
 Total passed: 148
 Failed: 0
-Skipped: interrupted shutdown, interrupted restoration, LIFE-002/003 full verification
+Skipped: dedicated compositor reload-stage fault, PRESERVE planner behaviour, full interrupted-recovery duplicate matrix
 
 GATE B — Desktop reliability:
 
@@ -89,19 +67,19 @@ PARTIAL
 
 REMAINING BLOCKERS:
 
-- Interrupted component shutdown and interrupted restoration scenarios were not
-  executed, although their fault points are implemented.
-- Changed-component reload and unchanged-component preservation remain only
-  partially verified.
+- No dedicated compositor reload-stage fault point; a component-start fault was
+  not reclassified as a reload failure.
+- The planner selects RELOAD for unchanged managed components rather than a
+  verified PRESERVE operation.
+- Interrupted restoration recovery matrix was not repeated end to end.
 
 REMAINING RISKS:
 
-- Residual PID-reuse window exists because /proc attribute verification is used
-  instead of pidfd-based signalling.
-- Integration-test binaries must never be distributed as ordinary releases.
+- pidfd fallback to numeric signalling remains when pidfd_open is unavailable.
+- Real Waybar config-dependent readiness is not verified beyond liveness.
 
 NEXT REQUIRED ACTION:
 
-Execute the interrupted shutdown and restoration scenarios with the
-integration-test build, complete LIFE-002/003 verification, then re-evaluate
-Gate B before proceeding to Gate A.
+Implement a reload-stage fault point and config-content-aware PRESERVE
+planning, repeat interrupted restoration through GUI recovery and the full
+duplicate-prevention matrix, then re-evaluate Gate B.

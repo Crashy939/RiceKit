@@ -1160,6 +1160,7 @@ dependencies = [
  "directories",
  "ed25519-dalek",
  "fs2",
+ "libc",
  "semver",
  "serde",
  "serde_json",

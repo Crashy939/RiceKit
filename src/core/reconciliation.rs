@@ -119,6 +119,10 @@ pub fn apply_actions(plan: &ComponentPlan) -> Vec<String> {
     }
     for name in &plan.stop {
         if let Some(adapter) = adapters::get(name) {
+            if let Err(error) = crate::system::faults::fault("BEFORE_COMPONENT_STOP") {
+                warnings.push(error.to_string());
+                return warnings;
+            }
             match adapter.stop() {
                 Ok(()) => {
                     eprintln!("[RICEKIT_COMPONENT] STOPPED {name}");

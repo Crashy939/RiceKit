@@ -44,3 +44,6 @@ Fault-injection phase:
   New test: faults_are_noops_without_configuration
   Total automated tests: 148 passed, 0 failed.
   Ordinary release build verified to ignore RICEKIT_TEST_FAULT.
+
+Final closure phase: 148 automated tests passed, 0 failed.
+New dependency: libc 0.2 for pidfd_open/pidfd_send_signal.

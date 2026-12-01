@@ -1,0 +1,5 @@
+{
+  "status": "PARTIAL",
+  "reason": "PRESERVE selection requires config-content comparison in the reconciliation planner; current planner selects RELOAD for any previously managed component with reload capability.",
+  "evidence": "plan reload=[\"hyprland\", \"waybar\"] on unchanged component transition"
+}

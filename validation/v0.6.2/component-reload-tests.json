@@ -1,0 +1,9 @@
+{
+  "status": "PARTIAL",
+  "reason": "A dedicated compositor reload-stage fault point was not added; BEFORE_COMPONENT_START is a component-start fault and is not classified as a reload failure.",
+  "executed_faults": {
+    "BEFORE_RUNTIME_VERIFICATION": "PASS",
+    "BEFORE_COMPONENT_START": "PASS"
+  },
+  "reload_stage_fault": "NOT_IMPLEMENTED"
+}

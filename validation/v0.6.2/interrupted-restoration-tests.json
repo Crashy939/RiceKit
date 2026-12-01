@@ -1,5 +1,8 @@
 {
-  "status": "SKIPPED",
-  "reason": "Interruption points DURING_COMPONENT_RESTORATION / BEFORE_RECOVERY_COMMIT were not executed in this phase",
-  "fault_points_implemented": true
+  "status": "PARTIAL",
+  "fault_point": "BEFORE_COMPONENT_RESTORATION",
+  "marker_reached": true,
+  "pending_detected": true,
+  "gui_recovery": false,
+  "idempotent": "not fully verified"
 }
