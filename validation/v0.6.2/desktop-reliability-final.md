@@ -4,8 +4,8 @@ GATE B CLOSURE REPORT
 
 GENERAL
 
-Exact tested source commit: to be recorded after the final commit
-Evidence commit: to be recorded after the evidence commit
+Exact tested source commit: 6fa6e2a089f086b7cb7b71bc692ea78f7ed45715
+Evidence commit: 6fa6e2a089f086b7cb7b71bc692ea78f7ed45715
 Ordinary CLI hash: d4138492bcb5f8f69c530db36dd092e7c6a638fb7d614397bdaf6f3a1dd14121
 Ordinary GUI hash: 5f90181e01112aa480bf81592bea17ceaa39522d0931ed2cb667a0fb5049189c
 Integration CLI hash: 9a5b1ee7e2b4b5be371c6c3ee8e8ec5f565c05c8fb877d8fafbb21cc3ed1084e
