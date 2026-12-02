@@ -1,13 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Transaction recovery with compensating actions (FIX-002).
 
+use std::collections::BTreeMap;
+
 use crate::error::Result;
 use crate::system::filesystem::RicekitPaths;
-use crate::system::test_hooks;
+use crate::system::metadata::FileMetadata;
+use crate::system::{process, test_hooks};
 
 use super::backup;
+use super::inventory::{Inventory, ManagedEntry, RestorePolicy};
+use super::reconciliation;
 use super::state;
-use super::transaction::{self, Phase, Transaction};
+use super::transaction::{self, Phase, StateSnapshot, Transaction};
 
 /// One compensating step of a recovery plan.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -146,6 +151,7 @@ pub fn execute(
                     state.restore_snapshot(snapshot);
                     state.last_transaction = Some(transaction.id.clone());
                     state::save(paths, &state)?;
+                    restore_inventory(paths, transaction, snapshot)?;
                     outcome.actions_executed.push("state".to_string());
                 } else {
                     // Never invent historical state that was not recorded.
@@ -157,12 +163,91 @@ pub fn execute(
                 }
             }
             RecoveryAction::MarkRolledBack => {
+                // Files and state were restored; make the managed components
+                // match the recovered state before declaring recovery done.
+                let warnings = restore_components(paths)?;
+                if !warnings.is_empty() {
+                    outcome
+                        .actions_executed
+                        .push(format!("components:warnings={}", warnings.len()));
+                }
+                outcome.actions_executed.push("components".to_string());
                 transaction.finish(paths, Phase::RolledBack, "recovered")?;
                 outcome.actions_executed.push("rolled_back".to_string());
             }
         }
     }
     Ok(outcome)
+}
+
+/// Rebuilds the managed inventory so it describes the recovered snapshot.
+///
+/// Recovery rewrites files without going through the normal apply path; if the
+/// inventory kept pre-recovery hashes and owners, the next unrelated apply
+/// would report manual modification or conflicts and demand manual cleanup.
+fn restore_inventory(
+    paths: &RicekitPaths,
+    transaction: &Transaction,
+    snapshot: &StateSnapshot,
+) -> Result<()> {
+    let mut inventory = Inventory::load(paths)?;
+    inventory
+        .entries
+        .retain(|entry| snapshot.managed.contains(&entry.target));
+    for target in &snapshot.managed {
+        let path = paths.config_home.join(target);
+        if !path.is_file() {
+            inventory.remove(target);
+            continue;
+        }
+        let metadata = FileMetadata::capture(&path, true)?;
+        let applied_hash = metadata.sha256.clone();
+        inventory.upsert(ManagedEntry {
+            target: target.clone(),
+            rice_owner: snapshot.active_rice.clone().unwrap_or_default(),
+            transaction_id: transaction.id.clone(),
+            preexisting: true,
+            metadata,
+            restore_policy: RestorePolicy::RestoreOriginal,
+            backup_id: transaction.backup_id.clone(),
+            applied_hash,
+            manually_modified: false,
+        });
+    }
+    inventory.save(paths)?;
+    Ok(())
+}
+
+/// Reconciles managed components with the recovered confirmed state.
+///
+/// Only components whose identity is currently verified count as running.
+/// Verified running components are reloaded against the recovered files,
+/// requested persistent services that are absent are started, and managed
+/// components that are no longer declared are stopped.
+fn restore_components(paths: &RicekitPaths) -> Result<Vec<String>> {
+    let state = state::load(paths)?;
+    if state.declared_components.is_empty() {
+        return Ok(Vec::new());
+    }
+    let running: Vec<String> = process::managed_component_names(paths)
+        .into_iter()
+        .filter(|name| process::managed_pid_running(paths, name))
+        .collect();
+    let previous: BTreeMap<String, String> = running
+        .into_iter()
+        .map(|name| (name.clone(), name))
+        .collect();
+    let target: Vec<(String, String)> = state
+        .declared_components
+        .iter()
+        .map(|(slot, name)| (slot.clone(), name.clone()))
+        .collect();
+    let plan = reconciliation::reconcile(&previous, &target);
+    let warnings = reconciliation::apply_actions(&plan).warnings;
+    let allowed: Vec<String> = target.iter().map(|(_, name)| name.clone()).collect();
+    process::stop_marked_except(&allowed);
+    process::prune_stale_records(paths);
+    Ok(warnings)
 }
 
 /// Recovers every pending transaction. Newest first.
@@ -205,6 +290,116 @@ mod tests {
         );
         paths.ensure_all().unwrap();
         paths
+    }
+
+    #[test]
+    fn partial_restoration_is_recovered_and_idempotent() {
+        use std::fs;
+
+        let root = tempfile::tempdir().unwrap();
+        let paths = paths_for(root.path());
+        let target = paths.config_home.join("hypr/hyprland.lua");
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, "old\n").unwrap();
+        let backup =
+            backup::backup_managed(&paths, &["hypr/hyprland.lua".to_string()], Some("rice"))
+                .unwrap();
+        fs::write(&target, "new\n").unwrap();
+
+        let mut tx = Transaction::begin(
+            &paths,
+            transaction::OperationKind::Rollback,
+            Some("rice".to_string()),
+            Some(state::AppState::default().snapshot()),
+        )
+        .unwrap();
+        tx.backup_id = Some(backup.id.clone());
+        tx.save_at(&paths).unwrap();
+        tx.advance(&paths, Phase::RollingBack).unwrap();
+        // Simulate a restoration that stopped after touching the desktop.
+        fs::write(&target, "partial\n").unwrap();
+        tx.add_error(&paths, "injected restoration failure".to_string())
+            .unwrap();
+        tx.finish(&paths, Phase::RecoveryRequired, "restoration_failed")
+            .unwrap();
+
+        assert_eq!(transaction::pending(&paths).unwrap().len(), 1);
+        let outcomes = recover_all(&paths, false).unwrap();
+        assert_eq!(outcomes.len(), 1);
+        assert_eq!(fs::read_to_string(&target).unwrap(), "old\n");
+        assert!(transaction::pending(&paths).unwrap().is_empty());
+
+        // A second recovery performs no further action.
+        assert!(recover_all(&paths, false).unwrap().is_empty());
+        assert_eq!(fs::read_to_string(&target).unwrap(), "old\n");
+    }
+
+    #[test]
+    fn recovery_rebuilds_inventory_to_restored_snapshot() {
+        use crate::core::inventory::{Inventory, ManagedEntry, RestorePolicy};
+        use std::fs;
+
+        let root = tempfile::tempdir().unwrap();
+        let paths = paths_for(root.path());
+        let target = paths.config_home.join("hypr/hyprland.lua");
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, "old\n").unwrap();
+        let backup =
+            backup::backup_managed(&paths, &["hypr/hyprland.lua".to_string()], Some("rice"))
+                .unwrap();
+        fs::write(&target, "new\n").unwrap();
+
+        // Stale inventory written by the interrupted operation.
+        let mut inventory = Inventory::load(&paths).unwrap();
+        let stale = FileMetadata::capture(&target, true).unwrap();
+        inventory.upsert(ManagedEntry {
+            target: "hypr/hyprland.lua".into(),
+            rice_owner: "other".into(),
+            transaction_id: "old".into(),
+            preexisting: true,
+            metadata: stale.clone(),
+            restore_policy: RestorePolicy::RestoreOriginal,
+            backup_id: None,
+            applied_hash: stale.sha256.clone(),
+            manually_modified: false,
+        });
+        inventory.save(&paths).unwrap();
+
+        let snapshot = transaction::StateSnapshot {
+            active_rice: Some("rice".into()),
+            active_version: Some("1.0.0".into()),
+            components: BTreeMap::new(),
+            managed: vec!["hypr/hyprland.lua".to_string()],
+            last_backup: None,
+        };
+        let mut tx = Transaction::begin(
+            &paths,
+            transaction::OperationKind::Rollback,
+            Some("rice".into()),
+            Some(snapshot),
+        )
+        .unwrap();
+        tx.backup_id = Some(backup.id.clone());
+        tx.save_at(&paths).unwrap();
+        tx.advance(&paths, Phase::RollingBack).unwrap();
+        tx.add_error(&paths, "injected restoration failure".into())
+            .unwrap();
+        tx.finish(&paths, Phase::RecoveryRequired, "restoration_failed")
+            .unwrap();
+
+        recover_all(&paths, false).unwrap();
+
+        let restored = Inventory::load(&paths).unwrap();
+        assert_eq!(restored.entries.len(), 1);
+        let entry = &restored.entries[0];
+        assert_eq!(entry.target, "hypr/hyprland.lua");
+        assert_eq!(entry.rice_owner, "rice");
+        assert_eq!(fs::read_to_string(&target).unwrap(), "old\n");
+        assert_eq!(
+            entry.applied_hash,
+            FileMetadata::capture(&target, true).unwrap().sha256
+        );
+        assert!(!entry.manually_modified);
     }
 
     #[test]

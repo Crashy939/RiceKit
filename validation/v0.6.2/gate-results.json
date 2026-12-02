@@ -26,23 +26,37 @@
     ]
   },
   "GATE_B_desktop_reliability": {
-    "status": "PARTIAL",
+    "status": "PASS",
     "passed": [
-      "stable pidfd signalling",
-      "configuration failure recovery",
-      "component startup/shutdown/restoration",
-      "interrupted startup",
-      "interrupted shutdown",
-      "recovery-required enforcement",
-      "idempotent recovery"
+      "unsafe numeric-PID signalling fallback removed; pidfd identity verification and regression tests",
+      "content-aware PRESERVE/RELOAD/START/STOP planning with shared planner",
+      "LIFE-002 changed-component reload with observable runtime and config changes",
+      "LIFE-003 unchanged-component preservation with no Waybar signal",
+      "LIFE-009 duplicate prevention matrix including unexpected exit and interrupted recovery",
+      "FAIL-006 BEFORE_COMPOSITOR_RELOAD fault with automatic rollback",
+      "FAIL-007 real Waybar executable startup failure with rollback and unchanged system binary",
+      "FAIL-008 AFTER_FILE_RESTORATION fault, RECOVERY_REQUIRED, blocked apply, GUI recovery and idempotence",
+      "interrupted startup, shutdown, termination request, verification, partial restoration, component restoration, restored process and pre-commit recovery",
+      "ordinary binaries ignore fault environment; packaging guard rejects integration binaries",
+      "172 tests passed (148 previous + 24 new), clippy and rustfmt clean"
     ],
-    "blocked": [
-      "dedicated compositor reload-stage fault",
-      "PRESERVE selection in planner",
-      "complete interrupted restoration",
-      "full duplicate-prevention matrix"
+    "evidence": [
+      "desktop-reliability-final.md",
+      "preservation-final.json",
+      "components-final.json",
+      "faults-final.json",
+      "baseline-final5.json",
+      "final-state.json",
+      "revision.txt",
+      "screenshots/"
     ],
-    "reason": "several mandatory lifecycle scenarios remain partially verified"
+    "tests": {
+      "previous": 148,
+      "new": 24,
+      "passed": 172,
+      "failed": 0,
+      "skipped": 0
+    }
   },
   "GATE_C_content_security": {
     "status": "PARTIAL",
@@ -70,5 +84,5 @@
   },
   "mandatory_gates_passed": false,
   "release_tag_created": false,
-  "reason_no_tag": "Gates A, B and C remain partial; compositor activation verification failed"
+  "reason_no_tag": "Gates A and C remain partial; Gate B now passes. No v0.6.2 tag created."
 }

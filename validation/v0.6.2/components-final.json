@@ -1,0 +1,498 @@
+[
+  {
+    "after": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "7896be6c0ef551ce2b1bb872ad2f5264c983c7109d2233e5f6b83bf1d81b0442"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 16743,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 336757,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 2,
+        "gaps_in": 8,
+        "gaps_out": 16
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-a (comp-a 1.0.0)\nApplied at: 2026-12-02T00:29:49Z\nLast backup: 20261202-002935-16878-18ed4859793b60d8\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:29:55Z",
+      "waybar_markers": {
+        "16743": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        16743
+      ]
+    },
+    "apply_output": [
+      "APPLY_RESULT ['Desktop configuration applied']"
+    ],
+    "before": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "466bd94768009f3cfc19383dbd48ccb2fd33d5fbe2748230ab31d4dabd14d2fe"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 16743,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 336757,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 4,
+        "gaps_in": 12,
+        "gaps_out": 24
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-b (comp-b 1.0.0)\nApplied at: 2026-12-02T00:28:30Z\nLast backup: 20261202-002814-16878-18ed4846a08354aa\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:29:03Z",
+      "waybar_markers": {
+        "16743": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        16743
+      ]
+    },
+    "detail": "Package: comp-a\nBackup: 20261202-002935-16878-18ed4859793b60d8\nFiles written: 4\nRuntime activation: verified\ninstance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+    "rice": "comp-a",
+    "step": 0,
+    "trace": [
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171310219 corr=apply-1796171282676-16878-0 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171389338 corr=apply-1796171366046-16878-1 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations"
+    ]
+  },
+  {
+    "after": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "466bd94768009f3cfc19383dbd48ccb2fd33d5fbe2748230ab31d4dabd14d2fe"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 16743,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 336757,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 4,
+        "gaps_in": 12,
+        "gaps_out": 24
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-b (comp-b 1.0.0)\nApplied at: 2026-12-02T00:31:01Z\nLast backup: 20261202-003045-16878-18ed4869c2f26594\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:31:07Z",
+      "waybar_markers": {
+        "16743": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        16743
+      ]
+    },
+    "apply_output": [
+      "APPLY_RESULT ['Desktop configuration applied']"
+    ],
+    "before": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "7896be6c0ef551ce2b1bb872ad2f5264c983c7109d2233e5f6b83bf1d81b0442"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 16743,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 336757,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 2,
+        "gaps_in": 8,
+        "gaps_out": 16
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-a (comp-a 1.0.0)\nApplied at: 2026-12-02T00:29:49Z\nLast backup: 20261202-002935-16878-18ed4859793b60d8\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:30:13Z",
+      "waybar_markers": {
+        "16743": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        16743
+      ]
+    },
+    "detail": "Package: comp-b\nBackup: 20261202-003045-16878-18ed4869c2f26594\nFiles written: 4\nRuntime activation: verified\ninstance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+    "rice": "comp-b",
+    "step": 1,
+    "trace": [
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171310219 corr=apply-1796171282676-16878-0 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171389338 corr=apply-1796171366046-16878-1 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171461530 corr=apply-1796171436294-16878-2 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations"
+    ]
+  },
+  {
+    "after": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "323b4b5eefbc2b518e0e4bca26b278143d4091ef676f97e85ac23e432a82a45a"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {},
+      "pending": [],
+      "pid_files": [],
+      "runtime": {
+        "border_size": 1,
+        "gaps_in": 2,
+        "gaps_out": 4
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-c (comp-c 1.0.0)\nApplied at: 2026-12-02T00:32:03Z\nLast backup: 20261202-003155-16878-18ed4879f878031c\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:32:09Z",
+      "waybar_markers": {},
+      "waybar_pids": []
+    },
+    "apply_output": [
+      "APPLY_RESULT ['Desktop configuration applied']"
+    ],
+    "before": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "466bd94768009f3cfc19383dbd48ccb2fd33d5fbe2748230ab31d4dabd14d2fe"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 16743,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 336757,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 4,
+        "gaps_in": 12,
+        "gaps_out": 24
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-b (comp-b 1.0.0)\nApplied at: 2026-12-02T00:31:01Z\nLast backup: 20261202-003045-16878-18ed4869c2f26594\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:31:23Z",
+      "waybar_markers": {
+        "16743": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        16743
+      ]
+    },
+    "detail": "Package: comp-c\nBackup: 20261202-003155-16878-18ed4879f878031c\nFiles written: 2\nRuntime activation: verified\ninstance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+    "rice": "comp-c",
+    "step": 2,
+    "trace": [
+      "[RICEKIT_TRACE] ts=1796171389338 corr=apply-1796171366046-16878-1 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[] start=[] reload=[\"hyprland\", \"waybar\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[]",
+      "[RICEKIT_TRACE] ts=1796171461530 corr=apply-1796171436294-16878-2 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[\"waybar\"] start=[] reload=[\"hyprland\"] restart=[] keep=[\"kitty\"] conflicts=[] warnings=[\"Hyprpaper (a visual resource) is no longer declared; no process was stopped\"]",
+      "[RICEKIT_COMPONENT] STOPPED waybar",
+      "[RICEKIT_TRACE] ts=1796171523790 corr=apply-1796171506150-16878-3 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations"
+    ]
+  },
+  {
+    "after": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "7896be6c0ef551ce2b1bb872ad2f5264c983c7109d2233e5f6b83bf1d81b0442"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {
+        "waybar": {
+          "boot_id": "9755af43-0b24-4e70-b62c-f1fc4a122ef6",
+          "component": "waybar",
+          "exe": "/usr/bin/waybar",
+          "pid": 17814,
+          "session": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+          "start_ticks": 372385,
+          "user": "tester"
+        }
+      },
+      "pending": [],
+      "pid_files": [
+        "waybar.pid"
+      ],
+      "runtime": {
+        "border_size": 2,
+        "gaps_in": 8,
+        "gaps_out": 16
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-a (comp-a 1.0.0)\nApplied at: 2026-12-02T00:33:09Z\nLast backup: 20261202-003257-16878-18ed48887cf00428\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:33:15Z",
+      "waybar_markers": {
+        "17814": [
+          "RICEKIT_COMPONENT=waybar",
+          "RICEKIT_MANAGED=1"
+        ]
+      },
+      "waybar_pids": [
+        17814
+      ]
+    },
+    "apply_output": [
+      "APPLY_RESULT ['Desktop configuration applied']"
+    ],
+    "before": {
+      "files": {
+        "/home/tester/.config/hypr/hyprland.lua": {
+          "perms": "644 tester:tester",
+          "sha256": "323b4b5eefbc2b518e0e4bca26b278143d4091ef676f97e85ac23e432a82a45a"
+        },
+        "/home/tester/.config/kitty/kitty.conf": {
+          "perms": "600 tester:tester",
+          "sha256": "328a8e619163d06ff011fea93079aee46521f5891fc5e50e732078166ceb24b9"
+        },
+        "/home/tester/.config/waybar/config": {
+          "perms": "600 tester:tester",
+          "sha256": "9994aa168d0e27008f9b255b8609cf5e2b802c14fab1eb03d2d9fbc235398160"
+        },
+        "/home/tester/.config/waybar/style.css": {
+          "perms": "600 tester:tester",
+          "sha256": "58ca37913516136e7ccad7597a3d2d209c015891deea3bd9fefd0152fa9838ac"
+        }
+      },
+      "gui_pids": [
+        16878
+      ],
+      "hyprland_pids": [
+        322
+      ],
+      "hyprpaper_pids": [],
+      "identities": {},
+      "pending": [],
+      "pid_files": [],
+      "runtime": {
+        "border_size": 1,
+        "gaps_in": 2,
+        "gaps_out": 4
+      },
+      "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797",
+      "status": "Active rice: comp-c (comp-c 1.0.0)\nApplied at: 2026-12-02T00:32:03Z\nLast backup: 20261202-003155-16878-18ed4879f878031c\n\nManaged files: 5",
+      "timestamp": "2026-12-02T00:32:26Z",
+      "waybar_markers": {},
+      "waybar_pids": []
+    },
+    "detail": "Package: comp-a\nBackup: 20261202-003257-16878-18ed48887cf00428\nFiles written: 4\nRuntime activation: verified\ninstance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+    "rice": "comp-a",
+    "step": 3,
+    "trace": [
+      "[RICEKIT_COMPONENT] plan stop=[\"waybar\"] start=[] reload=[\"hyprland\"] restart=[] keep=[\"kitty\"] conflicts=[] warnings=[\"Hyprpaper (a visual resource) is no longer declared; no process was stopped\"]",
+      "[RICEKIT_COMPONENT] STOPPED waybar",
+      "[RICEKIT_TRACE] ts=1796171523790 corr=apply-1796171506150-16878-3 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations",
+      "[RICEKIT_COMPONENT] plan stop=[] start=[\"waybar\"] reload=[\"hyprland\"] restart=[] keep=[\"hyprpaper\", \"kitty\"] conflicts=[] warnings=[\"Hyprpaper is a visual resource and is not started automatically\"]",
+      "[RICEKIT_COMPONENT] STARTED waybar",
+      "[RICEKIT_TRACE] ts=1796171589660 corr=apply-1796171567615-16878-4 event=RUNTIME_VERIFICATION_COMPLETED pid=16878 thread=\"unnamed\" stage=verified detail=instance Some(\"11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796167918_285811797\"): runtime values match declared expectations"
+    ]
+  }
+]

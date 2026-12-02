@@ -1,0 +1,44 @@
+schema_version = 1
+
+[rice]
+id = "preserve-b"
+name = "preserve-b"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Preservation fixture: waybar bottom, gaps 12/24/4"
+license = "GPL-3.0-or-later"
+tags = ["test", "components"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[compatibility.hyprland]
+config_format = "lua"
+minimum_version = "0.57.0"
+
+[compatibility.hyprland.runtime]
+gaps_in = 12
+gaps_out = 24
+border_size = 4
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+bar = "waybar"
+terminal = "kitty"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.lua"
+target = "hypr/hyprland.lua"
+
+[[dotfiles]]
+source = "dotfiles/waybar"
+target = "waybar"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "/home/tester/.config/hypr/hyprland.lua": {
+      "perms": "644 tester:tester",
+      "sha256": "41c327b347ccc7d6db6103de5d17d8d195ffedb2cd7300456cd4bffced62aa17"
+    },
+    "/home/tester/.config/kitty/kitty.conf": {
+      "perms": null,
+      "sha256": null
+    },
+    "/home/tester/.config/waybar/config": {
+      "perms": null,
+      "sha256": null
+    },
+    "/home/tester/.config/waybar/style.css": {
+      "perms": null,
+      "sha256": null
+    }
+  },
+  "gui_pids": [],
+  "hyprland_pids": [
+    326
+  ],
+  "hyprpaper_pids": [],
+  "identities": {},
+  "pending": [],
+  "pid_files": [],
+  "runtime": {
+    "border_size": 1,
+    "gaps_in": 5,
+    "gaps_out": 20
+  },
+  "signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796114022_1608269585",
+  "status": "No active rice.\n\nManaged files: 0",
+  "timestamp": "2026-12-01T08:34:38Z",
+  "waybar_markers": {},
+  "waybar_pids": []
+}

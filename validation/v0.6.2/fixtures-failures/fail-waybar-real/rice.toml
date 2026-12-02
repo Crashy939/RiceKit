@@ -1,0 +1,39 @@
+schema_version = 1
+
+[rice]
+id = "fail-waybar-real"
+name = "fail-waybar-real"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Controlled failure fixture: real Waybar invalid configuration"
+license = "GPL-3.0-or-later"
+tags = ["test", "failure"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[compatibility.hyprland]
+config_format = "lua"
+minimum_version = "0.57.0"
+
+[compatibility.hyprland.runtime]
+gaps_in = 5
+gaps_out = 20
+border_size = 1
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+bar = "waybar"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.lua"
+target = "hypr/hyprland.lua"
+
+[[dotfiles]]
+source = "dotfiles/waybar/config"
+target = "waybar/config"

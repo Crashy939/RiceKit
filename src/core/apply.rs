@@ -252,6 +252,27 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
         Some(&backup_dir),
     )?;
 
+    // Plan component actions against the files currently on disk, before this
+    // operation modifies anything. The same shared planner produced the
+    // operations shown to the user.
+    let previous_components = previous_component_names(&confirmed.declared_components);
+    let components = reconciliation::reconcile_effective(
+        paths,
+        &prepared.manifest,
+        &prepared.rice_root,
+        &previous_components,
+        &confirmed.managed,
+        &prepared.plan.components,
+    )?;
+    // An unmanaged process with the same name cannot be adopted or signalled.
+    // Refuse before any file is written so the desktop is left untouched.
+    if !components.conflicts.is_empty() {
+        return Err(RiceKitError::Validation(format!(
+            "refusing to manage components with unresolved ownership: {}",
+            components.conflicts.join(", ")
+        )));
+    }
+
     let mut transaction = Transaction::begin(
         paths,
         OperationKind::Apply,
@@ -329,7 +350,6 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
         &plan,
         paths,
         staging.path(),
-        &backup_id,
         &inventory,
         &mut transaction,
         &mut applied,
@@ -338,17 +358,49 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
     }
 
     transaction.advance(paths, Phase::ActivatingComponents)?;
-    // State stores slot -> component name, while the planner compares by
-    // component name. Convert explicitly so obsolete managed components are
-    // recognised and stopped instead of being reported as unknown slots.
-    let previous_components = previous_component_names(&confirmed.declared_components);
-    let components = reconciliation::reconcile(&previous_components, &prepared.plan.components);
     test_hooks::wait_at("during_components");
-    let warnings = reconciliation::apply_actions(&components);
+    let actions = reconciliation::apply_actions(&components);
+    let warnings = actions.warnings;
+    // Any failed lifecycle action is a failed activation: the requested
+    // desktop was not reached, so the transaction must roll back instead of
+    // being committed as a success.
+    if !actions.failed.is_empty() {
+        return fail_apply(
+            &mut transaction,
+            paths,
+            RiceKitError::Apply(format!(
+                "component activation failed: {}",
+                actions.failed.join(", ")
+            )),
+            Some(&record),
+        );
+    }
+    // A reload that terminated the service is not a successful activation.
+    // Give the process a brief settling window, then require the verified
+    // identity to still be alive.
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    for name in &components.reload {
+        let Some(adapter) = crate::adapters::get(name) else {
+            continue;
+        };
+        if adapter.kind() == crate::adapters::ComponentKind::PersistentService
+            && !crate::system::process::managed_pid_running(paths, name)
+        {
+            let _ = crate::system::process::reconcile_stale(paths, name);
+            return fail_apply(
+                &mut transaction,
+                paths,
+                RiceKitError::Apply(format!(
+                    "managed component {name} exited during reload verification"
+                )),
+                Some(&record),
+            );
+        }
+    }
     // A process that exits shortly after a successful spawn is not a
     // verified activation. Fail before committing a desktop transaction.
     std::thread::sleep(std::time::Duration::from_millis(1500));
-    for name in &components.start {
+    for name in components.start.iter().chain(components.restart.iter()) {
         if !crate::system::process::managed_pid_running(paths, name) {
             let _ = crate::system::process::reconcile_stale(paths, name);
             return fail_apply(
@@ -426,6 +478,16 @@ pub fn execute_apply(prepared: &PreparedApply, paths: &RicekitPaths) -> Result<A
     })
 }
 
+/// Identifies the backup a `RestoreOriginalFile` source came from.
+fn restore_source_backup_id(paths: &RicekitPaths, from: &Path) -> Option<String> {
+    from.strip_prefix(paths.backups_dir())
+        .ok()?
+        .components()
+        .next()
+        .and_then(|component| component.as_os_str().to_str())
+        .map(str::to_string)
+}
+
 fn entry_for(
     target: String,
     metadata: FileMetadata,
@@ -480,7 +542,6 @@ fn execute_file_operations(
     plan: &Plan,
     paths: &RicekitPaths,
     staging: &Path,
-    backup_id: &str,
     inventory: &Inventory,
     transaction: &mut Transaction,
     applied: &mut BTreeMap<String, FileMetadata>,
@@ -539,8 +600,21 @@ fn execute_file_operations(
                 let destination = paths.config_home.join(target);
                 assert_no_symlink_ancestors(&destination, &paths.config_home)?;
                 copy_file_atomic(from, &destination)?;
-                if let Some(metadata) = backup::metadata_for(paths, backup_id, target)? {
+                // `from` belongs to the backup recorded when the file was
+                // first adopted. Metadata from the current transaction's
+                // backup describes different bytes and would record a hash
+                // that does not match the restored original.
+                let origin = restore_source_backup_id(paths, from).ok_or_else(|| {
+                    RiceKitError::Apply(format!(
+                        "cannot restore original {target}: backup origin is unknown"
+                    ))
+                })?;
+                if let Some(metadata) = backup::metadata_for(paths, &origin, target)? {
                     metadata.restore_to(&destination)?;
+                    applied.insert(target.clone(), metadata);
+                } else {
+                    let mut metadata = FileMetadata::capture(&destination, true)?;
+                    metadata.sha256 = Some(crate::system::metadata::hash_file(&destination)?);
                     applied.insert(target.clone(), metadata);
                 }
                 transaction.mark_completed(paths, &key);
@@ -775,5 +849,41 @@ target = "waybar"
         assert_eq!(plan.files[0].relative, PathBuf::from("waybar/config"));
         assert_eq!(plan.files[1].relative, PathBuf::from("waybar/style.css"));
         assert!(describe_plan(&plan, true).contains("Apply Waybar configuration"));
+    }
+
+    #[test]
+    fn restored_original_metadata_comes_from_source_backup() {
+        let root = tempfile::tempdir().unwrap();
+        let paths = RicekitPaths::new(
+            root.path().join("config"),
+            root.path().join("data"),
+            root.path().join("state"),
+            root.path().join("cache"),
+        );
+        paths.ensure_all().unwrap();
+        let target = paths.config_home.join("waybar/config");
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, "original\n").unwrap();
+        let record =
+            backup::backup_managed(&paths, &["waybar/config".to_string()], Some("rice")).unwrap();
+        fs::write(&target, "changed\n").unwrap();
+
+        let source = paths
+            .backups_dir()
+            .join(&record.id)
+            .join("dotfiles/waybar/config");
+        let origin = restore_source_backup_id(&paths, &source).unwrap();
+        assert_eq!(origin, record.id);
+        let metadata = backup::metadata_for(&paths, &origin, "waybar/config")
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            metadata.sha256.as_deref(),
+            Some(
+                crate::system::metadata::hash_file(&source)
+                    .unwrap()
+                    .as_str()
+            )
+        );
     }
 }

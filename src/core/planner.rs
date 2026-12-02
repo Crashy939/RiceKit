@@ -4,7 +4,7 @@
 //! The plan presented to the user is the exact plan executed by the engine
 //! (FIX-005 and FIX-006).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
@@ -415,24 +415,39 @@ pub fn build_apply_plan(
         }
     }
 
-    // Component reconciliation.
-    let previous: BTreeSet<String> = state.declared_components.keys().cloned().collect();
-    let target: BTreeSet<String> = manifest
-        .components
-        .entries()
-        .into_iter()
-        .map(|(_, name)| name)
+    // Content-aware component reconciliation. The comparison is made against
+    // the files currently on disk, before any file is modified, so an
+    // unchanged component is preserved instead of being reloaded.
+    let previous_components: BTreeMap<String, String> = state
+        .declared_components
+        .iter()
+        .map(|(slot, name)| (name.clone(), slot.clone()))
         .collect();
-    for name in &target {
-        let op = if previous.contains(name) {
-            Operation::ReloadComponent { name: name.clone() }
-        } else {
-            Operation::StartComponent { name: name.clone() }
-        };
-        operations.push(op);
+    let target_components: Vec<(String, String)> = manifest.components.entries();
+    let component_plan = super::reconciliation::reconcile_effective(
+        paths,
+        manifest,
+        rice_root,
+        &previous_components,
+        &state.managed,
+        &target_components,
+    )?;
+    warnings.extend(component_plan.warnings.iter().cloned());
+    for name in &component_plan.start {
+        operations.push(Operation::StartComponent { name: name.clone() });
     }
-    for name in previous.difference(&target) {
+    for name in &component_plan.restart {
         operations.push(Operation::StopComponent { name: name.clone() });
+        operations.push(Operation::StartComponent { name: name.clone() });
+    }
+    for name in &component_plan.stop {
+        operations.push(Operation::StopComponent { name: name.clone() });
+    }
+    for name in &component_plan.reload {
+        operations.push(Operation::ReloadComponent { name: name.clone() });
+    }
+    for name in &component_plan.keep {
+        operations.push(Operation::KeepComponent { name: name.clone() });
     }
 
     for package in &manifest.dependencies.required {

@@ -102,7 +102,9 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
     }
 
     // Safety backup of the current managed files before touching anything.
-    let safety = backup::backup_managed(
+    // It is retained on disk but is not the recovery target: an interrupted
+    // rollback must complete the restoration of `record`, not undo it.
+    let _safety = backup::backup_managed(
         paths,
         &current.managed,
         current.active.as_ref().map(|rice| rice.rice_id.as_str()),
@@ -117,7 +119,11 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
         record.metadata.rice_id.clone(),
         Some(current.snapshot()),
     )?;
-    tx.backup_id = Some(safety.id.clone());
+    // If this rollback is interrupted, recovery must finish the rollback, so
+    // the state snapshot to restore is the confirmed state the backup targets
+    // (the state `previous_snapshot` came from), not the pre-rollback state.
+    tx.previous_state = previous_snapshot.clone();
+    tx.backup_id = Some(id.clone());
     tx.plan = plan
         .operations
         .iter()
@@ -137,7 +143,10 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
         Ok(stats) => stats,
         Err(error) => {
             let _ = tx.add_error(paths, error.to_string());
-            let _ = tx.finish(paths, Phase::Aborted, "failed");
+            // A restoration that failed after touching the desktop must stay
+            // resumable through recovery; it is not an abort that can be
+            // forgotten.
+            let _ = tx.finish(paths, Phase::RecoveryRequired, "restoration_failed");
             return Err(error);
         }
     };
@@ -202,7 +211,9 @@ pub fn rollback(paths: &RicekitPaths, backup_id: Option<&str>) -> Result<Rollbac
     let previous_components = super::apply::previous_component_names(&current.declared_components);
     crate::system::faults::fault("BEFORE_COMPONENT_RESTORATION")?;
     let component_plan = reconciliation::reconcile(&previous_components, &target_components);
-    let warnings = reconciliation::apply_actions(&component_plan);
+    crate::system::faults::fault("DURING_COMPONENT_RESTORATION")?;
+    let warnings = reconciliation::apply_actions(&component_plan).warnings;
+    crate::system::faults::fault("AFTER_COMPONENT_RESTORATION")?;
     let components_restored = next_state.active.is_some();
 
     crate::system::faults::fault("BEFORE_TRANSACTION_COMMIT")?;

@@ -1,0 +1,8 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 4,
+  "modules-left": ["clock"],
+  "clock": { "format": "{:%H:%M}" }
+}
