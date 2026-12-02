@@ -1,0 +1,44 @@
+schema_version = 1
+
+[rice]
+id = "preserve-c"
+name = "preserve-c"
+version = "1.0.0"
+author = "RiceKit Test Suite"
+description = "Preservation fixture: same waybar as B, gaps 2/4/1"
+license = "GPL-3.0-or-later"
+tags = ["test", "components"]
+
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+
+[compatibility.hyprland]
+config_format = "lua"
+minimum_version = "0.57.0"
+
+[compatibility.hyprland.runtime]
+gaps_in = 2
+gaps_out = 4
+border_size = 1
+
+[dependencies]
+required = []
+optional = []
+
+[components]
+compositor = "hyprland"
+bar = "waybar"
+terminal = "kitty"
+
+[[dotfiles]]
+source = "dotfiles/hypr/hyprland.lua"
+target = "hypr/hyprland.lua"
+
+[[dotfiles]]
+source = "dotfiles/waybar"
+target = "waybar"
+
+[[dotfiles]]
+source = "dotfiles/kitty/kitty.conf"
+target = "kitty/kitty.conf"

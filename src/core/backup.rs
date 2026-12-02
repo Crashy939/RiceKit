@@ -265,6 +265,10 @@ pub fn restore_backup(record: &BackupRecord, paths: &RicekitPaths) -> Result<Res
             Ok(metadata) if metadata.is_file() => {
                 remove_file_if_exists(&target)?;
                 stats.removed += 1;
+                if stats.removed + stats.restored == 1 {
+                    // Fault point after at least one real restoration step.
+                    crate::system::faults::fault("AFTER_FILE_RESTORATION")?;
+                }
                 if let Some(parent) = target.parent() {
                     prune_empty_dirs(parent, &paths.config_home)?;
                 }
@@ -295,6 +299,10 @@ pub fn restore_backup(record: &BackupRecord, paths: &RicekitPaths) -> Result<Res
             );
         }
         stats.restored += 1;
+        if stats.removed + stats.restored == 1 {
+            // Fault point after at least one real restoration step.
+            crate::system::faults::fault("AFTER_FILE_RESTORATION")?;
+        }
         tracing::info!(path = %target.display(), "restored file from backup");
     }
 

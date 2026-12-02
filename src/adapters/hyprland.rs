@@ -120,7 +120,13 @@ impl Adapter for HyprlandAdapter {
             ));
         }
         // Do not treat the exit code as the only evidence of success.
+        crate::system::faults::fault("BEFORE_COMPOSITOR_RELOAD")
+            .map_err(|error| AdapterError::Command(error.to_string()))?;
         let output = process::run("hyprctl", &["reload"])
+            .map_err(|error| AdapterError::Command(error.to_string()))?;
+        // Deterministic injection point inside the reload operation, after
+        // the compositor command ran but before activation is verified.
+        crate::system::faults::fault("AFTER_COMPOSITOR_RELOAD_BEFORE_VERIFICATION")
             .map_err(|error| AdapterError::Command(error.to_string()))?;
         let combined = format!(
             "{}{}",

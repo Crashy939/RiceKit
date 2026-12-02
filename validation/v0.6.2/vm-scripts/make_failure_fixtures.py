@@ -55,4 +55,29 @@ for name, (purpose, lua, gaps_in, gaps_out, border) in FIXTURES.items():
     open(os.path.join(base, "rice.toml"), "w").write(
         MANIFEST.format(name=name, purpose=purpose, gaps_in=gaps_in, gaps_out=gaps_out, border=border)
     )
+
+# FAIL-007: the real Waybar executable receives a controlled configuration
+# that it cannot parse. The system executable is never replaced.
+name = "fail-waybar-real"
+base = os.path.join(ROOT, name)
+os.makedirs(os.path.join(base, "dotfiles", "hypr"), exist_ok=True)
+os.makedirs(os.path.join(base, "dotfiles", "waybar"), exist_ok=True)
+open(os.path.join(base, "dotfiles", "hypr", "hyprland.lua"), "w").write(
+    'hl.config({ general = { gaps_in = 5, gaps_out = 20, border_size = 1 } })\n'
+)
+open(os.path.join(base, "dotfiles", "waybar", "config"), "w").write(
+    '{ "layer": "top", "modules-left": ["clock"],\n'
+)
+manifest = MANIFEST.format(
+    name=name, purpose="real Waybar invalid configuration", gaps_in=5, gaps_out=20, border=1
+).replace(
+    '[components]\ncompositor = "hyprland"\n',
+    '[components]\ncompositor = "hyprland"\nbar = "waybar"\n'
+) + """
+[[dotfiles]]
+source = "dotfiles/waybar/config"
+target = "waybar/config"
+"""
+open(os.path.join(base, "rice.toml"), "w").write(manifest)
+
 print("created", sorted(os.listdir(ROOT)))
