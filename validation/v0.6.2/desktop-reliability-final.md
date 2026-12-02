@@ -3,8 +3,8 @@ RICEKIT v0.6.2 — GATE B RESOLUTION
 GENERAL
 
 Exact tested source commit: d19a9cbfcf06901460a74263448445ef7e4dbcc5 plus the
-  Gate B correction diff recorded in evidence commit EVIDENCE_COMMIT_PLACEHOLDER
-Evidence commit: EVIDENCE_COMMIT_PLACEHOLDER
+  Gate B correction diff recorded in evidence commit 00d2e03a0b5bd0d8ce95c82552e39beb6d125e1c
+Evidence commit: 00d2e03a0b5bd0d8ce95c82552e39beb6d125e1c
 Prior evidence commits: d19a9cbfcf06901460a74263448445ef7e4dbcc5,
   6fa6e2a089f086b7cb7b71bc692ea78f7ed45715
 Ordinary CLI hash: cd9b1a14ecb5955d62fe7b5e88137980ca2b4297507bff60f0da37e8b4abf98d
