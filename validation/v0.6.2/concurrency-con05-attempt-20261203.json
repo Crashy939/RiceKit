@@ -1,0 +1,12 @@
+{
+  "id": "CON-05",
+  "repetitions_requested": 3,
+  "repetition_started": 1,
+  "classification": "NOT_COUNTED",
+  "fixture": "Three synthetic local copies of rice-a with IDs gatea-con05-r1..r3",
+  "gui_activation": "AT-SPI helper set the production path entry and activated Import from path",
+  "checkpoint": "Not reached; no lock_acquired marker and no participant outcome",
+  "authoritative_result": "No new library entry; no transaction promoted",
+  "cleanup": "Test-owned GUI and watcher terminated; No active rice; Managed files: 0",
+  "blocker": "The GUI import wrapper exited before the integration hook became observable. This is not counted as GUI/CLI concurrency evidence."
+}

@@ -1,0 +1,36 @@
+1796546423.108152 execve("/home/tester/ricekit-validation/bin/ordinary/ricekit-preview", ["/home/tester/ricekit-validation/"..., "--decode-stdin", "png"], 0x7fff87fd1f70 /* 2 vars */) = 0
+1796546423.119975 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1796546423.124650 openat(AT_FDCWD, "/usr/lib/libglycin-2.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.130505 openat(AT_FDCWD, "/usr/lib/libgobject-2.0.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.135169 openat(AT_FDCWD, "/usr/lib/libglib-2.0.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.145299 openat(AT_FDCWD, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.150865 openat(AT_FDCWD, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546423.157102 openat(AT_FDCWD, "/usr/lib/libgio-2.0.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.161295 openat(AT_FDCWD, "/usr/lib/libseccomp.so.2", O_RDONLY|O_CLOEXEC) = 3
+1796546423.166384 openat(AT_FDCWD, "/usr/lib/libfontconfig.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.170827 openat(AT_FDCWD, "/usr/lib/libffi.so.8", O_RDONLY|O_CLOEXEC) = 3
+1796546423.174199 openat(AT_FDCWD, "/usr/lib/libpcre2-8.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.178524 openat(AT_FDCWD, "/usr/lib/libgmodule-2.0.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.183671 openat(AT_FDCWD, "/usr/lib/libz.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.188335 openat(AT_FDCWD, "/usr/lib/libmount.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.191783 openat(AT_FDCWD, "/usr/lib/libfreetype.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546423.196164 openat(AT_FDCWD, "/usr/lib/libexpat.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.199649 openat(AT_FDCWD, "/usr/lib/libblkid.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.204749 openat(AT_FDCWD, "/usr/lib/libsystemd.so.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.209929 openat(AT_FDCWD, "/usr/lib/libbz2.so.1.0", O_RDONLY|O_CLOEXEC) = 3
+1796546423.214217 openat(AT_FDCWD, "/usr/lib/libpng16.so.16", O_RDONLY|O_CLOEXEC) = 3
+1796546423.218856 openat(AT_FDCWD, "/usr/lib/libbrotlidec.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.222686 openat(AT_FDCWD, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546423.226693 openat(AT_FDCWD, "/usr/lib/libbrotlicommon.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.264099 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796546423.270257 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+1796546423.271823 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796546423.279037 prlimit64(0, RLIMIT_AS, {rlim_cur=262144*1024, rlim_max=262144*1024}, NULL) = 0
+1796546423.280640 prlimit64(0, RLIMIT_CPU, {rlim_cur=6, rlim_max=6}, NULL) = 0
+1796546423.282111 prlimit64(0, RLIMIT_FSIZE, {rlim_cur=163840*1024, rlim_max=163840*1024}, NULL) = 0
+1796546423.284040 prlimit64(0, RLIMIT_NOFILE, {rlim_cur=64, rlim_max=64}, NULL) = 0
+1796546423.294178 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fb6e1af3ce8, parent_tid=0x7fb6e1af3990, exit_signal=0, stack=0x7fb6e18f3000, stack_size=0x1ffc80, tls=0x7fb6e1af36c0} => {parent_tid=[1306]}, 88) = 1306
+1796546423.303720 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fb6e18f2ce8, parent_tid=0x7fb6e18f2990, exit_signal=0, stack=0x7fb6e16f2000, stack_size=0x1ffc80, tls=0x7fb6e18f26c0} => {parent_tid=[1307]}, 88) = 1307
+1796546423.313950 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fb6e16f1ce8, parent_tid=0x7fb6e16f1990, exit_signal=0, stack=0x7fb6e14f1000, stack_size=0x1ffc80, tls=0x7fb6e16f16c0} => {parent_tid=[1308]}, 88) = 1308
+1796546425.033396 exit_group(0)         = ?
+1796546425.052733 +++ exited with 0 +++

@@ -1,6 +1,6 @@
 {
   "GATE_A_graphical_reliability": {
-    "status": "PARTIAL",
+    "status": "PASS_WITH_ACCEPTED_RESIDUAL_RISK",
     "passed": [
       "GUI launch under Xvfb inside the disposable VM",
       "sidebar navigation via xdotool clicks",
@@ -9,20 +9,102 @@
       "confirmed GUI apply wrote Rice A configuration and created a backup",
       "configuration file restored to the original hash and permissions"
     ],
-    "failed": [
-      "compositor activation not verified: Hyprland 0.57.2 reads hyprland.lua, legacy hyprland.conf written by Rice A was ignored",
-      "GUI rollback confirmation dialog was not reliably observed"
+    "failed": [],
+    "blocked": [],
+    "accepted_residual_risks": [
+      "historical SIGABRT remains ROOT_CAUSE_UNRESOLVED; current controlled reproduction is NOT_REPRODUCED",
+      "native file chooser successful selection remains unverified; explicit-path workflow is verified",
+      "recovery banner reconstruction may require explicit Refresh"
     ],
-    "blocked": [
-      "complete grouped plan dialog",
-      "detailed result dialog",
-      "widget-level automated tests",
-      "GUI/CLI concurrency"
-    ],
+    "current_acceptance": {
+      "automated_tests": 183,
+      "graphical_scenarios": "28/28 retained PASS",
+      "complete_concurrency_outcomes": "36/36",
+      "partial_timeout_outcomes": 1,
+      "remaining_concurrency_outcomes": 0,
+      "stale_confirmation_preconditions": "9/9",
+      "rollback_stale_confirmation": "PASS: confirmed effective destination hypr/hyprland.lua rejected stale restore",
+      "manual_rotation_stale_confirmation": "PASS: stale rejection and fresh valid graphical rotation",
+      "valid_graphical_rollback": "DIAGNOSTIC_PASS_NOT_RELEASE_ACCEPTANCE: dev diagnostic GUI applied comp-c and completed a fresh graphical rollback without crash; original stripped-release SIGABRT evidence remains unresolved",
+      "rollback_crash_investigation": "FULL_RUNTIME_PASS_PLUS_HISTORICAL_UNRESOLVED: exact original release completed full-runtime apply/rollback with verified Hyprland IPC and no SIGABRT; historical self-generated SIGABRT remains unlocalized and this is not PRODUCT_DEFECT_FIXED",
+      "rollback_diagnostic_build": "PASS: one-job dev diagnostic built with debuginfo=1, strip=none; SHA-256 40b9f4d4f2b6d54d41b52c08a867763f95191586b95951f1187dc930eef817be; Build ID e4623ecc5afd865bfe4c34f294930ac6f70a04f0",
+      "rollback_guest_access": "PASS for diagnostic access via documented disposable tester:test; public-key path remains unauthorized but was not required",
+      "managed_component_stale_confirmation": "PASS",
+      "required_dependency_stale_confirmation": "PASS: integration-debug GUI reviewed missing bash, fixture changed to installed bash, and locked revalidation rejected the stale plan without package or desktop mutation",
+      "pending_recovery_stale_confirmation": "PASS: ordinary GUI review was rejected while integration transaction 20261204-080658-603-18edfe783521b6dc was Committing; graphical Recover completed and final state was clean",
+      "target_compositor_session_stale_confirmation": "PASS: verified native Hyprland tuple was reviewed, integration-only observation changed while GUI remained alive, and locked revalidation rejected before writes or reload",
+      "rollback_stale_confirmation_evidence": "PASS: corrected effective destination hypr/hyprland.lua changed after review and locked revalidation rejected before mutation",
+      "manual_rotation_binding_correction": "PASS: stale collection-entry rejection plus fresh valid graphical manual rotation; unattended rotation disabled",
+      "full_runtime_graphical_rollback": "PASS: 3/3 current exact-release repetitions with verified native Hyprland runtime, RolledBack outcome, live GUI and no new core; historical SIGABRT remains unresolved residual risk",
+      "required_dependency_stale_confirmation": "PASS: isolated integration-only dependency observation changed after review; locked revalidation rejected before mutation",
+      "target_compositor_session_stale_confirmation": "PASS: isolated observation changed while GUI remained alive; locked revalidation rejected before writes, component operations or reload",
+      "pending_recovery_stale_confirmation": "PASS: interrupted transaction remained pending through GUI confirmation; stale rejection followed by graphical recovery and clean final state",
+      "ordinary_gui_sha256": "1bd470b8a72a2df32227d4c77ba95c1da0a271aef075bc1f9936fa3b35802153",
+      "ordinary_cli_sha256": "6b255c1c9695852756128e901d1d0b02b44dd3ac8d3d0a836931ae8535d893f1",
+      "integration_gui_sha256": "16b156879b8b2349aeef5406c3afc69ecba23c7da4d9f93555394b3a285005d8",
+      "integration_cli_sha256": "965a508bcab83c6f7fc8c95f875db7da27d79c4a6df20e7a91d006d08ef3455d",
+      "current_integration_release_gui_sha256": "12d2e7bb434660d5e09099523954f9d04a96c025b4d3e39de38b62cb727f94c8",
+      "current_integration_release_cli_sha256": "3a4c3fb106865e4a3ffe65c8c25efc7e4bcfb56b47d57e36d333595fc0a92b4a",
+      "diagnostic_gui_sha256": "40b9f4d4f2b6d54d41b52c08a867763f95191586b95951f1187dc930eef817be",
+      "diagnostic_gui_build_id": "e4623ecc5afd865bfe4c34f294930ac6f70a04f0",
+      "final_vm_state": "PASS: no active rice, 0 managed files, no pending transactions or recovery; hyprland.lua restored through verified backup and normal rollback",
+      "CON-01": "PASS: 3 qualifying GUI/GUI repetitions; current r2/r3 exact PID/window targeting",
+      "CON-05": "PASS: 3 qualifying hybrid GUI/CLI import repetitions",
+      "CON-11": "PASS: 3 qualifying hybrid GUI/CLI collection repetitions",
+      "CON-07": "PASS: 3 qualifying hybrid GUI/CLI recovery repetitions",
+      "CON-10": "PASS: 2 new qualifying stale-plan revalidation repetitions after fingerprint correction",
+      "CON-09": "PASS: 3 qualifying GUI approval versus CLI revocation repetitions after trust revalidation correction",
+      "current_workspace_tests": "232 passed, 0 failed, 0 ignored",
+      "current_test_log_sha256": "4e0ffa25ebb4af2b461706d11bd482193b7920c4d252ec28c5a8e8d5a54d6476",
+      "current_source_snapshot_sha256": "56af86f48da943c917f5e8cd44f77908b858b5322cdaf04ad3197cbf4115658a",
+      "current_confirmation_source_sha256": "23c80ae896a6099e0a996914c38552e122fb391f0d9bfc3ab02488ad2081a751",
+      "current_integration_debug_gui_sha256": "3e316faf8f74f0f4c11b499b89a22a5bca77198e8bc1b0a3387213edda4ab950",
+      "stale_required_dependency_evidence": "stale-required-dependency-r1.json",
+      "stale_pending_recovery_evidence": "stale-pending-recovery-r1.json",
+      "stale_compositor_session_evidence": "stale-compositor-session-r1.json",
+      "historical_sigabrt": "ROOT_CAUSE_UNRESOLVED; current controlled full-runtime reproduction NOT_REPRODUCED; explicit owner residual-risk acceptance required",
+      "gate_a_status": "PASS_WITH_ACCEPTED_RESIDUAL_RISK",
+      "owner_acceptance_date": "2026-12-04",
+      "owner_accepted_residual_risks": [
+        "historical SIGABRT remains ROOT_CAUSE_UNRESOLVED and current controlled reproduction is NOT_REPRODUCED",
+        "native file chooser successful selection remains unverified; explicit-path workflow is verified",
+        "recovery banner reconstruction may require explicit Refresh"
+      ]
+    },
     "evidence": [
       "screenshots/vm-library.png",
       "screenshots/vm-apply-confirmation.png",
-      "screenshots/vm-overview.png"
+      "screenshots/vm-overview.png",
+      "validation/v0.6.2/concurrency-con05-manual-r5-r7.json",
+      "validation/v0.6.2/concurrency-con11-manual-r1-r3.json",
+      "validation/v0.6.2/concurrency-con07-manual-r2.json",
+      "validation/v0.6.2/concurrency-con07-manual-r3.json",
+      "validation/v0.6.2/concurrency-con10-manual-r2-r3.json",
+      "validation/v0.6.2/concurrency-con09-manual-r2-r3.json",
+      "validation/v0.6.2/concurrency-con09-manual-r4.json",
+      "validation/v0.6.2/concurrency-con01-final-r2-not-counted.json",
+      "validation/v0.6.2/concurrency-con01-manual-r2.json",
+      "validation/v0.6.2/concurrency-con01-manual-r3.json",
+      "validation/v0.6.2/stale-managed-component-r1.json",
+      "validation/v0.6.2/stale-rollback-r1-not-counted.json",
+      "validation/v0.6.2/stale-rollback-r2.json",
+      "validation/v0.6.2/stale-manual-rotation-r1.json",
+      "validation/v0.6.2/stale-required-dependency-r1.json",
+      "validation/v0.6.2/stale-pending-recovery-r1.json",
+      "validation/v0.6.2/stale-compositor-session-r1.json",
+      "validation/v0.6.2/regression-dependency-binding-current.txt",
+      "validation/v0.6.2/manual-rotation-valid-r1.json",
+      "validation/v0.6.2/rollback-valid-r1-not-counted.json",
+      "validation/v0.6.2/rollback-valid-r1-crash-evidence.json",
+      "validation/v0.6.2/rollback-crash-root-cause.md",
+      "validation/v0.6.2/rollback-build-resources.json",
+      "validation/v0.6.2/rollback-guest-access.json",
+      "validation/v0.6.2/rollback-diagnostic-valid-r1-no-backup.json",
+      "validation/v0.6.2/rollback-diagnostic-valid-r2.json",
+      "validation/v0.6.2/rollback-release-current-r1-r2.json",
+      "validation/v0.6.2/rollback-release-full-runtime-r1.json",
+      "validation/v0.6.2/graphical-reliability-final.md",
+      "validation/v0.6.2/revision.txt"
     ]
   },
   "GATE_B_desktop_reliability": {
@@ -61,17 +143,361 @@
   "GATE_C_content_security": {
     "status": "PARTIAL",
     "passed": [
-      "pre-decode size/format gate",
-      "plain-text metadata sanitization"
+      "fail-closed preview policy when no verified sandbox decoder is available",
+      "checked image dimensions, pixel count and decoded-byte arithmetic",
+      "content-derived thumbnail identities with bounded dimensions",
+      "private atomic thumbnail publication with an exclusive cache lock",
+      "separate Glycin/Bubblewrap helper boundary and host smoke for PNG, JPEG and static WebP",
+      "native Wayland Library GUI rendered a synthetic static WebP and populated the private cache",
+      "trusted helper-location and inherited-environment boundary with regression tests",
+      "PID-owned loader-root probes for private-file hiding, outside-root write rejection and inherited resource limits",
+      "updated ordinary GUI Library and Discover preview validation",
+      "missing-helper GUI fail-closed with a valid cached entry present",
+      "running-GUI corrupt-cache discard and RPC1 regeneration through the real Refresh control",
+      "two concurrent valid helper decodes with bounded aggregate PSS observation",
+      "production helper launch boundary closes inherited non-standard descriptors while preserving standard streams",
+      "single-GUI page-change cancellation prevents obsolete helper/cache publication",
+      "single-GUI QMP close cleanup and rapid-scroll orphan scan",
+      "ordinary GUI large-allocation containment with fixture restoration and subsequent valid cache regeneration",
+      "sandbox-unavailable helper-present fail-closed observation in the disposable overlay",
+      "tar.zst path, link, special-file, permission, duplicate/conflict and streamed-size hardening",
+      "no-follow archive and package-copy paths",
+      "plain-text metadata sanitization",
+      "bounded compressed-reader and archive entry/directory limits",
+      "PAX path-escape, truncation and excessive-depth archive rejection",
+      "tampered stored-package symlink export rejection",
+      "deterministic source replacement after validation with contained publication",
+      "four concurrent complete thumbnail publications under the cache lock",
+      "local CLI execution-boundary sentinel absence for import, info and verify",
+      "exact 1 GiB decompressed archive boundary with immediate 1 GiB plus one byte rejection",
+      "isolated private-tmpfs ENOSPC recovery for archive extraction, library staging, cache publication and registry persistence",
+      "library publication interruption recovery after publication and before registry persistence",
+      "Linux descriptor-relative no-follow containment for exercised package-copy and archive-entry paths",
+      "deterministic SIGKILL during archive extraction with staging cleanup and successful ordinary retry",
+      "isolated package-file publication permission failure with preserved existing version and successful retry",
+      "controlled preview decoder deadline terminated the active process group within the production timeout boundary",
+      "deterministic archive-file publication permission failure left no partial archive and retried successfully",
+      "actual ordinary preview chain captured through ricekit-preview, Bubblewrap and Glycin with distinct inner namespaces, private HOME and empty inner route",
+      "actual ordinary GUI displayed No preview for bounded 4096x4096 adversarial fixtures while remaining alive and without oversized cache publication",
+      "current integration-only signed GUI execution sentinel completed with absent exec marker and ordinary release rejected loopback HTTP"
+      ,"authenticated remote archive identity revalidation rejects same-size replacement before extraction"
+      ,"source-level performance bottleneck diagnosis completed without a speculative GUI redesign"
+      ,"authenticated archive snapshot pins original bytes after same-inode mutation"
+      ,"descriptor-relative package-directory publication, no-follow archive creation and no-follow cache locking"
+      ,"targeted GTK4 GridView virtualization measured in the disposable VM with integration-only timing"
     ],
     "blocked": [
-      "sandboxed decoder",
-      "decoded limits",
-      "bounded caches",
-      "filesystem fault tests",
-      "ENOSPC recovery"
+      "remaining actual-loader network endpoint, desktop IPC and direct Glycin-loader FD probes (the production launch-boundary FD test and deployed Bubblewrap profile controls passed separately)",
+      "actual Glycin-loader timeout/termination and clean graceful resource-failure acceptance",
+      "two-GUI cancellation completion after one active decoder per GUI was established; A-cancelled/B-success, cache/orphan and three-repetition acceptance remain open",
+      "exhaustive descriptor-relative race injection across every publication path",
+      "direct-loader execution-boundary sentinel matrix through the actual Glycin loader",
+      "content performance and complete descendant/GUI aggregate resource measurements",
+      "trusted decoder process-observer barrier and native Glycin deadline qualification"
     ],
-    "reason": "unchanged from the previous baseline"
+    "evidence": [
+      "content-threat-model.md",
+      "preview-sandbox-report.md",
+      "preview-helper-smoke-20261204.json",
+      "preview-isolation-observation-20261204.json",
+      "preview-isolation-tests.json",
+      "preview-resource-tests.json",
+      "preview-cancellation-tests.json",
+      "gui-preview-20261204.json",
+      "gui-preview-phase3-20261204.json",
+      "preview-cache-tests.json",
+      "image-security-tests.json",
+      "archive-security-tests.json",
+      "filesystem-security-tests.json",
+      "filesystem-security-report.md",
+      "archive-interruption-tests.json",
+      "toctou-security-tests.json",
+      "execution-boundary-tests.json",
+      "resource-exhaustion-tests.json",
+      "content-performance-report.md",
+      "content-security-final.md",
+      "gatec-acceptance-blockers-20261205.md",
+      "gatec-phase3-bwrap-controls.txt",
+      "gatec-phase3-sentinel-probe.txt",
+      "gatec-phase3-resource-probe.txt",
+      "gatec-phase3-two-gui-cache.txt",
+      "gatec-phase3-gui-navigation.txt",
+      "screenshots/phase3-no-helper-cache-present.png",
+      "screenshots/phase3-cache-corrupt-recovered.png",
+      "phase4-focused-current.txt",
+      "phase4-regression-full.txt",
+      "phase4-source-snapshot-check-current.txt",
+      "phase4b-regression-final.txt",
+      "phase4b-fmt.txt",
+      "phase4b-check.txt",
+      "phase4b-clippy.txt",
+      "phase4b-build-ordinary.txt",
+      "phase4b-build-integration.txt",
+      "phase4b-packaging-ordinary.txt",
+      "phase4b-packaging-integration.txt",
+      "phase4b-source-snapshot-check-20261204.txt",
+      "gate-c-phase4b-source-snapshot-20261204.tar",
+      "filesystem-security-report.md",
+      "archive-interruption-tests.json",
+      "phase5-regression-final.txt",
+      "phase5-fmt.txt",
+      "phase5-check.txt",
+      "phase5-clippy.txt",
+      "phase5-build-ordinary.txt",
+      "phase5-build-integration.txt",
+      "phase5-packaging-ordinary.txt",
+      "phase5-packaging-integration.txt",
+      "phase5-source-snapshot-create.txt",
+      "phase5-source-snapshot-check.txt",
+      "gate-c-phase5-source-snapshot-20261204.tar",
+      "tests/phase5_archive_interruption.rs",
+      "tests/phase5_publication.rs",
+      "gatec-phase5c-native-closure.json",
+      "gate-c-phase5-source-snapshot-20261205.tar",
+      "gatec-phase5d-diagnostic-assessment-20261205.json",
+      "phase5e-execution-sentinels.json",
+      "phase5e-performance.json",
+      "phase5e-regression-full.txt",
+      "phase5e-fmt.txt",
+      "phase5e-clippy.txt",
+      "phase5e-source-snapshot-check.txt",
+      "gate-c-phase5e-source-snapshot-20261205.tar",
+      "phase5e-packaging-final.txt",
+      "phase5f-regression-full.txt",
+      "phase5f-remote-security-rerun.txt",
+      "phase5f-build-ordinary.txt",
+      "phase5f-build-integration.txt",
+      "phase5f-fmt.txt",
+      "phase5f-clippy.txt",
+      "phase5f-packaging.txt",
+      "phase5f-source-snapshot-check.txt",
+      "phase5f-regression-disk-quota-failure.md",
+      "performance-bottleneck-analysis.md",
+      "decoder-observation-proposal.md",
+      "phase5g-integrity-performance.json",
+      "phase5g-regression-full.txt",
+      "phase5g-fmt.txt",
+      "phase5g-clippy.txt",
+      "phase5g-build-ordinary.txt",
+      "phase5g-build-integration.txt",
+      "phase5g-packaging-ordinary.txt",
+      "phase5g-packaging-integration.txt",
+      "phase5g-source-snapshot-check.txt",
+      "gate-c-phase5g-source-snapshot-20261205.tar",
+      "phase5g-library-timing-1000.log",
+      "phase5g-library-gui-1000.log",
+      "screenshots/phase5g-library-1015.png",
+      "phase5j-resource-limits-20261206.json",
+      "gatec-strace-resource.tar",
+      "decoder-strace-resource-20261206/",
+      "phase5h-decoder-strace-20261206.json",
+      "phase5h-virtualization-toctou.json",
+      "preview-resource-tests.json"
+    ],
+    "reason": "Phase 5D inspected the deployed Glycin 2.2.6 integration and confirmed that no trusted loader barrier is available in the current C API or VM. The finite current acceptance matrix is gatec-acceptance-blockers-20261205.md and the diagnostic assessment is gatec-phase5d-diagnostic-assessment-20261205.json. Gate C remains partial because direct short-lived loader endpoint/IPC/FD probes, actual Glycin-loader timeout/termination, one-active-decoder-per-GUI overlap, exhaustive post-check parent race injection and complete performance/resource measurements remain open; EXEC-01..06 workflow evidence is current but scoped independently from ISO",
+    "acceptance_matrix": "gatec-acceptance-blockers-20261205.md",
+    "acceptance_decision": "OPTION_A_GATE_C_PARTIAL; untrusted previews remain in scope; Option B is not applied without explicit owner authorization"
+    ,"current_workspace_tests": "232 passed, 0 failed, 0 ignored; prior 228, 226, 225, 224, 222, 221, 218, 208, 199, 198, 195 and 183-test results retained"
+    ,"current_test_log_sha256": "4e0ffa25ebb4af2b461706d11bd482193b7920c4d252ec28c5a8e8d5a54d6476"
+    ,"ordinary_release_gui_sha256": "fba3b4f085b5e7f16fc14e66b989b82db53cd50d3cfdd1ce203c5bf5a63f8ab6"
+    ,"ordinary_release_cli_sha256": "1aeadb0eb605838659b9ad02141681bd6954e940186ecaf564e184b7d7f27176"
+    ,"ordinary_release_preview_helper_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"integration_release_gui_sha256": "374870c6051caae49884b84f659c91d2237c42c9e64d7ffb4a9e93b2aed526bd"
+    ,"integration_release_cli_sha256": "054e551a3504e1f72764bef788d06c283b51f0aed66235fc901495ed44422602"
+    ,"integration_release_preview_helper_sha256": "a4e776e57358828f75c18cf3bfe8db101d44e923275adffddabb54f3231c4c91"
+    ,"ordinary_packaging_guards": "PASS"
+    ,"integration_packaging_guards": "REJECTED"
+    ,"source_snapshot_file": "gate-c-phase5h-source-snapshot-20261206.tar"
+    ,"source_snapshot_sha256": "56af86f48da943c917f5e8cd44f77908b858b5322cdaf04ad3197cbf4115658a"
+    ,"source_snapshot_entries": 238
+    ,"source_snapshot_rebuild": "PASS:cargo_check_workspace_locked_from_extracted_snapshot;log_sha256=6375007674007893f4edea47ec84221bc2a8119ed41e525cbcbfb342cd37beda"
+    ,"source_snapshot_metadata_note": "archive contains current tracked and untracked source/test files including src/core/confirmation.rs; no validation credentials, private signing material or integration binaries"
+    ,"tracked_diff_sha256_excluding_validation": "191278d15cb1cbe22cf801a25cccf18995987cf3bfde89a8467e2dc3b78fa404"
+    ,"preview_helper_smoke": "PASS:PNG_JPEG_static_WebP;unsupported_and_truncated_inputs_rejected"
+    ,"preview_sandbox_report": "preview-sandbox-report.md"
+    ,"preview_cache_report": "preview-cache-tests.json"
+    ,"preview_isolation_tests": "preview-isolation-tests.json"
+    ,"preview_resource_tests": "preview-resource-tests.json"
+    ,"preview_cancellation_tests": "preview-cancellation-tests.json"
+    ,"vm_runtime_validation": "PASS_CURRENT_PHASE5J:snapshot_overlay;native_Hyprland_wayland-1;SSH_2233_and_QMP_verified;strace_guest_only;QEMU_stopped_owned_QMP;original_QCOW2_untouched"
+    ,"gui_preview_validation": "PARTIAL_CURRENT_PHASE5B:ordinary_GUI_import_verify_and_preview_pass;integration_Discover_signed_download_pass;large_resource_containment_pass_partial;two-GUI_close_cleanup_observed_but_two_active_decoders_not_proven"
+    ,"isolation_observation": "PARTIAL:actual_bwrap_and_glycin_loader namespaces observed; production helper inherited-FD boundary and controlled profile endpoint/IPC controls passed; short-lived actual-loader network/IPC/FD probes remain open"
+    ,"phase3b_control_probe": "gatec-phase3-bwrap-controls.txt;sha256=2b3a473cfe3909574c4a2e8476b00066e842286643d7fbbd7322095a41f3d38c"
+    ,"phase3b_resource_probe": "gatec-phase3-resource-probe.txt;sha256=da4d0ede43913ce364341ad7a9036a98387878389ac8f90fec73cb1fb52e6fc5"
+    ,"phase3b_two_gui_cache": "gatec-phase3-two-gui-cache.txt;sha256=d740db482c94d74f69be2e650a3c50ad55bbb01fb52d8582d84a4f9f64c93c74"
+    ,"phase3b_gui_navigation": "gatec-phase3-gui-navigation.txt;sha256=adbefd0fd6e1cd6689e688aaae1351b9ac85551c2565bccc12399b2e4193542e"
+    ,"phase3b_no_helper_cache_gui": "gui-preview-phase3-20261204.json;missing_helper_with_cache_present=No_preview;gui_alive=true;screenshot_sha256=03f3a0ac1897cc38afc34759211f569e0d2a537e87ff29078a88f6126e23a60e"
+    ,"phase3c_fd_boundary": "preview-phase3c-fd-boundary.json;PASS"
+    ,"phase3c_cancellation": "preview-phase3c-cancellation.json;PARTIAL"
+    ,"phase3c_sandbox_unavailable": "preview-phase3c-sandbox-unavailable.json;PARTIAL"
+    ,"phase3c_large_allocation": "preview-phase3c-large-allocation.json;PARTIAL"
+    ,"phase3c_snapshot_check_log_sha256": "1c0ece30bda7279fe1a10ff509e79aec02dae2363bce4c2e1c80cd120c7db16"
+    ,"phase3c_ordinary_build_log_sha256": "0d54ae750b21a6dc9d4a6d34a565cc9901bb9e323f51f40c604449d3b94dc276"
+    ,"phase3c_integration_build_log_sha256": "94eddf9d62e24a68a336dac5d192f0042ba3fce9d7761496c46259f16c928153"
+    ,"phase3c_ordinary_packaging_log_sha256": "aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5"
+    ,"phase3c_integration_packaging_log_sha256": "85e7f865485392ef3c702c3aaeac51513ab342d52526e6fedcbd8ff4ddfd8813"
+    ,"phase4_focused_log": "phase4-focused-current.txt;sha256=18cff5396b9f11c63cac1179c38cb5c1eefb2f53456fbd17391bd00503bbe7cf"
+    ,"phase4_full_regression_log": "phase4-regression-full.txt;sha256=fb049cd3cba922fb4a519c4622fa477cd02113fc4a3a4fd9ae03671a1ddd43dc"
+    ,"phase4b_regression_log": "phase4b-regression-final.txt;sha256=b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813"
+    ,"phase4b_fmt_log": "phase4b-fmt.txt;sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase4b_check_log": "phase4b-check.txt;sha256=2208ce80aef53fced02f6c272197e35d3959b3c017cfcb02864ffb2b9289b156"
+    ,"phase4b_clippy_log": "phase4b-clippy.txt;sha256=27e5ac36232b2a3cd1d9953e218089d161214a31130a3a113b72e64dc37833bb"
+    ,"phase4b_ordinary_build_log": "phase4b-build-ordinary.txt;sha256=66442ebe095c7ba7bb671a26aeea451258284ce0ccd551810d62744e9d558dc4"
+    ,"phase4b_integration_build_log": "phase4b-build-integration.txt;sha256=b7abdb5b891cb49bc173d8797a84536b286c958c93d4f69dcfdbba5bee7f1f95"
+    ,"phase4b_ordinary_packaging_log": "phase4b-packaging-ordinary.txt;sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5"
+    ,"phase4b_integration_packaging_log": "phase4b-packaging-integration.txt;sha256=e49c4df584fd81bf7f9f38327d34da961d04afc707deefdf02ebd390bd09fef9"
+    ,"phase4b_boundary_evidence": "archive-security-tests.json;resource-exhaustion-tests.json;filesystem-security-tests.json;toctou-security-tests.json"
+    ,"phase4b_interruption_evidence": "archive-interruption-tests.json;tests/phase4_interruption.rs;tests/phase5_archive_interruption.rs"
+    ,"phase4b_enospc_evidence": "tests/phase4_enospc.rs;resource-exhaustion-tests.json"
+    ,"phase4_fmt_log": "phase4-fmt-current.txt;sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase4_check_log": "phase4-check-current.txt;sha256=d6cfee64f0b510d442a8d849be60ad1ea343e77f77cdd0a90b85abef74b36490"
+    ,"phase4_clippy_log": "phase4-clippy-current.txt;sha256=ee5ee2a1af787b2c9aed525d79efec7b029fd424909ac2cdeaeedc199cffd0ce"
+    ,"phase4_ordinary_build_log": "phase4-build-ordinary-current.txt;sha256=c5e929f277a817917de47865c7c48bb05b81643eaaa792ab110d9d17027d5854"
+    ,"phase4_integration_build_log": "phase4-build-integration-current.txt;sha256=0541e207b70f4b0149f1dad7d286d83d655c010c84e11c0fab0f5062df21a6e8"
+    ,"phase4_ordinary_packaging_log": "phase4-packaging-ordinary-current.txt;sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5"
+    ,"phase4_integration_packaging_log": "phase4-packaging-integration-current.txt;sha256=68b6a06b557cc337f227f9d10f3aaaad12cb89bff29736e16335dea8a7e2f7a8"
+    ,"phase4_source_snapshot_check_log": "phase4-source-snapshot-check-current.txt;sha256=2d1c29dd344f36f640c4eaebe4caec1de3fea872ded0bea74fdf965363a5ba89"
+    ,"phase4_vm_deployment": "NOT_EXECUTED: QEMU stopped and SSH 2222 unavailable; no guest result claimed",
+    "phase5_regression_log": "phase5-regression-final.txt;sha256=7dbd0e3393d211808d201d6f57851a3af787f5fdff9d734b9c6aaee897f103a2",
+    "phase5_fmt_log": "phase5-fmt.txt;sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "phase5_check_log": "phase5-check.txt;sha256=7883186015305f0ba16b9288c2345402946ec75ffe57843356984676e299227a",
+    "phase5_clippy_log": "phase5-clippy.txt;sha256=a4f5b01d4bbe22d173a7fbcb0d5faac3fbcd687e25e1be95c1c704f27fae58a5",
+    "phase5_ordinary_build_log": "phase5-build-ordinary.txt;sha256=762ad7a2fa15c9b0ad10ff27420717ba6349e0c7963a9d6c0ede0b5a634d6e71",
+    "phase5_integration_build_log": "phase5-build-integration.txt;sha256=ae850e6496e64212758744c1ca96d5db0e927f8e3046533ece846d6be1f7ca54",
+    "phase5_ordinary_packaging_log": "phase5-packaging-ordinary.txt;sha256=002d94e1e4226ce977cdb98bbb4973274d46e4da4271f742ec4ac7281d273f3b",
+    "phase5_integration_packaging_log": "phase5-packaging-integration.txt;sha256=8afea156c156375e2dd48ffa228943f1d5b64f62e8f7dc1dd3fd54850530727e",
+    "phase5_source_snapshot_create_log": "phase5-source-snapshot-create.txt;sha256=44f0d51284e369b12ec2fcc797754ac45254d8aa72c8ccf8b4dccb4396bdba9b",
+    "phase5_source_snapshot_check_log": "phase5-source-snapshot-check.txt;sha256=7f441c24a0d964a1ca3fd4e208981e2fdedc284cbe3fda39cdbea9ad1954bc3c",
+    "phase5_archive_interruption": "PASS:tests/phase5_archive_interruption.rs;actual checkpointed SIGKILL during extraction;retry import and verify passed",
+    "phase5_package_file_publication": "PASS:tests/phase5_publication.rs;permission-denied rename preserved existing version and retry succeeded",
+    "phase5_preview_deadline": "PASS:crates/ricekit-gui/src/preview.rs::deadline_terminates_active_decoder_process_group;actual Glycin-loader deadline remains open",
+    "phase5_vm_deployment": "PASS_CURRENT_PHASE5B:overlay_started_snapshot_on;original_QCOW2_untouched;ordinary_and_integration_debug_hashes_verified"
+    ,"phase5b_native_runtime_evidence": "gatec-phase5b-native-runtime.json"
+    ,"phase5b_execution_sentinels": "PASS:ordinary_GUI_import_library_verify_preview;PASS_INTEGRATION_ONLY:signed_Discover_sync_download"
+    ,"phase5b_loader_isolation": "PARTIAL:actual_namespace_observation_and_production_descriptor_boundary_retained;direct_short_lived_loader_endpoint_IPC_FD_probes_open"
+    ,"phase5b_actual_decoder": "PARTIAL:real_Glycin_large_input_contained_with_zero_output_and_valid_follow_up;actual_deadline_not_passed"
+    ,"phase5b_two_gui_cancellation": "PARTIAL:QMP_closed_GUI_B_during_live_descendant_cleanup_and_GUI_A_survived;two_simultaneous_active_decoders_not_proven"
+    ,"phase5b_performance": "PARTIAL:size_and_guest_PSS/startup_samples_recorded;1000-record_and_complete_resource_matrix_open"
+    ,"phase5b_workspace_rerun": "PASS:221 passed, 0 failed, 0 ignored; retained historical Phase 5B result"
+    ,"phase5c_native_runtime_evidence": "gatec-phase5c-native-closure.json"
+    ,"phase5c_archive_file_publication": "PASS:permission failure at archive destination left no partial archive and retry succeeded"
+    ,"phase5c_loader_diagnostics": "PARTIAL:actual ordinary chain and namespace/limit/route evidence captured; direct short-lived loader probes remain open"
+    ,"phase5c_actual_decoder": "PARTIAL:4096x4096 ordinary GUI/helper failure contained with No preview and no oversized cache; actual deadline not passed"
+    ,"phase5c_two_gui_cancellation": "PARTIAL:two GUI processes and per-GUI helper activity observed in separate windows; same-instant one-decoder-per-GUI close proof not captured"
+    ,"phase5c_performance": "PARTIAL:retained Phase 5B measurements; requested 1000-record and complete memory/latency matrix not executed"
+    ,"phase5c_workspace_rerun": "PASS:222 passed, 0 failed, 0 ignored; log_sha256=2e3b66341d34d9023b4f2b2ea999d516b1d081d92e23a2dead98cf601d124266"
+    ,"phase5c_fmt": "PASS"
+    ,"phase5c_check": "PASS:cargo_check_workspace_locked"
+    ,"phase5c_clippy": "PASS:cargo_clippy_workspace_all_targets_all_features_locked"
+    ,"phase5c_ordinary_packaging": "PASS:CLI_GUI_preview"
+    ,"phase5c_integration_packaging": "REJECTED:CLI_GUI"
+    ,"phase5e_workspace_tests": "PASS:224 passed, 0 failed, 0 ignored; log_sha256=d4d079aa8d3c2feecbb6090590205297ab7527277ffe980c491f1b7ac2d683ce"
+    ,"phase5e_fmt": "PASS;log_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase5e_clippy": "PASS;log_sha256=775654549cafe9e13fe27ca2890826185af335e6964f1792c7ba5971bf397475"
+    ,"phase5e_execution_sentinels": "PASS_WITH_SCOPE:integration GUI signed loopback download/verify with absent exec marker; ordinary release HTTPS rejection; phase5e-execution-sentinels.json"
+    ,"phase5e_execution_sentinels_sha256": "adb5795bbe5e445a90a9e4c30b9a47fe643888f93071bd6f14b9e07edc66051f"
+    ,"phase5e_package_publication_enospc": "PASS:registry-persistence boundary after atomic package rename; phase5e-package-publication-enospc.txt"
+    ,"phase5e_export_containment": "PASS_WITH_SCOPE:pre-existing symlink ancestor rejected before create_dir_all; tests/library_test.rs::export_rejects_symlinked_destination_before_outside_creation"
+    ,"phase5e_performance": "PARTIAL:ordinary release readiness/PSS and 1000-record exact searches measured; target misses and cache-eviction/two-GUI/peak-decoder measurements remain open"
+    ,"phase5e_ordinary_release_hashes": "ricectl=37d78d9627e1be797616668146f315cbb50406a57bc9dc86bf77d181b86f1f6a;ricekit=02fd2397dff2c080535952a317850eac311f6c4a0a29baad60455b3e742136b0;preview=05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"phase5e_integration_debug_hashes": "ricectl=fb8c69b935dea361bf376dee69d9e14fc4a7c2702980b650faa12e3e42f38a10;ricekit=37c53d3f08407772e42c582d749672923fd6049ad96abf1c2e3ec8f8a5daf014;preview=c42e8d34c20f7e17122bec4c12df3d990b38b34111591cf73acdfb480622df05"
+    ,"phase5e_ordinary_packaging": "PASS;log_sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5"
+    ,"phase5e_integration_packaging": "REJECTED_CLI_GUI;preview-only acceptance retained;log_sha256=df5cdfd32bd12c45e12f5206b5e1303203c18476278f584fb7ecaac3114438db"
+    ,"phase5e_packaging_final_log": "phase5e-packaging-final.txt;sha256=3b119f12fbc352bf902eb674860daca6cb42a2c9829b894552f196b9a0bbbedf"
+    ,"phase5e_source_snapshot_file": "gate-c-phase5e-source-snapshot-20261205.tar"
+    ,"phase5e_source_snapshot_sha256": "cfa0fb3d6f0a3c4c0ca188cea04e256910f0e26fc0b6051bde5db6bbaa55dffa"
+    ,"phase5e_source_snapshot_entries": 184
+    ,"phase5e_source_snapshot_rebuild": "PASS:cargo_check_workspace_locked_from_isolated_extraction;log_sha256=084d567a19dab04990dc3cc16e90023ca7f9e0e1fd10060246e2c74993a7ae80"
+    ,"phase5e_decoder_blockers": "RETAINED:loader_equivalence=BLOCKED;actual_Glycin_deadline=PARTIAL;two_GUI_cancellation=BLOCKED;no_product_change"
+    ,"phase5f_authenticated_content": "PASS_WITH_SCOPE:verified SHA-256/size descriptor consumed by extraction; same-size replacement rejected; local source-import swap remains containment-only"
+    ,"phase5f_authenticated_content_regression": "remote::archive::tests::rejects_authenticated_archive_replacement;remote::archive::tests::authenticated_descriptor_pins_original_bytes_after_path_replacement"
+    ,"phase5f_finite_publication_scope": "PARTIAL:existing package-copy/archive-entry/export/package-publication/archive-publication/ENOSPC/interruption corpus retained; exhaustive post-check parent races remain open"
+    ,"phase5f_execution_boundary": "PASS_WITH_SCOPE:EXEC-01..06 reconciled independently from ISO; direct loader sentinels remain open"
+    ,"phase5f_performance_diagnosis": "PARTIAL:unvirtualized FlowBox/card materialization is source-confirmed; core/AT-SPI/widget/frame/scroll/cache/two-GUI/Glycin peak measurements remain separated or open"
+    ,"phase5f_regression_log": "phase5f-regression-full.txt;sha256=3ed2827a3c5d76f8b36bd7bb163fb1c091700dfea7f39ecb989a6103a063c50d"
+    ,"phase5f_fmt": "PASS;log_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase5f_clippy": "PASS;log_sha256=a4a3304db71dbe606720ec62c55773b9a2db0f2446a665a7fed71097f7d8715c"
+    ,"phase5f_ordinary_hashes": "ricectl=10b193ecd0e703d4ebf12676f3c9b1b9d6bc91262d84659269a9d8e2726674a4;ricekit=84e90437a87af287b68e4a4ebc20e85ec2693adc4774fc8c43c24e393932bf07;preview=05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"phase5f_integration_hashes": "ricectl=9efffc568c33888d07274af073d98df3f452971e46926af86f615731b6e202e9;ricekit=3b65c3833379b407dd758f643edc806d8dd48a29f135c53cad2fbc627e2059a2;preview=a4e776e57358828f75c18cf3bfe8db101d44e923275adffddabb54f3231c4c91"
+    ,"phase5f_packaging": "PASS_ORDINARY;REJECTED_INTEGRATION_CLI_GUI;preview accepted;log_sha256=a49a9ec47cf3ae2815ff90c16694ce06ff405f9cc50c2748e531cf59cf3acc2d"
+    ,"phase5f_source_snapshot_file": "gate-c-phase5e-source-snapshot-20261205.tar"
+    ,"phase5f_source_snapshot_sha256": "e5a38e2d9f857abee9ff53989311a8fdbd8dfe6d598b729cfcc5adf8cb0144b6"
+    ,"phase5f_source_snapshot_file_entries": 184
+    ,"phase5f_source_snapshot_check": "PASS:cargo_check_workspace_locked_from_isolated_extraction;log_sha256=6ebf288c699df17ae5b794a46e76788a79423960d7ce70d3c927bbd5d93cc751"
+    ,"phase5g_workspace_tests": "PASS:228 passed, 0 failed, 0 ignored; log_sha256=1a402c97d0b899e89a7c2252214e1be131c8f837cd034b6231402a329965998c"
+    ,"phase5g_fmt": "PASS;log_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase5g_clippy": "PASS;log_sha256=b923ed008387ee6afac2757ad06cb0e0cbf4cc0dbc4171fe13d8bc8b63d4139a"
+    ,"phase5g_ordinary_release_hashes": "ricectl=6b255c1c9695852756128e901d1d0b02b44dd3ac8d3d0a836931ae8535d893f1;ricekit=1bd470b8a72a2df32227d4c77ba95c1da0a271aef075bc1f9936fa3b35802153;preview=05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"phase5g_integration_release_hashes": "ricectl=47b7275e8c834944e6682ef8c059f8ffe14673bfe1f98902547b75df20640ea3;ricekit=a9fb62163753b267153bf1877e1330a27cd229f988c7c6775a1d8244e12dc583;preview=a4e776e57358828f75c18cf3bfe8db101d44e923275adffddabb54f3231c4c91"
+    ,"phase5g_packaging": "PASS_ORDINARY;REJECTED_INTEGRATION_CLI_GUI;preview_accepted;ordinary_log_sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5;integration_log_sha256=baa64b995f2450a5fe3806da50f59bc42e4916c756bbdf9d6b72246db7d58699"
+    ,"phase5g_source_snapshot": "gate-c-phase5g-source-snapshot-20261205.tar;sha256=e54a5b81b2de5c86555ad12f89a5a5e1186e3a94c8abb9941193e06406169556;entries=238"
+    ,"phase5g_source_snapshot_check": "PASS:cargo_check_workspace_locked_from_extracted_snapshot;log_sha256=1d83c76c963a47a21ce4b9749f5b65954809bb28f556850f84e41eb46bd7292e"
+    ,"phase5g_authenticated_archive": "PASS_WITH_SCOPE:same-inode snapshot regression and path-replacement regression;source_sha256=3e35939c0f0aa5a140743e8f2eeb521523581c441daaf7088d8ca6a6c84c8af8"
+    ,"phase5g_publication_races": "PARTIAL:descriptor-relative package directory/archive/cache boundaries hardened; exhaustive post-check parent substitution not run"
+    ,"phase5g_library_virtualization": "PARTIAL:1015 model records;129 initial card binds;PSS=211176kB;timing_sha256=61a99ff2f6c3fc449c4bf4774f9dbeebdafde55bf0cebf9ddad252163ec1eed7"
+    ,"phase5g_decoder_observer": "BLOCKED:no trusted active-loader barrier; nsenter available, strace/perf/bpftrace unavailable"
+    ,"phase5g_vm": "PASS:recovered overlay started on owned QMP/SSH endpoints; binaries deployed separately; final state no active rice, 0 managed files, no pending transaction or recovery; QEMU stopped through owned QMP"
+    ,"phase5h_workspace_tests": "PASS:232 passed, 0 failed, 0 ignored;log_sha256=4e0ffa25ebb4af2b461706d11bd482193b7920c4d252ec28c5a8e8d5a54d6476"
+    ,"phase5h_check": "PASS;log_sha256=0da1e243bed6cd4f66282878cde3722cf8b61e76647e864c55d3406149c1ecfc"
+    ,"phase5h_fmt": "PASS;log_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ,"phase5h_clippy": "PASS;log_sha256=ed08eb5ba710ec7d6d50cfa9635c1dc17d5d3e4c16796e55a0c8f7c524fa677b"
+    ,"phase5h_ordinary_release_hashes": "ricectl=1aeadb0eb605838659b9ad02141681bd6954e940186ecaf564e184b7d7f27176;ricekit=fba3b4f085b5e7f16fc14e66b989b82db53cd50d3cfdd1ce203c5bf5a63f8ab6;preview=05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"phase5h_integration_release_hashes": "ricectl=054e551a3504e1f72764bef788d06c283b51f0aed66235fc901495ed44422602;ricekit=374870c6051caae49884b84f659c91d2237c42c9e64d7ffb4a9e93b2aed526bd;preview=a4e776e57358828f75c18cf3bfe8db101d44e923275adffddabb54f3231c4c91"
+    ,"phase5h_ordinary_packaging": "PASS;log_sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5"
+    ,"phase5h_integration_packaging": "REJECTED_CLI_GUI;preview_accepted;log_sha256=0f2cfc71adfa01f4aec43f4bda8ec2806f91ddf862ed027a36f635054dc35f00"
+    ,"phase5h_source_snapshot": "gate-c-phase5h-source-snapshot-20261206.tar;sha256=56af86f48da943c917f5e8cd44f77908b858b5322cdaf04ad3197cbf4115658a;snapshot_check=PASS;check_log_sha256=6375007674007893f4edea47ec84221bc2a8119ed41e525cbcbfb342cd37beda"
+    ,"phase5h_graphical_current": "PASS_WITH_SCOPE:search/favorites/refresh/navigation/review/QMP-scroll;fixture mismatch safely rejected;unqualified list in phase5h JSON"
+    ,"phase5h_library_virtualization": "PARTIAL:current3 model/binds/PSS/first-frame records;phase5h-virtualization-toctou.json"
+    ,"phase5h_toctou": "PARTIAL:10 filesystem parent-substitution tests and 2 publication regressions pass;exhaustive call-site race corpus open"
+    ,"phase5h_decoder_observer": "BLOCKED:no trusted active-loader barrier;proposal updated;no diagnostic packages installed"
+    ,"phase5h_vm": "PASS:overlay only;original QCOW2 untouched;QEMU stopped owned QMP;no active rice;managed_files=0"
+    ,"phase5i_strace_install": "PASS:official Arch strace 7.3-1 installed only inside snapshot-protected guest;host unchanged;log=phase5i-strace-install.txt;sha256=3aad83dfab3918abd20a9dd619aa6d0aeb59b42ff9cad57de430c0efbaff4052"
+    ,"phase5i_strace_observation": "PARTIAL/BLOCKED:ordinary ricekit-preview chain captured through bwrap and glycin-image-rs;valid 36-byte output;no trusted active-loader pause;phase5h-decoder-strace-20261206.json;sha256=7513a1f7a737bed938b8ad4b8bdaff17d101b1464453d9ea9d1dddbcf6aac623"
+    ,"phase5i_strace_trace_manifest_sha256": "a3653bbb94fbdac3887fe076680d1fa0a8e4580619c2af46b0d456df296d8128;raw_traces=decoder-strace-20261206/"
+    ,"phase5i_ordinary_performance": "PARTIAL:five profiles, three runs each, exact ordinary hash, 3-second stabilization;model/bind/frame hooks unavailable in ordinary binary;log_manifest_sha256=4f895c8d008a024d975d58172ba8b256124781f47304ea407a1e7c0fd518a19a"
+    ,"phase5i_decoder_additional_tools": "NOT_INSTALLED:perf;bpftrace;gdb;no ptrace/security-policy changes"
+    ,"phase5j_resource_limit_diagnosis": "DIAGNOSED_WITH_SCOPE;phase5j-resource-limits-20261206.json;Glycin pre-exec RLIMIT_AS raise 1090168422 bytes rejected EPERM after RiceKit 256MiB ceiling;not strace interference;no RiceKit defect demonstrated"
+    ,"phase5j_resource_trace_manifest_sha256": "82878437b3c076cce2a5b8c005464c233c4ee50a4c401bba1cd2a3e4e11878e9;raw_traces=decoder-strace-resource-20261206/"
+    ,"phase5j_resource_archive_sha256": "b4d8135f4bf42c58c0b8e4b73d997cf9aa26ee56a166b84a2c9cd9887d6427ca"
+    ,"phase5j_resource_evidence_sha256": "d0fbc11c7d0c3dbaad7855647f76b4eedb9b09706b8102045e39ae3199ad537b"
+    ,"phase5j_effective_limits": "helper=AS256MiB_CPU6s_FSIZE160MiB_NOFILE64;per-process inherited ceiling;direct loader /proc limits capture unavailable"
+    ,"phase5j_decoder_decision": "loader_equivalence=BLOCKED;actual_Glycin_deadline=BLOCKED;two_GUI_cancellation=BLOCKED;graceful_resource_failure=PARTIAL;Gate_C=PARTIAL"
+    ,"phase5j_ordinary_performance_medians": "PSS_MiB:0=169.4;100=189.9;500=194.9;1000=196.4;1000_preview=197.2;historical_pre_virtualization=393.6;indicative_only"
+    ,"phase5j_workspace_tests": "RETAINED_PHASE5H:232_passed_0_failed_0_ignored;no_source_changes;no_rebuild"
+    ,"phase5j_source_correction": "none"
+    ,"phase5j_vm_snapshot": "snapshot=on;original_QCOW2_modified=false;strace_guest_only"
+    ,"phase5k_loader_config_feasibility": "PARTIAL:GLYCIN_DATA_DIR/private external loader selection is technically available;current C API has no trusted loader selector or active barrier;no loader built/deployed"
+    ,"phase5k_loader_config_evidence": "glycin-loader-config-feasibility-20261206.md;glycin-loader-config-feasibility-20261206.json"
+    ,"phase5k_loader_config_source_hashes": "config_rs=02161753524159f35790c6b8c77f073834a0ac5ba723cc7983ab751ea2c72d80;sandbox_rs=250152c162920947fd4462619ae115b04b83c4cd3727f8bbc03f97b44cb25cf4;glycin_h=6aef5e96765a58b151ebc08c9fad35c84a2784c32fd6776ee974cf6930bd574d;ricekit_preview=19fccb9c87cfec4e8feda88b9cb439f90687b41ad048db8becd7d415ee4037e0"
+    ,"phase5k_deployed_arch_verification": "RETAINED_TRACE:Arch Glycin 2.2.6;Bubblewrap 0.13.1;/usr/lib/glycin-loaders/2+/glycin-image-rs;loader_sha256=bf04e0cc4cd450778f11ed5e270fdc7008826e0a369406112cc1bf1950bd127f;bwrap_sha256=33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83"
+    ,"phase5k_production_trust_review": "PASS_WITH_SCOPE:ordinary GUI preview env_clear/fixed XDG paths/descriptor closure prevent user GLYCIN_DATA_DIR and custom XDG loader selection;manual direct helper invocation is out of ordinary GUI threat path"
+    ,"phase5k_authorization": "REQUIRED_BEFORE_IMPLEMENTATION:private protocol-compatible loader;private GLYCIN_DATA_DIR;diagnostic-only synchronization channel;integration-only Glycin/Bubblewrap execution"
+    ,"phase5k_decoder_status": "RETAINED_BLOCKED_OR_PARTIAL:loader_equivalence=BLOCKED;actual_Glycin_deadline=BLOCKED;two_GUI_cancellation=BLOCKED;no_product_defect_demonstrated"
+    ,"phase5k_report_hashes": "md=511fb204f3489a096dffed97cee2757b4568d2e7d132cdc3c6c021c3f0e377de;json=93e7133b1effa4ae6fd1d87a1b716452ad975af2c99c5a91ba76ab18b65aa808;proposal=ecff92a6b0f5c0fdc3a16ff33cb22be2fc42a08584da29ef6382e246d0069e0f"
+    ,"phase5l_diagnostic_validation": "PARTIAL:private protocol-compatible loader selected through private GLYCIN_DATA_DIR in integration-only driver;ordinary control retained system glycin-image-rs"
+    ,"phase5l_isolation_probes": "PARTIAL:private read/network/session bus/unrelated FD rejected;namespace-local write contained;common Bubblewrap boundary and limits observed but diagnostic executable/private bind differ"
+    ,"phase5l_production_deadline": "PASS_WITH_SCOPE:integration-only production preview returned Timeout at ~5136ms;helper/descendants killed and reaped;no cache;valid follow-up succeeded;ordinary glycin-image-rs deadline not independently qualified"
+    ,"phase5l_worker_cancellation": "PASS_WITH_SCOPE:two diagnostic worker trees overlapped;A Cancelled;B success;no descendants;not two-GUI evidence"
+    ,"phase5l_two_gui_cancellation": "BLOCKED:two GUIs visible but AT-SPI registration and reliable per-window input targeting unavailable;no same-time GUI ownership proof"
+    ,"phase5l_source_archive": "evidence/phase5l-20261206/gatec-phase5l-diagnostic-loader-src.tar;sha256=131d95d95918e1569818b25b1533bb260d63d63330eab83280ccda2df4c060dc"
+    ,"phase5l_source_snapshot": "gate-c-phase5l-source-snapshot-20261206.tar;sha256=35b0b0ad2f643fe3872d6e5759e1c0e1ff1a6ac39cb3d053e460bc9b2be7360e;entries=230;source_only;no_private_material"
+    ,"phase5l_raw_evidence": "evidence/phase5l-20261206/;guest_archive_sha256=7ebe6ff976aed9bfa66edf77212c9b245b00826d55f3cc7616e4a193496fc737;local_archive=evidence/phase5l-evidence-20261206.tar;local_archive_sha256=087f13ddbb3b6ae65becf1ce75552d8e13a0a0cbe435c1cf0bf6d306c8d2124a"
+    ,"phase5l_product_defect": "NONE_DEMONSTRATED;ordinary_binary_diagnostic_selector=false;host_modified=false;security_policy_weakened=false"
+    ,"phase5l_ordinary_hashes": "ricectl=1aeadb0eb605838659b9ad02141681bd6954e940186ecaf564e184b7d7f27176;ricekit=aaeb66ddf1c00865a7cda37e8c468af00454d6c78c0a735d86de954cc51b0290;preview=05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    ,"phase5l_integration_hashes": "ricectl=dab0e50127d947ca45af2f38065ff423975a67282cc324003cc59fee459fab63;ricekit=6013906d8be7a22c368263b74c6e69e269a8504bfc0152e2dd51a173c4d9b54d;preview=f8056864e08295956f2ec7209f1e7ccfbf1f34afbba23c6596e38895996bd470;driver=eea20cd9ada9610c441a803f6e8fe9ec1cc141f0d40e0ddca0e301487a6642dd"
+    ,"phase5l_regression": "PASS:232_passed_0_failed_0_ignored;all_features;serial;log_sha256=f50caea3d51508747a4bf2dddb8f5ea6dac7a77ef612f78dc3321aaac3cb38ca"
+    ,"phase5l_check_fmt_clippy_build": "PASS;check=d6a468203ce382bf3c34982156bf75d433f3cea7940cd6a79bab3058ea6d2455;fmt=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;clippy=41cc33ab2068c46d752df8a48db59733e3654eef1d71c0deda3a005995e3113d;ordinary_build=1bb25c063b9e1c9576bbe996fe6b096913213dc92f4b6ed4bb8a43fa1cf4ce9a"
+    ,"phase5l_packaging": "PASS_ORDINARY;REJECTED_INTEGRATION_CLI_GUI_preview_accepted;ordinary_log_sha256=aa88c99329bdf7ead7dacc708cb10af0f78682c98032515dfd963dcfd71da5b5;integration_log_sha256=f75b801a3f420521b3818ddbca18bc27ddf53a8cf531eaa82b3a0c4f493897a2"
+    ,"phase5l_vm_final": "PASS:snapshot=on;overlay_sha256=dd2e0341fc9bb0a17dfc5ea0915c0fc49d74dbe900b6c62c2ad696f42a28506d;no_test_processes;no_active_rice;managed_files=0;no_pending_transaction;host_unchanged"
+    ,"phase5l_gate_c": "PARTIAL"
+    ,"phase5n_equivalence": "PARTIAL:common Bubblewrap boundary, namespaces, descriptor protocol and limits observed; diagnostic executable/private bind remain additional behavior; diagnostic-loader-equivalence-report.md"
+    ,"phase5n_isolation": "PARTIAL:private read/network/session bus/unrelated FD probes passed; namespace-local write contained; exact ordinary-loader equivalence not proven; diagnostic-loader-isolation-tests.json"
+    ,"phase5n_two_gui": "BLOCKED:one same-time active decoder tree per GUI established with distinct PID/window ownership, but real GUI cancellation did not produce definitive A-cancelled/B-success result;0/3 qualifying;diagnostic-loader-two-gui-tests.json"
+    ,"phase5n_resource": "PASS_WITH_SCOPE:retained 5.136s helper deadline/cleanup/no-cache/follow-up; complete GUI aggregate resource matrix remains open;diagnostic-loader-resource-report.md"
+    ,"phase5n_packaging": "PASS_ORDINARY;REJECTED_INTEGRATION_CLI_GUI_preview_accepted;hashes and source traceability in diagnostic-loader-packaging-report.md"
+    ,"phase5n_raw_evidence": "evidence/phase5n-two-gui-20261206.tar;sha256=bb048970b06df2fe1b26556d2d329c93e62155c7df78305dff98b39b16256658"
+    ,"phase5n_guest": "PASS:snapshot=on;original_QCOW2_untouched;overlay_sha256=dd2e0341fc9bb0a17dfc5ea0915c0fc49d74dbe900b6c62c2ad696f42a28506d;VM_shutdown_QMP;test_processes_cleaned"
+    ,"phase5n_gate_c": "PARTIAL"
   },
   "GATE_D_remote_distribution": {
     "status": "SKIPPED",
@@ -84,5 +510,5 @@
   },
   "mandatory_gates_passed": false,
   "release_tag_created": false,
-  "reason_no_tag": "Gates A and C remain partial; Gate B now passes. No v0.6.2 tag created."
+  "reason_no_tag": "Gate A is PASS_WITH_ACCEPTED_RESIDUAL_RISK; Gate C remains incomplete. No v0.6.2 tag created."
 }

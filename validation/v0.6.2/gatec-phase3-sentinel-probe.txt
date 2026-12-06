@@ -1,0 +1,8 @@
+RiceKit Gate C Phase 3B actual-loader sentinel probe
+Date: 2026-12-04
+Purpose: attempt direct endpoint, session-bus, private-file and inherited-FD observations on a real Glycin descendant.
+
+Attempt A: noisy PNG, helper PID 65319, loader PID 65325 observed by ps but gone before /proc/ns access; helper exited 134 with zero output and controlled allocation-failure stderr. No sentinel result counted.
+Attempt B: static WebP, helper PID 65397, loader PID 65401 observed by ps but gone before /proc/ns access; outer endpoint exit 0; loader endpoint/bus/private/FD probes were not capturable because /proc/65401 had disappeared; helper exited 0. No actual-loader sentinel result counted.
+
+Conclusion: the real loader lifetime is shorter than the current bounded polling probe. The controlled Bubblewrap profile probe is recorded separately in gatec-phase3-bwrap-controls.txt and is not presented as a substitute for this missing actual-loader evidence.

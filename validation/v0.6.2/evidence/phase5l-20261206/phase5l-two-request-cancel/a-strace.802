@@ -1,0 +1,16 @@
+1796545778.090608 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545778.097595 mmap(NULL, 134217728, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f7b54200000
+1796545778.108959 epoll_create1(EPOLL_CLOEXEC) = 3
+1796545778.110080 eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 4
+1796545778.111797 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 5
+1796545778.117919 epoll_ctl(3, EPOLL_CTL_ADD, 5, {events=EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545778.127371 epoll_ctl(3, EPOLL_CTL_ADD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545778.131399 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}) = 0
+1796545778.134948 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545778.144150 epoll_pwait(3, [{events=EPOLLIN, data=0xffffffffffffffff}], 1024, -1, NULL, 140167824699408) = 1
+1796545778.222078 read(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545778.226604 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545778.232051 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=981959867}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}) = 0
+1796545778.244928 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545778.249852 epoll_pwait(3 <unfinished ...>) = ?
+1796545778.468917 +++ killed by SIGKILL +++

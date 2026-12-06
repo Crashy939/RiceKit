@@ -1,0 +1,22 @@
+[
+  {
+    "id": "CON-01",
+    "repetition": 2,
+    "gui_a_pid": 5801,
+    "gui_a_window_address": "0x55ad088700a0",
+    "gui_a_package": "comp-c@1.0.0",
+    "gui_a_fingerprint": "58fa2da6e615f74bb007802c87117989f8d4e7cb1a79d68a90efe42fe2cad255",
+    "gui_a_checkpoint": "/tmp/con01-final-a",
+    "gui_a_result": "Committed",
+    "gui_b_pid": 5823,
+    "gui_b_window_address": "0x55ad07b66c10",
+    "gui_b_package": "comp-c@1.0.0",
+    "gui_b_result": "Rejected: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)",
+    "actual_process_overlap": true,
+    "duplicate_commits": false,
+    "stale_plan_execution": false,
+    "final_status": "Active rice comp-c; Managed files: 2; no pending recovery",
+    "qualifies": true,
+    "notes": "Both GUI processes were identified by PID and Hyprland window address. GUI B attempted its operation while GUI A held the shared lock; GUI A completed after release. GUI windows remained open after worker completion."
+  }
+]

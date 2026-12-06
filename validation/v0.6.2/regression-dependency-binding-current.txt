@@ -1,0 +1,21 @@
+RiceKit v0.6.2 — dependency-observation binding correction
+
+Source change: src/core/confirmation.rs
+Source SHA-256: 8d50cbeca92d05f2b554f7d484e1367392b6e0a1ffa06119fb6b6f609d34a472
+
+Focused workspace tests after the correction: PASS
+  183 passed, 0 failed, 0 ignored
+Formatting: PASS
+Clippy: PASS
+Ordinary release build: PASS
+Integration/debug build: PASS (isolated)
+Ordinary packaging guards: PASS
+Integration/debug packaging guards: REJECTED as required
+Source snapshot extraction and cargo check: PASS
+
+Graphical required-dependency stale attempt: NOT COUNTED.
+The isolated mock fixture was prepared, but the integration/debug GUI did not
+register on AT-SPI in the recovered session. No graphical result is claimed.
+
+Final disposable state: no active rice, zero managed files, zero pending
+transactions, recovery not required. No privileged package operation occurred.

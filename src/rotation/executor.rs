@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Rotation execution through the existing transactional core (ROT-015/016/018).
 
-use crate::core::{apply, transaction as core_tx, LibraryLock};
+use crate::core::{apply, confirmation, transaction as core_tx, LibraryLock};
 use crate::error::{Result, RiceKitError};
 use crate::library::Library;
 use crate::rotation::approval::Approvals;
@@ -27,6 +27,24 @@ pub fn eligible_candidates(
     paths: &RicekitPaths,
 ) -> Result<(RotationConfig, Vec<Candidate>, RotationState)> {
     let config = RotationConfig::load(paths)?;
+    eligible_candidates_with_config(paths, config)
+}
+
+/// Returns candidates for a user-confirmed manual rotation. Manual rotation
+/// still enforces integrity, trust, dependency and recovery checks, but it
+/// does not require the scheduler's lock-state probe to be available.
+pub fn eligible_candidates_for_manual(
+    paths: &RicekitPaths,
+) -> Result<(RotationConfig, Vec<Candidate>, RotationState)> {
+    let mut config = RotationConfig::load(paths)?;
+    config.safety.require_active_session = false;
+    eligible_candidates_with_config(paths, config)
+}
+
+fn eligible_candidates_with_config(
+    paths: &RicekitPaths,
+    config: RotationConfig,
+) -> Result<(RotationConfig, Vec<Candidate>, RotationState)> {
     let state = RotationState::load(paths)?;
     let collections = Collections::load(paths)?;
     let approvals = Approvals::load(paths)?;
@@ -64,6 +82,26 @@ pub fn run(
     spec: &str,
     scheduled: bool,
     dry_run: bool,
+) -> Result<RotationExecution> {
+    run_internal(paths, spec, scheduled, dry_run, None)
+}
+
+/// Executes a manual rotation whose GUI review supplied an exact fingerprint.
+/// The fingerprint is revalidated while the shared engine lock is held.
+pub fn run_manual_reviewed(
+    paths: &RicekitPaths,
+    spec: &str,
+    reviewed_fingerprint: &str,
+) -> Result<RotationExecution> {
+    run_internal(paths, spec, false, false, Some(reviewed_fingerprint))
+}
+
+fn run_internal(
+    paths: &RicekitPaths,
+    spec: &str,
+    scheduled: bool,
+    dry_run: bool,
+    reviewed_fingerprint: Option<&str>,
 ) -> Result<RotationExecution> {
     if process::is_root() {
         return Err(RiceKitError::Validation(
@@ -111,6 +149,9 @@ pub fn run(
     let started = std::time::Instant::now();
     let previous = RotationState::load(paths)?.current.clone();
     let _lock = LibraryLock::acquire(paths)?;
+    if let Some(reviewed_fingerprint) = reviewed_fingerprint {
+        confirmation::validate_manual_rotation(paths, spec, reviewed_fingerprint, &_lock)?;
+    }
     core_tx::ensure_no_pending(paths)?;
     rotation_tx.update(paths, RotationPhase::Applying)?;
     test_hooks::wait_at("rotation_applying");

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-02",
+    "repetition": 1,
+    "fault": "BEFORE_TRANSACTION_COMMIT",
+    "held_command": "bash /home/tester/run_gui_apply_hold.sh",
+    "competing_command": "bash /home/tester/run_gui_rollback_competitor.sh",
+    "timeout_seconds": 180
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-06",
+    "repetition": 1,
+    "hook": "lock_acquired",
+    "held_command": "bash /home/tester/run_gui_verify_hold.sh",
+    "competing_command": "su - tester -c '/tmp/ricectl remove path-import 2>&1'",
+    "timeout_seconds": 180
+  }
+]

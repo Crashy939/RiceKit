@@ -1,0 +1,10 @@
+{
+  "id": "CON-01",
+  "repetition": 3,
+  "classification": "NOT_COUNTED",
+  "marker_armed": true,
+  "reached_checkpoint": false,
+  "actual_process_overlap": false,
+  "reason": "The persistent GUI was ready and the coordinator remained armed, but the dedicated card activation did not complete through the available AT-SPI/QMP path. No operation result or competing outcome was counted.",
+  "cleanup": "Test-owned wrapper, GUI and observer processes terminated; authoritative state remained No active rice and Managed files: 0"
+}

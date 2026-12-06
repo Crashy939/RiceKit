@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "status": "PARTIAL",
+  "authenticated_archive": {
+    "implementation": "src/remote/archive.rs::open_verified_archive",
+    "boundary": "bounded disk-backed authenticated snapshot; extraction consumes the snapshot owner and descriptor",
+    "same_inode_mutation": "PASS: authenticated_snapshot_pins_same_inode_after_in_place_mutation",
+    "path_replacement": "PASS: authenticated_descriptor_pins_original_bytes_after_path_replacement",
+    "size_limit_bytes": 536870912,
+    "unauthorized_bytes_published": "PASS for the covered same-inode and path-replacement cases; extraction does not reopen the authenticated pathname",
+    "same_user_scope": "A same-user writer can still cause authentication failure or denial of service before the snapshot is complete; cryptographic collisions and privileged filesystem tampering are outside this test",
+    "regression_log": "phase5g-regression-full.txt"
+  },
+  "publication_races": {
+    "package_directory": "PASS_WITH_SCOPE: descriptor-relative rename_directory_atomic with pinned parents and RENAME_NOREPLACE",
+    "archive_file": "PASS_WITH_SCOPE: create_new_file_no_follow replaces path-based File::create at the final archive boundary",
+    "thumbnail_cache": "PASS_WITH_SCOPE: O_NOFOLLOW/O_CLOEXEC cache lock plus descriptor-relative atomic copy",
+    "finite_race_corpus": "PARTIAL: deterministic post-check parent-substitution injection was not run for every publication boundary",
+    "new_regression": "system::filesystem::tests::atomic_directory_rename_rejects_symlinked_destination_parent"
+  },
+  "regression": {
+    "workspace_tests": "228 passed, 0 failed, 0 ignored",
+    "log": "phase5g-regression-full.txt",
+    "new_tests": [
+      "remote::archive::tests::authenticated_snapshot_pins_same_inode_after_in_place_mutation",
+      "system::filesystem::tests::atomic_directory_rename_rejects_symlinked_destination_parent"
+    ]
+  },
+  "virtualized_library": {
+    "vm_overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "vm_mode": "disposable overlay; original QCOW2 untouched",
+    "gui_binary": "integration release only, with integration timing markers",
+    "ordinary_timing_instrumentation": "absent/no-op in ordinary release",
+    "authoritative_records": 1015,
+    "synthetic_records_added": 1000,
+    "library_list_records": 1015,
+    "filtered_model_records": 1015,
+    "card_bind_events": 129,
+    "first_visible_ms_from_list_start": 5617.505,
+    "list_end_ms_from_list_start": 410.852,
+    "model_update_ms_from_list_start": 824.173,
+    "integration_gui_pss_kb": 211176,
+    "screenshot": "screenshots/phase5g-library-1015.png",
+    "timing_log": "phase5g-library-timing-1000.log",
+    "interpretation": "GridView created far fewer card bindings than the 1015-record model during initial materialization. This is evidence of bounded visible-card construction, not a performance PASS; 0, 100 and 500 record post-change runs, scroll latency, preview-populated workload, cache eviction and two-GUI aggregate memory remain unmeasured."
+  },
+  "decoder_observer": {
+    "status": "BLOCKED",
+    "attempt": "bounded tool availability check in the disposable VM",
+    "available_observer_tools": ["nsenter"],
+    "unavailable_observer_tools": ["strace", "perf", "bpftrace"],
+    "trusted_loader_barrier": false,
+    "production_sandbox_modified": false,
+    "diagnostic_component_added_to_distribution": false,
+    "product_defect_demonstrated": false,
+    "decision": "retain the existing Glycin loader-equivalence, native deadline and qualifying two-GUI cancellation blockers; do not repeat short-lived polling"
+  },
+  "final_vm_state": {
+    "active_rice": "none",
+    "managed_files": 0,
+    "pending_transactions": 0,
+    "recovery_required": false,
+    "imported_records": 1015,
+    "qemu": "stopped through the owned QMP connection",
+    "real_install": false,
+    "unattended_rotation": false
+  }
+}

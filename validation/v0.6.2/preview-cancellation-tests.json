@@ -1,0 +1,78 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "tests": {
+    "CANCEL-01": "PASS: deterministic regression cancelled a slow helper and terminated its process group within the bounded test window",
+    "CANCEL-02": "PASS: QMP activated Open Overview during a live 1024x1024 decode; the final GUI remained alive, the helper tree was absent after the bounded window, no preview cache record was published, and screenshots/phase3c-navigation-cancelled.png records the page transition",
+    "CANCEL-03": "PASS: QMP exercised twelve rapid scroll cycles during a live decode; the GUI remained alive and no helper descendants remained after the bounded window; evidence is screenshots/phase3c-scroll.png",
+    "CANCEL-04": "PASS: the actual Library-to-Overview transition cancelled the obsolete preview request without a stale widget update",
+    "CANCEL-05": "PASS: lowercase QMP ctrl+q during a live decode closed the GUI; no helper, Bubblewrap or Glycin descendants remained and only .cache.lock was present",
+    "CANCEL-06": "PARTIAL: two ordinary GUI instances were present; GUI B was closed by QMP Ctrl+Q while preview descendants were sampled, GUI A remained alive and GUI B descendants disappeared; two simultaneous active decoders were not proven",
+    "CANCEL-07": "PARTIAL: single-GUI navigation, scroll and close orphan scans passed; the repeated per-instance/global cancellation matrix remains open",
+    "CANCEL-08": "PASS: updated Library and Discover GUI remained alive after valid preview completion"
+  },
+  "phase3_gui_navigation": {
+    "evidence": "gatec-phase3-gui-navigation.txt",
+    "classification": "PARTIAL",
+    "sha256": "adbefd0fd6e1cd6689e688aaae1351b9ac85551c2565bccc12399b2e4193542e"
+  },
+  "phase3c_qmp_evidence": {
+    "socket": "/home/Isaac/rk-vm/gatec-phase2-live.qmp.sock",
+    "qcodes": ["ctrl", "q"],
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a",
+    "navigation_screenshot_sha256": "b51cad2cd6ee3f9395226ee3be73d0df5a6b8f991a0794b987406be19bf7ddce",
+    "scroll_screenshot_sha256": "4c01a7d7c57ebe84c54222cec9a0ab8cb59219ad5412e6c8e76eed5e652fb7f3",
+    "evidence": "preview-phase3c-cancellation.json"
+  },
+  "phase5b_two_gui_observation": {
+    "status": "PARTIAL",
+    "ordinary_gui_a_pid": 1507,
+    "ordinary_gui_b_pid": 1949,
+    "helper_pid_before_close": 1981,
+    "sandbox_descendants_before_close": [1990, 1991, 1992],
+    "close_input": "QMP virtual Ctrl+Q",
+    "gui_a_after_close": "alive",
+    "gui_b_after_close": "absent",
+    "descendants_after_close": "absent",
+    "limitation": "two independent active decoder requests were not simultaneously captured"
+  },
+  "phase5c_two_gui_observation": {
+    "status": "PARTIAL",
+    "ordinary_gui_a_pid": 2290,
+    "ordinary_gui_b_pid": 4727,
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "gui_b_helpers": "two active ricekit-preview helpers with Bubblewrap/Glycin descendants were captured under GUI B",
+    "gui_a_helpers": "two active ricekit-preview helpers were captured after the independent GUI A Refresh activation",
+    "capture_sha256": "f7582461a3e017c63e71818bf9ff85b391c96464804fbd700c294e65e2a75601",
+    "limitation": "the same capture did not prove one active decoder owned by each GUI at the same instant; per-instance close cancellation remains open",
+    "evidence": "gatec-phase5c-native-closure.json"
+  },
+  "interpretation": "Production page-change and close cancellation are verified for the executed single-GUI cases. Unit-level process-group cleanup and scroll stress are also verified. Two-GUI cancellation and complete repeated orphan-process acceptance remain open.",
+  "phase5d_diagnostic_assessment": "gatec-phase5d-diagnostic-assessment-20261205.json; no qualifying same-instant two-GUI decoder overlap was obtained",
+  "phase5l_worker_cancellation": {
+    "status": "PASS_WITH_SCOPE",
+    "evidence": "gatec-phase5l-diagnostic-validation-20261206.json",
+    "result_a": "Cancelled",
+    "result_b": "successful preview",
+    "overlap": "both diagnostic Bubblewrap/loader trees observed concurrently",
+    "orphan_scan": "none",
+    "cache": "only successful request entry remained"
+  },
+  "phase5l_two_gui_cancellation": {
+    "status": "BLOCKED",
+    "reason": "two GUI windows visible but AT-SPI registration and reliable per-window input targeting were unavailable",
+    "counted_as_pass": false
+  },
+  "phase5n_two_gui_cancellation": {
+    "status": "BLOCKED",
+    "evidence": "diagnostic-loader-two-gui-tests.json",
+    "qualifying_repetitions": 0,
+    "required_repetitions": 3,
+    "simultaneous_activity": "PASS for one observation: distinct parent GUI PIDs owned one active diagnostic tree each",
+    "per_gui_targeting": "PASS: AT-SPI application PID and Hyprland window addresses were distinct",
+    "cancellation": "BLOCKED: Open Overview did not produce a definitive cancellation outcome while both trees were active; two Application Not Responding dialogs appeared",
+    "orphan_scan": "NOT_QUALIFYING",
+    "counted_as_pass": false,
+    "raw_archive_sha256": "bb048970b06df2fe1b26556d2d329c93e62155c7df78305dff98b39b16256658"
+  }
+}

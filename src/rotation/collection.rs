@@ -77,6 +77,28 @@ impl Collections {
         Ok(())
     }
 
+    pub fn rename(&mut self, old: &str, new: &str) -> Result<()> {
+        if !crate::manifest::validator::validate_id_pattern(new) {
+            return Err(RiceKitError::Validation(format!(
+                "invalid collection name: {new}"
+            )));
+        }
+        if old == new {
+            return Ok(());
+        }
+        if self.collections.contains_key(new) {
+            return Err(RiceKitError::Validation(format!(
+                "collection already exists: {new}"
+            )));
+        }
+        let entries = self
+            .collections
+            .remove(old)
+            .ok_or_else(|| RiceKitError::Validation(format!("collection not found: {old}")))?;
+        self.collections.insert(new.to_string(), entries);
+        Ok(())
+    }
+
     pub fn add(&mut self, name: &str, entry: CollectionEntry) -> Result<()> {
         let entries = self
             .collections
@@ -202,7 +224,11 @@ mod tests {
             .is_err());
         collections.reorder("daily", "c", "1.0.0", 0).unwrap();
         assert_eq!(collections.collections["daily"][0].id, "c");
-        collections.delete("daily").unwrap();
+        collections.rename("daily", "weekly").unwrap();
+        assert!(collections.collections.contains_key("weekly"));
+        assert!(!collections.collections.contains_key("daily"));
+        assert!(collections.delete("daily").is_err());
+        collections.delete("weekly").unwrap();
         assert!(collections.collections.is_empty());
     }
 }

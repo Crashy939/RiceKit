@@ -1,0 +1,18 @@
+{
+  "scenario": "Standalone GUI local import",
+  "binary": "/home/tester/ricekit-validation/bin/ordinary/ricekit",
+  "fixture": "/tmp/gatea-con05-r1",
+  "cli_validation": "PASS: manifest, paths and adapters validated",
+  "gui_page": "Library",
+  "activation": "Import from path activated through the production control",
+  "input_transfer": "NOT VERIFIED: AT-SPI exposes the search box as entry; the visible Rice directory path control is exposed as text and remained empty",
+  "observed_result": "Invalid path / A path is required",
+  "worker_dispatch": "NOT REACHED",
+  "library_lock": "NOT REACHED",
+  "transaction": "No new import transaction",
+  "library_registration": "No new package entry",
+  "integrity": "Not applicable because import did not start",
+  "classification": "NOT_COUNTED",
+  "conclusion": "GUI accessibility/input-transfer limitation isolated before worker execution; no production engine defect demonstrated",
+  "cleanup": "Ordinary GUI terminated; authoritative state unchanged"
+}

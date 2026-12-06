@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-04",
+    "repetition": 1,
+    "fault": "BEFORE_TRANSACTION_COMMIT",
+    "held_command": "bash /home/tester/run_gui_apply_hold.sh",
+    "competing_command": "su - tester -c '/tmp/ricectl rollback 2>&1'",
+    "timeout_seconds": 180
+  }
+]

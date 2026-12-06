@@ -1,0 +1,153 @@
+1796545777.349759 execve("/home/tester/ricekit-validation/bin/integration/ricekit-phase5l-preview-driver", ["/home/tester/ricekit-validation/bin/integration/ricekit-phase5l-preview-driver", "cancel", "/home/tester/ricekit-validation/fixtures/diagnostic-hold.png"], ["SHELL=/bin/bash", "PWD=/home/tester", "LOGNAME=tester", "XDG_SESSION_TYPE=tty", "MOTD_SHOWN=pam", "HOME=/home/tester", "SSH_CONNECTION=10.0.2.2 51668 10.0.2.15 22", "XDG_CACHE_HOME=/home/tester/ricekit-validation/cache-phase5l-two", "XDG_SESSION_CLASS=user", "USER=tester", "SHLVL=0", "XDG_SESSION_ID=20", "XDG_RUNTIME_DIR=/run/user/1000", "SSH_CLIENT=10.0.2.2 51668 22", "RICEKIT_DIAGNOSTIC_GLYCIN_DATA_DIR=/home/tester/ricekit-validation/diagnostic-data", "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin", "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus", "MAIL=/var/spool/mail/tester", "_=/usr/bin/timeout"]) = 0
+1796545777.356454 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796545096 /* 2026-12-06T08:18:16.359857963+0000 */, st_atime_nsec=359857963, st_mtime=1796545095 /* 2026-12-06T08:18:15.811857923+0000 */, st_mtime_nsec=811857923, st_ctime=1796545095 /* 2026-12-06T08:18:15.833857925+0000 */, st_ctime_nsec=833857925}, 0) = 0
+1796545777.358083 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1796545777.358955 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796545096 /* 2026-12-06T08:18:16.359857963+0000 */, st_atime_nsec=359857963, st_mtime=1796545095 /* 2026-12-06T08:18:15.811857923+0000 */, st_mtime_nsec=811857923, st_ctime=1796545095 /* 2026-12-06T08:18:15.833857925+0000 */, st_ctime_nsec=833857925}) = 0
+1796545777.359835 mmap(NULL, 73759, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f4789c65000
+1796545777.360791 close(3)              = 0
+1796545777.362144 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796545096 /* 2026-12-06T08:18:16.359857963+0000 */, st_atime_nsec=359857963, st_mtime=1796545095 /* 2026-12-06T08:18:15.811857923+0000 */, st_mtime_nsec=811857923, st_ctime=1796545095 /* 2026-12-06T08:18:15.833857925+0000 */, st_ctime_nsec=833857925}, 0) = 0
+1796545777.363261 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4789c63000
+1796545777.364048 openat(AT_FDCWD, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796545777.364961 read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\260\301\2\0\0\0\0\0\0\0\0\0@\08\0\f\0@\0\35\0\34\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0 9\0\0\0\0\0\0 9\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0U/\2\0\0\0\0\0U/\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0p\2\0\0\0\0\0\0p\2\0\0\0\0\0\0p\2\0\0\0\0\0\200>\0\0\0\0\0\0\200>\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\6\0\0\0\270\273\2\0\0\0\0\0\270\273\2\0\0\0\0\0"..., 1024) = 1024
+1796545777.365816 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=1183538, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=360, st_size=182512, st_atime=1796528257 /* 2026-12-06T03:37:37.039932350+0000 */, st_atime_nsec=39932350, st_mtime=1786392286 /* 2026-08-10T20:04:46+0000 */, st_mtime_nsec=0, st_ctime=1795999266 /* 2026-11-30T00:41:06.533304090+0000 */, st_ctime_nsec=533304090}) = 0
+1796545777.366853 mmap(NULL, 180712, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f4789c36000
+1796545777.367664 mmap(0x7f4789c3a000, 143360, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x4000) = 0x7f4789c3a000
+1796545777.368401 mmap(0x7f4789c5d000, 16384, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x27000) = 0x7f4789c5d000
+1796545777.369326 mmap(0x7f4789c61000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x2b000) = 0x7f4789c61000
+1796545777.370895 close(3)              = 0
+1796545777.371594 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796545096 /* 2026-12-06T08:18:16.359857963+0000 */, st_atime_nsec=359857963, st_mtime=1796545095 /* 2026-12-06T08:18:15.811857923+0000 */, st_mtime_nsec=811857923, st_ctime=1796545095 /* 2026-12-06T08:18:15.833857925+0000 */, st_ctime_nsec=833857925}, 0) = 0
+1796545777.372722 openat(AT_FDCWD, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796545777.373637 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\300y\2\0\0\0\0\0@\0\0\0\0\0\0\0\240\274!\0\0\0\0\0\0\0\0\0@\08\0\20\0@\0@\0?\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\200\3\0\0\0\0\0\0\200\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\340K\34\0\0\0\0\0\340K\34\0\0\0\0\0\340K\34\0\0\0\0\0\36\0\0\0\0\0\0\0\36\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\2408\2\0\0\0\0\0\2408\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0@\2\0\0\0\0\0\0@\2\0\0\0\0\0"..., 1024) = 1024
+1796545777.374160 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=1182725, st_mode=S_IFREG|0755, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=4328, st_size=2215072, st_atime=1796528257 /* 2026-12-06T03:37:37.043932350+0000 */, st_atime_nsec=43932350, st_mtime=1794771704 /* 2026-11-15T19:41:44+0000 */, st_mtime_nsec=0, st_ctime=1795999264 /* 2026-11-30T00:41:04.243185546+0000 */, st_ctime_nsec=243185546}) = 0
+1796545777.375443 mmap(NULL, 2239312, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f4789a00000
+1796545777.376351 mmap(0x7f4789a24000, 1552384, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x24000) = 0x7f4789a24000
+1796545777.377339 mmap(0x7f4789b9f000, 483328, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x19f000) = 0x7f4789b9f000
+1796545777.378334 mmap(0x7f4789c15000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x214000) = 0x7f4789c15000
+1796545777.379512 mmap(0x7f4789c1b000, 31568, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f4789c1b000
+1796545777.380662 close(3)              = 0
+1796545777.381733 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4789c33000
+1796545777.386773 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796545777.388617 poll([{fd=0, events=0}, {fd=1, events=0}, {fd=2, events=0}], 3, 0) = 0 (Timeout)
+1796545777.389578 rt_sigaction(SIGPIPE, {sa_handler=SIG_IGN, sa_mask=[PIPE], sa_flags=SA_RESTORER|SA_RESTART, sa_restorer=0x7f4789a3e6f0}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1796545777.391483 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+1796545777.392824 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796545777.393733 fstat(3, {st_dev=makedev(0, 0x18), st_ino=10721, st_mode=S_IFREG|0444, st_nlink=1, st_uid=1000, st_gid=1000, st_blksize=1024, st_blocks=0, st_size=0, st_atime=1796545777 /* 2026-12-06T08:29:37.390907072+0000 */, st_atime_nsec=390907072, st_mtime=1796545777 /* 2026-12-06T08:29:37.390907072+0000 */, st_mtime_nsec=390907072, st_ctime=1796545777 /* 2026-12-06T08:29:37.390907072+0000 */, st_ctime_nsec=390907072}) = 0
+1796545777.394837 read(3, "560f29cb7000-560f29ccf000 r--p 00000000 fe:01 1469980                    /home/tester/ricekit-validation/bin/integration/ricekit-phase5l-preview-driver\n560f29ccf000-560f29d34000 r-xp 00017000 fe:01 1469980                    /home/tester/ricekit-validation"..., 1024) = 1024
+1796545777.395975 read(3, "             /usr/lib/libc.so.6\n7f4789c19000-7f4789c1b000 rw-p 00218000 fe:01 1182725                    /usr/lib/libc.so.6\n7f4789c1b000-7f4789c23000 rw-p 00000000 00:00 0 \n7f4789c33000-7f4789c36000 rw-p 00000000 00:00 0 \n7f4789c36000-7f4789c3a000 r--p 000"..., 1024) = 1024
+1796545777.397736 read(3, "789c80000 r-xp 00000000 00:00 0                          [vdso]\n7f4789c80000-7f4789c81000 r--p 00000000 fe:01 1182716                    /usr/lib/ld-linux-x86-64.so.2\n7f4789c81000-7f4789cae000 r-xp 00001000 fe:01 1182716                    /usr/lib/ld-linu"..., 1024) = 793
+1796545777.399845 lseek(3, 0, SEEK_CUR) = 2841
+1796545777.401049 lseek(3, 2757, SEEK_SET) = 2757
+1796545777.402388 close(3)              = 0
+1796545777.404090 rt_sigaction(SIGSEGV, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1796545777.405372 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1796545777.406421 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f4789c30000
+1796545777.408027 sigaltstack({ss_sp=0x7f4789c31000, ss_flags=0, ss_size=8192}, NULL) = 0
+1796545777.409010 rt_sigaction(SIGSEGV, {sa_handler=0x560f29d2cf80, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_SIGINFO, sa_restorer=0x7f4789a3e6f0}, NULL, 8) = 0
+1796545777.409730 rt_sigaction(SIGBUS, NULL, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+1796545777.410148 rt_sigaction(SIGBUS, {sa_handler=0x560f29d2cf80, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_SIGINFO, sa_restorer=0x7f4789a3e6f0}, NULL, 8) = 0
+1796545777.411526 rt_sigaction(SIGRT_1, {sa_handler=0x7f4789a95620, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_RESTART|SA_SIGINFO, sa_restorer=0x7f4789a3e6f0}, NULL, 8) = 0
+1796545777.412548 rt_sigprocmask(SIG_UNBLOCK, [RTMIN RT_1], NULL, 8) = 0
+1796545777.413832 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f47897ff000
+1796545777.415618 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545777.416596 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f47899ffce8, parent_tid=0x7f47899ff990, exit_signal=0, stack=0x7f47897ff000, stack_size=0x1fff00, tls=0x7f47899ff6c0} => {parent_tid=[790]}, 88) = 790
+1796545777.419949 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545777.421541 statx(AT_FDCWD, "/home/tester/ricekit-validation/fixtures/diagnostic-hold.png", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0644, stx_ino=1469987, stx_size=96, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545712, tv_nsec=876902420} /* 2026-12-06T08:28:32.876902420+0000 */, stx_btime={tv_sec=1796545712, tv_nsec=807902415} /* 2026-12-06T08:28:32.807902415+0000 */, stx_ctime={tv_sec=1796545712, tv_nsec=821902416} /* 2026-12-06T08:28:32.821902416+0000 */, stx_mtime={tv_sec=1796545712, tv_nsec=821902416} /* 2026-12-06T08:28:32.821902416+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.424383 statx(AT_FDCWD, "/home/tester/ricekit-validation/fixtures/diagnostic-hold.png", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0644, stx_ino=1469987, stx_size=96, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545712, tv_nsec=876902420} /* 2026-12-06T08:28:32.876902420+0000 */, stx_btime={tv_sec=1796545712, tv_nsec=807902415} /* 2026-12-06T08:28:32.807902415+0000 */, stx_ctime={tv_sec=1796545712, tv_nsec=821902416} /* 2026-12-06T08:28:32.821902416+0000 */, stx_mtime={tv_sec=1796545712, tv_nsec=821902416} /* 2026-12-06T08:28:32.821902416+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.426589 openat(AT_FDCWD, "/home/tester/ricekit-validation/fixtures/diagnostic-hold.png", O_RDONLY|O_NOFOLLOW|O_CLOEXEC) = 3
+1796545777.428566 read(3, "\211PNG\r\n\32\n\0\0\0\rIHDR\0\0\0\1\0\0\0\1\10\4\0\0\0\265\34\f\2\0\0\0\vIDATx\332cd\370\17\0\1\5\1\1'\30\343f\0\0\0\0IEND\256B`\202RICEKIT-DIAG:HOLD-20261206\\n", 96) = 96
+1796545777.430360 read(3, "", 32)       = 0
+1796545777.431526 close(3)              = 0
+1796545777.432837 statx(AT_FDCWD, "/home/tester/ricekit-validation/cache-phase5l-two/ricekit/previews/5a800443453f1026aa1ccd0674b1345f971ed418725a775d9e17e88ea50ffd31-640x640-preview-policy-v1-fail-closed.thumb", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7ffc72e56bb0) = -1 ENOENT (No such file or directory)
+1796545777.434426 statx(AT_FDCWD, "/home/tester/ricekit-validation/cache-phase5l-two/ricekit/previews/5a800443453f1026aa1ccd0674b1345f971ed418725a775d9e17e88ea50ffd31-640x640-preview-policy-v1-fail-closed.thumb", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7ffc72e56bb0) = -1 ENOENT (No such file or directory)
+1796545777.436081 statx(AT_FDCWD, "/home/tester/ricekit-validation/bin/integration/ricekit-preview", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0755, stx_ino=1453441, stx_size=323624, stx_blocks=640, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545542, tv_nsec=124890107} /* 2026-12-06T08:25:42.124890107+0000 */, stx_btime={tv_sec=1796545379, tv_nsec=750878398} /* 2026-12-06T08:22:59.750878398+0000 */, stx_ctime={tv_sec=1796545542, tv_nsec=103890105} /* 2026-12-06T08:25:42.103890105+0000 */, stx_mtime={tv_sec=1796545541, tv_nsec=254890044} /* 2026-12-06T08:25:41.254890044+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.439383 statx(AT_FDCWD, "/home/tester/ricekit-validation/bin/integration", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=2, stx_uid=1000, stx_gid=1000, stx_mode=S_IFDIR|0755, stx_ino=1452724, stx_size=4096, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545379, tv_nsec=928878411} /* 2026-12-06T08:22:59.928878411+0000 */, stx_btime={tv_sec=1796273968, tv_nsec=921860760} /* 2026-12-03T04:59:28.921860760+0000 */, stx_ctime={tv_sec=1796545711, tv_nsec=686902334} /* 2026-12-06T08:28:31.686902334+0000 */, stx_mtime={tv_sec=1796545711, tv_nsec=686902334} /* 2026-12-06T08:28:31.686902334+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.441657 statx(AT_FDCWD, "/home/tester/ricekit-validation/bin", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=7, stx_uid=1000, stx_gid=1000, stx_mode=S_IFDIR|0755, stx_ino=1452722, stx_size=4096, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796535930, tv_nsec=527819447} /* 2026-12-06T05:45:30.527819447+0000 */, stx_btime={tv_sec=1796273968, tv_nsec=916860761} /* 2026-12-03T04:59:28.916860761+0000 */, stx_ctime={tv_sec=1796535847, tv_nsec=950822693} /* 2026-12-06T05:44:07.950822693+0000 */, stx_mtime={tv_sec=1796365307, tv_nsec=677810753} /* 2026-12-04T06:21:47.677810753+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.444104 statx(AT_FDCWD, "/home/tester/ricekit-validation", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=10, stx_uid=1000, stx_gid=1000, stx_mode=S_IFDIR|0755, stx_ino=1452714, stx_size=12288, stx_blocks=24, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796537111, tv_nsec=132773040} /* 2026-12-06T06:05:11.132773040+0000 */, stx_btime={tv_sec=1796273968, tv_nsec=907860761} /* 2026-12-03T04:59:28.907860761+0000 */, stx_ctime={tv_sec=1796545777, tv_nsec=295907065} /* 2026-12-06T08:29:37.295907065+0000 */, stx_mtime={tv_sec=1796545777, tv_nsec=295907065} /* 2026-12-06T08:29:37.295907065+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.445581 statx(AT_FDCWD, "/home/tester", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=11, stx_uid=1000, stx_gid=1000, stx_mode=S_IFDIR|0700, stx_ino=1441794, stx_size=4096, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796536251, tv_nsec=585806827} /* 2026-12-06T05:50:51.585806827+0000 */, stx_btime={tv_sec=1795999608, tv_nsec=64922717} /* 2026-11-30T00:46:48.064922717+0000 */, stx_ctime={tv_sec=1796545463, tv_nsec=884884465} /* 2026-12-06T08:24:23.884884465+0000 */, stx_mtime={tv_sec=1796545463, tv_nsec=884884465} /* 2026-12-06T08:24:23.884884465+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.446875 statx(AT_FDCWD, "/home", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=3, stx_uid=0, stx_gid=0, stx_mode=S_IFDIR|0755, stx_ino=1441793, stx_size=4096, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1795999256, tv_nsec=0} /* 2026-11-30T00:40:56+0000 */, stx_btime={tv_sec=1795999256, tv_nsec=367579032} /* 2026-11-30T00:40:56.367579032+0000 */, stx_ctime={tv_sec=1795999608, tv_nsec=64922717} /* 2026-11-30T00:46:48.064922717+0000 */, stx_mtime={tv_sec=1795999608, tv_nsec=64922717} /* 2026-11-30T00:46:48.064922717+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.447890 statx(AT_FDCWD, "/", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_nlink=17, stx_uid=0, stx_gid=0, stx_mode=S_IFDIR|0555, stx_ino=2, stx_size=4096, stx_blocks=8, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796534257, tv_nsec=457656957} /* 2026-12-06T05:17:37.457656957+0000 */, stx_btime={tv_sec=1795998697, tv_nsec=0} /* 2026-11-30T00:31:37+0000 */, stx_ctime={tv_sec=1795999596, tv_nsec=829792885} /* 2026-11-30T00:46:36.829792885+0000 */, stx_mtime={tv_sec=1795999596, tv_nsec=829792885} /* 2026-11-30T00:46:36.829792885+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545777.449080 pipe2([3, 4], O_CLOEXEC) = 0
+1796545777.450102 pipe2([5, 6], O_CLOEXEC) = 0
+1796545777.451046 openat(AT_FDCWD, "/dev/null", O_WRONLY|O_CLOEXEC) = 7
+1796545777.452768 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545777.453719 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f4789c33a90) = 791
+1796545777.457629 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545777.459368 close(9)              = 0
+1796545777.470009 close(8)              = 0
+1796545777.472726 close(3)              = 0
+1796545777.474234 close(6)              = 0
+1796545777.475873 close(7)              = 0
+1796545777.477895 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f47895fe000
+1796545777.483084 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545777.485045 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f47897fece8, parent_tid=0x7f47897fe990, exit_signal=0, stack=0x7f47895fe000, stack_size=0x1fff00, tls=0x7f47897fe6c0} => {parent_tid=[792]}, 88) = 792
+1796545777.488796 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545777.489716 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f47893fd000
+1796545777.492601 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545777.494751 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f47895fdce8, parent_tid=0x7f47895fd990, exit_signal=0, stack=0x7f47893fd000, stack_size=0x1fff00, tls=0x7f47895fd6c0} => {parent_tid=[793]}, 88) = 793
+1796545777.498346 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545777.499810 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.512690 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.525527 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.538040 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.551666 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.565740 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.578414 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.592700 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.607086 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.620464 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.632985 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.647919 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.661095 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.673478 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.693830 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.706637 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.722547 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.736857 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.751158 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.766446 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.782438 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.794596 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.808616 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.822712 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.837075 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.851425 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.865048 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.880860 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.895049 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.909525 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.923335 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.940120 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.955896 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.970520 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545777.985145 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.001169 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.016534 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.032574 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.046784 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.060619 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.074962 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.093682 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.109818 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.124831 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.143551 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.158686 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.175486 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.194932 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.214036 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.235545 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.256699 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.275161 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.295876 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.314972 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.335418 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.353697 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.373348 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.390380 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.410495 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.425547 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.441522 wait4(791, 0x7ffc72e56c40, WNOHANG, NULL) = 0
+1796545778.460462 kill(-791, SIGKILL)   = 0
+1796545778.467028 kill(791, SIGKILL)    = 0
+1796545778.474824 wait4(791, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGKILL}], 0, NULL) = 791
+1796545778.485871 write(1, "mode=cancel elapsed_ms=1062 result=Err(Cancelled)\n", 50) = 50
+1796545778.490954 exit_group(0)         = ?
+1796545778.501455 +++ exited with 0 +++

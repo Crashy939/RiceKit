@@ -1,0 +1,162 @@
+=== remote_security ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.03s
+     Running tests/remote_security.rs (target/debug/build/ricekit/a91d0628832aec33/out/remote_security-a91d0628832aec33)
+
+running 11 tests
+test rejects_path_traversal ... ok
+test rejects_non_empty_staging_directory ... ok
+test rejects_excessive_directory_depth ... ok
+test extracts_safe_archive ... ok
+test rejects_pax_path_escape ... ok
+test rejects_duplicate_and_conflicting_destinations ... ok
+test rejects_symlinked_archive_path ... ok
+test rejects_special_permission_bits ... ok
+test rejects_truncated_archive_and_over_limit_compressed_stream ... ok
+test rejects_links_and_special_files ... ok
+test rejects_archive_entry_count_without_large_files ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.49s
+
+=== library_test ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/library_test.rs (target/debug/build/ricekit/1399bcce5f9c33b3/out/library_test-1399bcce5f9c33b3)
+
+running 6 tests
+test remove_protects_the_active_rice ... ok
+test json_output_is_valid ... ok
+test integrity_detects_tampering_and_blocks_apply ... ok
+test export_rejects_tampered_symlink_without_copying_outside_content ... ok
+test import_is_idempotent_and_detects_conflicts ... ok
+test versions_and_favorites_work ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+=== phase4_filesystem ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running tests/phase4_filesystem.rs (target/debug/build/ricekit/6cfe6e44719eb488/out/phase4_filesystem-6cfe6e44719eb488)
+
+running 1 test
+test source_replacement_after_validation_stays_contained_and_registry_matches ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+=== phase4_execution_boundary ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.32s
+     Running tests/phase4_execution_boundary.rs (target/debug/build/ricekit/887ff28586a88ede/out/phase4_execution_boundary-887ff28586a88ede)
+
+running 1 test
+test local_import_info_and_verify_do_not_execute_configuration_sentinels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+=== verify_security ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests/verify_security.rs (target/debug/build/ricekit/578bbab8a64d2936/out/verify_security-578bbab8a64d2936)
+
+running 4 tests
+test symlink_swapped_after_validation_is_rejected ... ok
+test directory_swapped_after_validation_is_rejected ... ok
+test special_files_and_read_only_targets_are_handled ... ok
+test traversal_absolute_and_symlinks_are_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+=== cache concurrency ===
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.89s
+     Running unittests src/lib.rs (target/debug/build/ricekit/39e770af35a92496/out/ricekit-39e770af35a92496)
+
+running 1 test
+test content::tests::concurrent_thumbnail_publication_keeps_complete_records ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/ricekit/558c8bcc7152e5cd/out/ricectl-558c8bcc7152e5cd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/backup_test.rs (target/debug/build/ricekit/2adec487ab0f8ef4/out/backup_test-2adec487ab0f8ef4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/library_test.rs (target/debug/build/ricekit/1399bcce5f9c33b3/out/library_test-1399bcce5f9c33b3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/manifest_test.rs (target/debug/build/ricekit/7dd9ec80451aa09b/out/manifest_test-7dd9ec80451aa09b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+     Running tests/phase4_execution_boundary.rs (target/debug/build/ricekit/887ff28586a88ede/out/phase4_execution_boundary-887ff28586a88ede)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/phase4_filesystem.rs (target/debug/build/ricekit/6cfe6e44719eb488/out/phase4_filesystem-6cfe6e44719eb488)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/remote_security.rs (target/debug/build/ricekit/a91d0628832aec33/out/remote_security-a91d0628832aec33)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/rollback_test.rs (target/debug/build/ricekit/65081a0ac226b229/out/rollback_test-65081a0ac226b229)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/rotation_simulation.rs (target/debug/build/ricekit/5b594962ca0466f5/out/rotation_simulation-5b594962ca0466f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/v011_regression.rs (target/debug/build/ricekit/8fc12ea6b4a8678c/out/v011_regression-8fc12ea6b4a8678c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+     Running tests/verify_components.rs (target/debug/build/ricekit/c05afeae750341fc/out/verify_components-c05afeae750341fc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/verify_interruptions.rs (target/debug/build/ricekit/14bc3ce514b35109/out/verify_interruptions-14bc3ce514b35109)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/verify_migration.rs (target/debug/build/ricekit/347053256e6e67a6/out/verify_migration-347053256e6e67a6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/verify_security.rs (target/debug/build/ricekit/578bbab8a64d2936/out/verify_security-578bbab8a64d2936)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+

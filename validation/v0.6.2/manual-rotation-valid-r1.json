@@ -1,0 +1,14 @@
+{
+  "scenario": "fresh_valid_manual_rotation",
+  "result": "PASS",
+  "binary": "/home/tester/ricekit-validation/bin/ordinary/ricekit",
+  "binary_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "collection": "gatea-manual-valid",
+  "package": "comp-c@1.0.0",
+  "review": "actual graphical Review manual rotation and Confirm controls",
+  "visible_result": "Manual rotation completed: comp-c@1.0.0",
+  "authoritative_state": "comp-c active; 2 managed files; no pending transaction reported",
+  "rotation_state": "manual operation completed while unattended rotation remained disabled",
+  "integrity": "package was already locally verified; no privileged dependency operation occurred",
+  "evidence_note": "The earlier stale rejection remains separate evidence and did not advance this collection."
+}

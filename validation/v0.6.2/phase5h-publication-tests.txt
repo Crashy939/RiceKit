@@ -1,0 +1,10 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.55s
+     Running tests/phase5_publication.rs (target/debug/build/ricekit/f38c57e547b4931a/out/phase5_publication-f38c57e547b4931a)
+
+running 2 tests
+test archive_file_publication_failure_leaves_no_partial_archive_and_retries ... ok
+test package_publication_failure_preserves_existing_version_and_retries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "CON-10",
+    "repetition": 2,
+    "operation": "GUI review vs external configuration modification",
+    "reviewed_plan": "rice-legacy@1.0.0",
+    "reviewed_fingerprint": "07ad610f23413b8cbc1bb2a0376b273d1896a7621b32744443b140175fdf7023",
+    "external_change": "/home/tester/.config/hypr/hyprland.lua appended with CON-10 modification r2",
+    "result": "STALE_PLAN_REJECTED",
+    "unauthorized_transaction": false,
+    "final_status": "No active rice; Managed files: 0",
+    "qualifies": true,
+    "notes": "The changed destination remained modified through locked revalidation. The previous attempt with the pre-correction GUI binary is retained separately and excluded."
+  },
+  {
+    "id": "CON-10",
+    "repetition": 3,
+    "operation": "GUI review vs external configuration modification",
+    "reviewed_plan": "rice-legacy@1.0.0",
+    "reviewed_fingerprint": "07ad610f23413b8cbc1bb2a0376b273d1896a7621b32744443b140175fdf7023",
+    "external_change": "/home/tester/.config/hypr/hyprland.lua appended with CON-10 modification r3",
+    "result": "STALE_PLAN_REJECTED",
+    "unauthorized_transaction": false,
+    "final_status": "No active rice; Managed files: 0",
+    "qualifies": true,
+    "notes": "The changed destination remained modified through locked revalidation and the result page reported Application plan expired."
+  }
+]

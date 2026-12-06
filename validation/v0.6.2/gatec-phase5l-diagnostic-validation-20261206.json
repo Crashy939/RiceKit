@@ -1,0 +1,142 @@
+{
+  "phase": "Gate C Phase 5L deterministic diagnostic validation",
+  "date": "2026-12-06",
+  "decision": "PARTIAL",
+  "option": "A",
+  "scope": "private integration-only Glycin loader configuration in the snapshot-protected disposable VM",
+  "vm": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "snapshot": true,
+    "ssh_port": 2233,
+    "qemu_pid": 290909,
+    "original_overlay_sha256_before_launch": "dd2e0341fc9bb0a17dfc5ea0915c0fc49d74dbe900b6c62c2ad696f42a28506d",
+    "guest_strace": "7.3-1",
+    "host_modified": false,
+    "original_qcow2_modified": false
+  },
+  "final_vm_state": {
+    "qemu_process": "stopped before the final QMP powerdown request; no test-owned guest process remained",
+    "overlay_sha256": "dd2e0341fc9bb0a17dfc5ea0915c0fc49d74dbe900b6c62c2ad696f42a28506d",
+    "active_rice": false,
+    "managed_files": 0,
+    "pending_transactions": 0,
+    "recovery_required": false,
+    "host_modified": false
+  },
+  "source": {
+    "head": "1de6e8a8210ed629e5b8a6109731fc1167a83b77",
+    "tracked_diff_sha256": "13bcd17eac0e23c4e66b4f652904cd30428c79dbfb81c609cf58882b59f30028",
+    "source_snapshot": "gate-c-phase5l-source-snapshot-20261206.tar",
+    "source_snapshot_sha256": "35b0b0ad2f643fe3872d6e5759e1c0e1ff1a6ac39cb3d053e460bc9b2be7360e",
+    "source_snapshot_entries": 230,
+    "source_snapshot_excludes": ["target", "validation evidence", "VM images", "private keys", "binaries"],
+    "diagnostic_loader_source_archive": "evidence/phase5l-20261206/gatec-phase5l-diagnostic-loader-src.tar",
+    "diagnostic_loader_source_archive_sha256": "131d95d95918e1569818b25b1533bb260d63d63330eab83280ccda2df4c060dc",
+    "integration_driver_sha256": "1ff9632d1b576b5067ab144c666cc7773ed48adb3b030fda968655ef62ed0de6"
+  },
+  "builds": {
+    "ordinary": {
+      "features": "default",
+      "target": "target/release",
+      "ricectl_sha256": "1aeadb0eb605838659b9ad02141681bd6954e940186ecaf564e184b7d7f27176",
+      "ricekit_sha256": "aaeb66ddf1c00865a7cda37e8c468af00454d6c78c0a735d86de954cc51b0290",
+      "ricekit_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    },
+    "integration": {
+      "features": "integration-test",
+      "target": "target/phase5l-integration/release",
+      "ricectl_sha256": "dab0e50127d947ca45af2f38065ff423975a67282cc324003cc59fee459fab63",
+      "ricekit_sha256": "6013906d8be7a22c368263b74c6e69e269a8504bfc0152e2dd51a173c4d9b54d",
+      "ricekit_preview_sha256": "f8056864e08295956f2ec7209f1e7ccfbf1f34afbba23c6596e38895996bd470",
+      "phase5l_driver_sha256": "eea20cd9ada9610c441a803f6e8fe9ec1cc141f0d40e0ddca0e301487a6642dd",
+      "distribution": "forbidden;packaging guard rejects CLI and GUI"
+    }
+  },
+  "regression": {
+    "cargo_test_all_features_serial": "232 passed, 0 failed, 0 ignored",
+    "cargo_test_all_features_serial_log_sha256": "f50caea3d51508747a4bf2dddb8f5ea6dac7a77ef612f78dc3321aaac3cb38ca",
+    "cargo_test_default_serial": "232 passed, 0 failed, 0 ignored",
+    "cargo_test_default_serial_log_sha256": "5ca9a25f9c1026c297f65eab4cdea86bfb2ec4f087fe9b030affa188623aeb1e",
+    "parallel_attempt": "FAILED_ENVIRONMENTALLY: two 1-GiB boundary tests concurrently exhausted /tmp tmpfs and returned QuotaExceeded; retained in phase5l-regression-full.txt",
+    "cargo_check": "PASS",
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "ordinary_release_build": "PASS",
+    "ordinary_packaging": "PASS",
+    "integration_packaging": "REJECTED_CLI_GUI;preview_accepted"
+  },
+  "artifacts": {
+    "diagnostic_loader_guest_sha256": "ff00727a02aa75b8cbf1e72df6f0ffd89ddb30524c876671f89d5bdc4e3ed5c2",
+    "diagnostic_png_sha256": "6e8710324091fef8415a2595656b2555eb42ce67adb69985e5e05b9ea2c3ac38",
+    "diagnostic_png_config_sha256": "aafd4721467ba60d38c481a2440c19f1aaad64786f4149ee78764f5ca9b30a78",
+    "diagnostic_webp_config_sha256": "5a86546554cb0557db0370463628e0439c75326f7b9b02921c8e35e3144607be",
+    "raw_guest_archive": "evidence/phase5l-20261206/phase5l-evidence-20261206.tar",
+    "raw_guest_archive_sha256": "7ebe6ff976aed9bfa66edf77212c9b245b00826d55f3cc7616e4a193496fc737",
+    "local_evidence_archive": "evidence/phase5l-evidence-20261206.tar",
+    "local_evidence_archive_sha256": "087f13ddbb3b6ae65becf1ce75552d8e13a0a0cbe435c1cf0bf6d306c8d2124a"
+  },
+  "configuration_feasibility": {
+    "status": "PASS_WITH_SCOPE",
+    "mechanism": "private GLYCIN_DATA_DIR/glycin-loaders/2+/conf.d entry selected the diagnostic Exec for image/png and image/webp",
+    "protocol": "glycin-core external loader D-Bus protocol over the descriptor supplied as dbus-fd",
+    "ordinary_release_selection": "unavailable; selector and environment hook are integration-test-only",
+    "system_loader_replaced": false
+  },
+  "ordinary_control": {
+    "status": "PASS",
+    "binary": "ordinary ricekit-preview",
+    "loader": "/usr/lib/glycin-loaders/2+/glycin-image-rs",
+    "diagnostic_markers": false,
+    "output_protocol": "RKP1",
+    "output_sha256": "73467cc8c83dc623bcd6e309571634b3aa6974ba7dcbfd932cd9305c0c982297",
+    "evidence": "evidence/phase5l-20261206/phase5l-ordinary-control-r2"
+  },
+  "isolation": {
+    "status": "PARTIAL",
+    "common_production_boundary": "same Glycin/Bubblewrap launch boundary, unshare-all, parent-death, /usr read-only bind, /dev, private /tmp-home and /tmp-run, clearenv, seccomp and descriptor protocol",
+    "diagnostic_specific_difference": "private executable bind and diagnostic GLYCIN_DATA_DIR selection; diagnostic code and marker/probe behavior differ from glycin-image-rs",
+    "private_file_read": "rejected",
+    "outside_write": "namespace-local write did not persist outside the private mount namespace; marker unexpected-created means the diagnostic loader could write its private namespace, not the host",
+    "network": "rejected:ConnectionRefused",
+    "session_bus": "rejected:NotFound",
+    "inherited_fd9": "open as required Glycin protocol descriptor",
+    "unrelated_fd42": "closed",
+    "effective_limits": "AS=268435456/268435456;CPU=6/6;FSIZE=167772160/167772160;NOFILE=64/64",
+    "equivalence_decision": "not proven: common boundary and limits match the retained production trace, but diagnostic executable/protocol behavior and private bind are additional differences"
+  },
+  "production_deadline": {
+    "status": "PASS_WITH_SCOPE",
+    "path": "integration-only production RiceKit preview helper using the private diagnostic loader",
+    "result": "Err(Timeout)",
+    "elapsed_ms": 5136,
+    "helper_cleanup": "SIGKILL and wait observed; no remaining helper, Bubblewrap or loader descendants",
+    "cache_publication": "none",
+    "follow_up": "valid FAST/HOLD preview completed successfully",
+    "limitation": "does not prove the ordinary glycin-image-rs loader has an independently controlled deadline",
+    "evidence": "evidence/phase5l-20261206/phase5l-deadline"
+  },
+  "cancellation": {
+    "worker_level": {
+      "status": "PASS_WITH_SCOPE",
+      "result_a": "Err(Cancelled)",
+      "result_b": "Ok(DecodedPreview)",
+      "active_process_trees": "both diagnostic Bubblewrap/loader trees observed concurrently before cancellation",
+      "cleanup": "no remaining process tree; only successful B cache entry remained",
+      "evidence": "evidence/phase5l-20261206/phase5l-two-request-cancel/phase5l-two-request-cancel-r6"
+    },
+    "two_gui": {
+      "status": "BLOCKED",
+      "reason": "two GUI windows were visible, but AT-SPI did not register the applications and virtual text input could not reliably target both filters; simultaneous active decoder ownership by two GUI instances was not established",
+      "evidence": "evidence/phase5l-20261206/phase5l-two-request-cancel",
+      "counted_as_gate_pass": false
+    }
+  },
+  "product_assessment": {
+    "product_defect_demonstrated": false,
+    "ordinary_binary_contains_diagnostic_selector": false,
+    "sandbox_weakened": false,
+    "additional_tools_installed": [],
+    "gate_c": "PARTIAL",
+    "gate_d": "SKIPPED / NOT_STARTED"
+  }
+}

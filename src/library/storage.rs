@@ -6,7 +6,9 @@ use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use crate::error::{Result, RiceKitError};
-use crate::system::filesystem::{safe_relative_path, RicekitPaths};
+use crate::system::filesystem::{
+    assert_no_symlink_ancestors, canonicalize_within, safe_relative_path, RicekitPaths,
+};
 
 /// `$XDG_DATA_HOME/ricekit/library`
 pub fn root(paths: &RicekitPaths) -> PathBuf {
@@ -68,12 +70,10 @@ pub fn assert_regular_file(root: &Path, path: &Path) -> Result<()> {
             path.display()
         )));
     }
-    if !path.starts_with(root) {
-        return Err(RiceKitError::security(format!(
-            "path escapes the package: {}",
-            path.display()
-        )));
-    }
+    assert_no_symlink_ancestors(path, root)?;
+    canonicalize_within(root, path).map_err(|_| {
+        RiceKitError::security(format!("path escapes the package: {}", path.display()))
+    })?;
     Ok(())
 }
 

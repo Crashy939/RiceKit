@@ -1,0 +1,1 @@
+dd2e0341fc9bb0a17dfc5ea0915c0fc49d74dbe900b6c62c2ad696f42a28506d  /home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "CON-06",
+    "repetition": 4,
+    "hook": "lock_acquired",
+    "fault": null,
+    "reached_checkpoint": true,
+    "actual_process_overlap": true,
+    "held_exit": 0,
+    "competing_exit": 0,
+    "held_output": "\n",
+    "competing_output": "error: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)\n",
+    "diagnostics": "tester      2439       1 39 06:15 ?        00:00:29 /home/tester/ricekit-validation/bin/integration-debug/ricekit\n---a11y---\n\n(process:2775): atspi-WARNING **: 06:16:58.600: Couldn't connect to accessibility bus: Failed to connect to socket /run/user/1000/at-spi/bus: No such file or directory\n\n(process:2775): atspi-ERROR **: 06:16:58.602: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\ntimeout: the monitored command dumped core\n---markers---\n-rw-r--r-- 1 tester tester 13 Dec  3 06:16 /tmp/ricekit-con-CON-06-4\n-rw-r--r-- 1 root   root    0 Dec  3 06:16 /tmp/ricekit-con-CON-06-4.release",
+    "transactions": "20261130-022100-1159-18ecb144e72976c1  import  Committed\n20261130-022101-1191-18ecb14511e61f19  import  Committed\n20261130-022101-1207-18ecb1452777d631  import  Committed\n20261130-022101-1175-18ecb144fc7b344d  import  Committed\n20261130-022125-1264-18ecb14aafbe7a23  apply  Committed\n20261130-022147-1362-18ecb14fb6f808f8  rollback  RolledBack\n20261130-040710-945-18ecb70ff439b342  apply  Committed\n20261130-041055-1763-18ecb7444c7a4004  rollback  RolledBack\n20261130-041235-1883-18ecb75bab94f9ca  apply  Committed\n20261130-041339-1883-18ecb76a9f819d68  rollback  RolledBack\n20261130-045300-4677-18ecb99039f38d65  apply  Committed\n20261130-045352-4677-18ecb99c39bc0c26  apply  Committed\n20261130-045439-4677-18ecb9a75e4be91b  apply  Committed\n20261130-045751-4677-18ecb9d3f18a0c50  apply  Committed\n20261130-045812-6744-18ecb9d8f35722b6  rollback  RolledBack\n20261130-045813-6759-18ecb9d91c5ca9c4  rollback  RolledBack\n20261130-045814-6774-18ecb9d95fe2ace8  rollback  RolledBack\n20261130-045815-6789-18ecb9d982cf7ac4  rollback  RolledBack\n20261130-045926-6863-18ecb9ea128baea1  apply  Committed\n20261130-050017-6863-18ecb9f60517261a  apply  Committed\n20261130-050106-6863-18ecba01691f5fdf  apply  Committed\n20261130-050140-6863-18ecba09587f38d3  rollback  RolledBack\n20261130-050214-6863-18ecba1139a32a7d  rollback  RolledBack\n20261130-050248-6863-18ecba190f20e257  rollback  RolledBack\n20261130-050446-6863-18ecba349c8e4024  apply  Committed\n20261130-050536-6863-18ecba404f1c1023  apply  Committed\n20261130-050625-6863-18ecba4b8acc0fc0  apply  Committed\n20261130-050658-6863-18ecba536a8a02b4  rollback  RolledBack\n20261130-050732-6863-18ecba5b3832d308  rollback  RolledBack\n20261130-050806-6863-18ecba632ee58e78  rollback  RolledBack\n20261203-050904-1593-18eda62e7b11053c  sync  Committed\n20261203-051004-1593-18eda63c4a69294d  download  Committed\n20261203-052840-923-18eda7401fd0425a  sync  Committed\n20261203-054348-2098-18eda813903a5abc  import  Aborted\n20261203-054357-2120-18eda815c4ff0627  import  Committed\n20261203-061256-2154-18eda9aa8de66469  remove  Committed\n20261203-061515-2336-18eda9cadec223ef  import  Aborted\n20261203-061524-2375-18eda9cd118ace04  import  Committed",
+    "status": "No active rice.\n\nManaged files: 0",
+    "qualifies": true
+  }
+]
+

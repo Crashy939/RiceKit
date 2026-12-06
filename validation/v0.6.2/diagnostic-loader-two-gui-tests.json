@@ -1,0 +1,47 @@
+{
+  "phase": "Gate C Phase 5N two-GUI diagnostic cancellation",
+  "date": "2026-12-06",
+  "status": "BLOCKED",
+  "qualifying_repetitions": 0,
+  "required_repetitions": 3,
+  "ordinary_or_integration": "integration-only GUI and diagnostic loader; never distributable",
+  "instances": {
+    "gui_a": {
+      "pid": 1926,
+      "window_address": "0x55945256d140",
+      "package": "tokyo-night@1.0.0",
+      "atspi_owner": "ricekit PID 1926"
+    },
+    "gui_b": {
+      "pid": 1941,
+      "window_address": "0x5594569b3190",
+      "package": "nord-frost@1.0.0",
+      "atspi_owner": "ricekit PID 1941"
+    }
+  },
+  "attempts": {
+    "r1b": "NOT_QUALIFYING: Refresh controls were activated in both windows but no helper was observed; no simultaneous decoder claim",
+    "r2": "NOT_QUALIFYING: page navigation controls were reconstructed and the reacquisition attempt did not reach Library in the bounded window; no decoder claim",
+    "r3": "NOT_QUALIFYING: native pointer path did not activate the intended page controls; no decoder claim",
+    "r4": "NOT_QUALIFYING: both GUI-owned diagnostic helper trees were observed after the short observer window, but cancellation was not attempted while active",
+    "r5": "BLOCKED: both GUI-owned preview processes and two diagnostic loader trees were active at the same timestamp; the real GUI navigation cancellation produced no successful control result and Hyprland emitted two Application Not Responding dialogs"
+  },
+  "r5_active_evidence": {
+    "marker": "QUALIFYING_ACTIVE time_ms=1796552122760 preview_a=1 preview_b=1 loaders=6",
+    "gui_a_tree": "1926 -> ricekit-preview 3225 -> Bubblewrap 3240/3248 -> diagnostic loader 3252",
+    "gui_b_tree": "1941 -> ricekit-preview 3230 -> Bubblewrap 3247/3250 -> diagnostic loader 3256",
+    "before_cancel": "evidence/phase5n-20261206/phase5n-two-gui-r5/processes-before-cancel.txt",
+    "after_cancel_0_3s": "evidence/phase5n-20261206/phase5n-two-gui-r5/processes-after-cancel-0.3s.txt",
+    "after_cancel_1_3s": "evidence/phase5n-20261206/phase5n-two-gui-r5/processes-after-cancel-1.3s.txt",
+    "cancel_log": "evidence/phase5n-20261206/phase5n-two-gui-r5/cancel-a.txt"
+  },
+  "classification": {
+    "simultaneous_activity": "ESTABLISHED for r5",
+    "per_gui_ownership": "ESTABLISHED by parent PID and distinct Hyprland window address",
+    "gui_a_cancelled": "NOT_ESTABLISHED",
+    "gui_b_survived_and_succeeded": "NOT_ESTABLISHED",
+    "orphan_free_completion": "NOT_ESTABLISHED for the required GUI cancellation workflow",
+    "counted_as_pass": false
+  },
+  "interpretation": "The previous AT-SPI registration blocker is resolved for ownership and simultaneous activity. The remaining blocker is deterministic cancellation through a real GUI navigation/close while both GUI-owned decoder trees are active. No product defect is claimed from this single blocked attempt."
+}

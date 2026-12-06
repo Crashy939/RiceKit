@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-01",
+    "repetition": 3,
+    "hook": "lock_acquired",
+    "held_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 bash /home/tester/ricekit-validation/scripts/run_gui_apply_hold.sh",
+    "competing_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_INTEGRATION_GUI_COMPETITOR=/home/tester/ricekit-validation/bin/integration-debug/ricekit-apply RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 bash /home/tester/ricekit-validation/scripts/run_gui_apply_competitor.sh",
+    "timeout_seconds": 180
+  }
+]

@@ -67,6 +67,13 @@ pub enum RiceKitError {
     #[error("operation cancelled by the user")]
     Cancelled,
 
+    #[error("application plan expired: reviewed {reviewed}, current {current}: {message}")]
+    StalePlan {
+        reviewed: String,
+        current: String,
+        message: String,
+    },
+
     #[error("another RiceKit operation is already in progress (lock file: {0})")]
     Busy(PathBuf),
 

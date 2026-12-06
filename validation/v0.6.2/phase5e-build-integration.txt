@@ -1,0 +1,11 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+   Compiling gsk4 v0.11.5
+   Compiling concurrent-queue v2.5.0
+   Compiling field-offset v0.3.6
+   Compiling gtk4-macros v0.11.5
+   Compiling gtk4-sys v0.11.5
+   Compiling event-listener-strategy v0.5.4
+   Compiling async-channel v2.5.0
+   Compiling gtk4 v0.11.5
+   Compiling ricekit-gui v0.6.1 (/home/Isaac/ricekit/crates/ricekit-gui)
+    Finished `release` profile [optimized] target(s) in 4m 11s

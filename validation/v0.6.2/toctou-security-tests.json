@@ -1,0 +1,67 @@
+{
+  "status": "PARTIAL",
+  "tests": {
+    "FS-01": "PASS: safe contained package/config paths",
+    "FS-02": "PASS_WITH_SCOPE: destination symlink substitution rejected by descriptor-relative package-copy, directory publication, export destination preflight and existing deterministic apply tests",
+    "FS-03": "PASS_WITH_SCOPE: parent directory substitution rejected before outside creation by descriptor-relative openat2/openat paths, pinned-parent directory rename and existing deterministic apply tests",
+    "FS-04": "PASS_WITH_SCOPE: authenticated archive replacement and same-inode mutation are contained by the bounded disk-backed verified snapshot; local source import replacement remains containment-only and is not treated as authenticated content",
+    "FS-05": "PASS: hard-link aliases rejected by package and cache checks",
+    "FS-06": "PASS: unsafe cache identities and symlink/hard-link cache entries rejected",
+    "FS-07": "PASS: four concurrent thumbnail publications produced complete records under the exclusive cache lock",
+    "FS-08": "PASS: atomic registry/package publication regressions retained",
+    "FS-09": "PASS: export rejects a pre-existing symlinked destination before create_dir_all and leaves the outside directory unchanged",
+    "FS-10": "PASS_WITH_SCOPE: package-directory publication uses descriptor-relative rename_directory_atomic with RENAME_NOREPLACE; symlinked destination-parent regression passed",
+    "DESCRIPTOR-01": "PASS: Linux openat2 refuses symlinked parent traversal; no unrestricted fallback is used",
+    "DESCRIPTOR-02": "PASS: archive regular-entry output uses no-follow descriptor-relative creation",
+    "INTERRUPTION-01": "PASS: library publication interruption repaired without data loss",
+    "INTERRUPTION-02": "PASS: registry persistence interruption repaired idempotently"
+  },
+  "evidence": {
+    "source_swap": "phase4-filesystem-toctou.txt",
+    "source_swap_sha256": "0b4f35d459ef6ce283ab4bac03d890e14476b7e84f6fc5061e13210f51c58957",
+    "cache_concurrency": "phase4-cache-concurrency.txt",
+    "cache_concurrency_sha256": "4530cb081ae6e724a551586ef628a85e4eee253e84208b9f436b6d6a1de5c61c",
+    "aggregate_focused_log": "phase4-focused-current.txt",
+    "phase4b_regression_log": "phase4b-regression-final.txt",
+    "phase4b_regression_log_sha256": "b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813",
+    "filesystem_source_sha256": "ece32054aff26f0905cc0cb5f7c31c293293921e730f4bf7fd4828d1556958f9",
+    "archive_source_sha256": "8caeeb4c2f2bcccaeceabba1e97ff34e9285b8125801bf8740408606c97dc4b5",
+    "limitations": "descriptor-relative coverage now passes for exercised Linux package-copy and archive-entry paths; exhaustive race injection across every publication path and archive-extraction interruption remain open",
+    "authenticated_content": {
+      "boundary": "src/remote/archive.rs::open_verified_archive plus download.rs::download",
+      "regression": "remote::archive::tests::rejects_authenticated_archive_replacement",
+      "pin_regression": "remote::archive::tests::authenticated_descriptor_pins_original_bytes_after_path_replacement",
+      "expected_identity": "sha256 and exact archive size are checked after the package_verified checkpoint",
+      "replacement_result": "different same-size bytes are rejected before extraction; the outside sentinel remains unchanged",
+      "publication_provenance": "no registry or provenance record is created by this rejection path",
+      "scope": "the verified snapshot pins the authenticated archive bytes for extraction and remains bounded by MAX_COMPRESSED_BYTES; local directory-import source replacement remains a separate containment test",
+      "same_inode_regression": "remote::archive::tests::authenticated_snapshot_pins_same_inode_after_in_place_mutation",
+      "same_inode_result": "original authenticated payload extracted after same-size in-place mutation of the source inode",
+      "publication_result": "no unauthorized archive bytes were published in the covered same-inode or path-replacement cases"
+    }
+    ,"export_destination_source": "src/library/mod.rs;tests/library_test.rs"
+    ,"export_destination_source_sha256": {
+      "src/library/mod.rs": "9ecc32a634d5c0b364b4dfdf3b4d4f4abda5446fe1b5c9e21b7bd6b4d32f9519",
+    "tests/library_test.rs": "257322b1c37d2994743acb914fd2b0cf4d1549e19348ac64d380fd5ee740c330",
+    "phase5e_regression_log": "phase5e-regression-full.txt",
+    "phase5e_regression_log_sha256": "d4d079aa8d3c2feecbb6090590205297ab7527277ffe980c491f1b7ac2d683ce"
+    }
+  },
+  "phase5g": {
+    "status": "PARTIAL",
+    "source_snapshot": "gate-c-phase5g-source-snapshot-20261205.tar",
+    "source_snapshot_sha256": "e54a5b81b2de5c86555ad12f89a5a5e1186e3a94c8abb9941193e06406169556",
+    "full_regression": "phase5g-regression-full.txt; 228 passed, 0 failed, 0 ignored",
+    "new_filesystem_regression": "system::filesystem::tests::atomic_directory_rename_rejects_symlinked_destination_parent",
+    "exhaustive_race_corpus": "NOT_EXECUTED; current classification remains PARTIAL"
+  },
+  "phase5h": {
+    "status": "PARTIAL",
+    "descriptor_relative_parent_substitution": "PASS",
+    "tests": "10 focused filesystem tests passed; 2 publication regressions passed",
+    "same_inode_authenticated_snapshot": "PASS retained",
+    "scope": "finite primitive coverage; exhaustive post-check injection across every export/archive/package/cache/apply/rollback call-site remains open",
+    "source_changes": "integration/debug-only hooks; ordinary release behavior unchanged",
+    "evidence": "phase5h-filesystem-race-tests.txt; phase5h-publication-tests.txt; phase5h-virtualization-toctou.json"
+  }
+}

@@ -2,6 +2,7 @@
 //! v0.2.0 local library regression tests.
 
 use std::fs;
+use std::os::unix::fs::symlink;
 use std::path::PathBuf;
 
 use ricekit::core::LibraryLock;
@@ -147,4 +148,54 @@ fn remove_protects_the_active_rice() {
         let _lock = LibraryLock::acquire(&sandbox.paths).unwrap();
         assert!(library.remove("rice", None, false, None).is_err());
     }
+}
+
+#[test]
+fn export_rejects_tampered_symlink_without_copying_outside_content() {
+    let sandbox = Sandbox::new();
+    let library = Library::open(&sandbox.paths);
+    let source = sandbox.rice("export-test", "1.0.0", "safe\n", &[]);
+    {
+        let _lock = LibraryLock::acquire(&sandbox.paths).unwrap();
+        library.import(&source, false).unwrap();
+    }
+
+    let package = sandbox
+        .paths
+        .data_dir()
+        .join("library/rices/export-test/1.0.0");
+    let outside = sandbox.root.path().join("outside-secret");
+    fs::write(&outside, b"must not be copied\n").unwrap();
+    symlink(&outside, package.join("dotfiles/hypr/secret.conf")).unwrap();
+
+    let destination = sandbox.root.path().join("exported");
+    let error = library
+        .export("export-test@1.0.0", &destination)
+        .unwrap_err();
+    assert!(error.to_string().contains("symbolic link"));
+    assert!(!destination
+        .join("export-test/1.0.0/dotfiles/hypr/secret.conf")
+        .exists());
+    assert_eq!(fs::read(&outside).unwrap(), b"must not be copied\n");
+}
+
+#[test]
+fn export_rejects_symlinked_destination_before_outside_creation() {
+    let sandbox = Sandbox::new();
+    let library = Library::open(&sandbox.paths);
+    let source = sandbox.rice("export-destination", "1.0.0", "safe\n", &[]);
+    {
+        let _lock = LibraryLock::acquire(&sandbox.paths).unwrap();
+        library.import(&source, false).unwrap();
+    }
+
+    let outside = tempfile::tempdir().unwrap();
+    let destination = sandbox.root.path().join("export-link");
+    symlink(outside.path(), &destination).unwrap();
+
+    let error = library
+        .export("export-destination@1.0.0", &destination)
+        .unwrap_err();
+    assert!(error.to_string().contains("symbolic link"));
+    assert!(!outside.path().join("export-destination").exists());
 }

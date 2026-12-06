@@ -1,0 +1,36 @@
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.789:148:1796545778.460462 kill(-791, SIGKILL)   = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.789:149:1796545778.467028 kill(791, SIGKILL)    = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.789:150:1796545778.474824 wait4(791, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGKILL}], 0, NULL) = 791
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.789:152:1796545778.490954 exit_group(0)         = ?
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.791:281:1796545778.477637 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.792:7:1796545778.479941 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=791, si_uid=1000, si_status=SIGKILL, si_utime=2 /* 0.02 s */, si_stime=20 /* 0.20 s */} ---
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.802:16:1796545778.468917 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.804:3:1796545778.468838 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.805:15:1796545778.468674 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/a-strace.806:35:1796545778.468117 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.798:459:1796545783.009341 kill(-799, SIGKILL)   = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.798:460:1796545783.016840 kill(799, SIGKILL)    = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.798:461:1796545783.024179 wait4(799, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGKILL}], 0, NULL) = 799
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.798:462:1796545783.027782 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=799, si_uid=1000, si_status=SIGKILL, si_utime=8 /* 0.08 s */, si_stime=69 /* 0.69 s */} ---
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.798:464:1796545783.035472 exit_group(0)         = ?
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.799:283:1796545783.026401 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.807:47:1796545783.020780 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.808:15:1796545781.387051 read(15, "RICEKIT_DIAG_ACTIVE request=HOLD-20261206\\n pid=", 8192) = 48
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.808:22:1796545781.411474 read(15, "RICEKIT_DIAG_PROBES request=HOLD-20261206\\n pid=", 8192) = 48
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.808:28:1796545781.420909 read(15, "RICEKIT_DIAG_LIMITS", 8192) = 19
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.808:37:1796545783.020725 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.809:82:1796545783.020667 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.811:26:1796545783.020605 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.812:18:1796545778.935489 execve("/usr/bin/bwrap", ["bwrap", "--unshare-all", "--die-with-parent", "--chdir", "/", "--ro-bind", "/usr", "/usr", "--dev", "/dev", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache", "--ro-bind-try", "/nix/store", "/nix/store", "--tmpfs", "/tmp-home", "--tmpfs", "/tmp-run", "--clearenv", "--setenv", "HOME", "/tmp-home", "--setenv", "XDG_RUNTIME_DIR", "/tmp-run", "--symlink", "/usr/lib", "/lib", "--symlink", "/usr/lib", "/lib64", "--ro-bind", "/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", "/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", "--seccomp", "10", "/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", "--dbus-fd", "9"], ["GIO_USE_VFS=local", "GLYCIN_DATA_DIR=/home/tester/ricekit-validation/diagnostic-data", "HOME=/nonexistent", "LC_ALL=C", "PATH=/usr/bin:/bin", "XDG_CONFIG_DIRS=/etc/xdg", "XDG_CONFIG_HOME=/nonexistent", "XDG_DATA_DIRS=/usr/share:/usr/local/share", "XDG_DATA_HOME=/nonexistent"]) = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.812:101:1796545783.021102 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.813:241:1796545783.025702 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.814:4:1796545779.596103 execve("/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", ["/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", "--dbus-fd", "9"], ["HOME=/tmp-home", "XDG_RUNTIME_DIR=/tmp-run", "PWD=/"]) = 0
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.814:66:1796545783.024907 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.815:29:1796545783.016329 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.816:17:1796545783.011108 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.817:2:1796545783.020483 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.818:10:1796545783.019973 +++ killed by SIGKILL +++
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.819:7:1796545781.383671 write(2, "RICEKIT_DIAG_ACTIVE", 19) = 19
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.819:27:1796545781.405638 write(2, "RICEKIT_DIAG_PROBES", 19) = 19
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.819:39:1796545781.420584 write(2, "RICEKIT_DIAG_LIMITS", 19) = 19
+/home/tester/ricekit-validation/evidence/phase5l-two-request-cancel/b-strace.819:47:1796545783.017048 +++ killed by SIGKILL +++

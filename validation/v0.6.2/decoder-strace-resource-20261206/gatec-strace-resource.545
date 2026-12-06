@@ -1,0 +1,103 @@
+1796541760.977106 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541760.982330 close(17)             = 0
+1796541760.983603 dup2(11, 0)           = 0
+1796541760.984397 dup2(14, 1)           = 1
+1796541760.985182 dup2(16, 2)           = 2
+1796541760.985693 rt_sigaction(SIGPIPE, {sa_handler=SIG_DFL, sa_mask=[PIPE], sa_flags=SA_RESTORER|SA_RESTART, sa_restorer=0x7f851823e6f0}, {sa_handler=SIG_IGN, sa_mask=[PIPE], sa_flags=SA_RESTORER|SA_RESTART, sa_restorer=0x7f851823e6f0}, 8) = 0
+1796541760.986810 openat(AT_FDCWD, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17
+1796541760.987868 read(17, "MemTotal:        2005136 kB\nMemFree:         1059268 kB\nMemAvailable:    1535572 kB\nBuffers:           18996 kB\nCached:           598960 kB\nSwapCached:            0 kB\nActive:           217812 kB\nInactive:         600828 kB\nActive(anon):     217812 kB\nInac"..., 8192) = 1643
+1796541760.989850 read(17, "", 8192)    = 0
+1796541760.990406 close(17)             = 0
+1796541760.991610 write(2, "Setting process memory limit\n", 29) = 29
+1796541760.992878 prlimit64(0, RLIMIT_AS, {rlim_cur=1090168422, rlim_max=1090168422}, NULL) = -1 EPERM (Operation not permitted)
+1796541760.995224 write(2, "Error setrlimit(RLIMIT_AS)\n", 27) = 27
+1796541760.997045 fcntl(10, F_GETFD)    = 0x1 (flags FD_CLOEXEC)
+1796541760.999173 fcntl(10, F_SETFD, 0) = 0
+1796541760.999909 fcntl(9, F_GETFD)     = 0x1 (flags FD_CLOEXEC)
+1796541761.000248 fcntl(9, F_SETFD, 0)  = 0
+1796541761.000792 execve("/usr/local/sbin/bwrap", ["bwrap", "--unshare-all", "--die-with-parent", "--chdir", "/", "--ro-bind", "/usr", "/usr", "--dev", "/dev", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache", "--ro-bind-try", "/nix/store", "/nix/store", "--tmpfs", "/tmp-home", "--tmpfs", "/tmp-run", "--clearenv", "--setenv", "HOME", "/tmp-home", "--setenv", "XDG_RUNTIME_DIR", "/tmp-run", "--setenv", "XDG_RUNTIME_DIR", "/run/user/1000", "--symlink", "/usr/lib", "/lib", "--symlink", "/usr/lib", "/lib64", "--seccomp", "10", "/usr/lib/glycin-loaders/2+/glycin-image-rs", "--dbus-fd", "9"], ["SHELL=/bin/bash", "PWD=/home/tester", "LOGNAME=tester", "XDG_SESSION_TYPE=tty", "MOTD_SHOWN=pam", "HOME=/home/tester", "SSH_CONNECTION=10.0.2.2 48446 10.0.2.15 22", "XDG_SESSION_CLASS=user", "USER=tester", "SHLVL=1", "XDG_SESSION_ID=11", "XDG_RUNTIME_DIR=/run/user/1000", "SSH_CLIENT=10.0.2.2 48446 22", "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin", "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus", "MAIL=/var/spool/mail/tester", "_=/usr/bin/strace"]) = -1 ENOENT (No such file or directory)
+1796541761.002771 execve("/usr/local/bin/bwrap", ["bwrap", "--unshare-all", "--die-with-parent", "--chdir", "/", "--ro-bind", "/usr", "/usr", "--dev", "/dev", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache", "--ro-bind-try", "/nix/store", "/nix/store", "--tmpfs", "/tmp-home", "--tmpfs", "/tmp-run", "--clearenv", "--setenv", "HOME", "/tmp-home", "--setenv", "XDG_RUNTIME_DIR", "/tmp-run", "--setenv", "XDG_RUNTIME_DIR", "/run/user/1000", "--symlink", "/usr/lib", "/lib", "--symlink", "/usr/lib", "/lib64", "--seccomp", "10", "/usr/lib/glycin-loaders/2+/glycin-image-rs", "--dbus-fd", "9"], ["SHELL=/bin/bash", "PWD=/home/tester", "LOGNAME=tester", "XDG_SESSION_TYPE=tty", "MOTD_SHOWN=pam", "HOME=/home/tester", "SSH_CONNECTION=10.0.2.2 48446 10.0.2.15 22", "XDG_SESSION_CLASS=user", "USER=tester", "SHLVL=1", "XDG_SESSION_ID=11", "XDG_RUNTIME_DIR=/run/user/1000", "SSH_CLIENT=10.0.2.2 48446 22", "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin", "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus", "MAIL=/var/spool/mail/tester", "_=/usr/bin/strace"]) = -1 ENOENT (No such file or directory)
+1796541761.003738 execve("/usr/bin/bwrap", ["bwrap", "--unshare-all", "--die-with-parent", "--chdir", "/", "--ro-bind", "/usr", "/usr", "--dev", "/dev", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache", "--ro-bind-try", "/nix/store", "/nix/store", "--tmpfs", "/tmp-home", "--tmpfs", "/tmp-run", "--clearenv", "--setenv", "HOME", "/tmp-home", "--setenv", "XDG_RUNTIME_DIR", "/tmp-run", "--setenv", "XDG_RUNTIME_DIR", "/run/user/1000", "--symlink", "/usr/lib", "/lib", "--symlink", "/usr/lib", "/lib64", "--seccomp", "10", "/usr/lib/glycin-loaders/2+/glycin-image-rs", "--dbus-fd", "9"], ["SHELL=/bin/bash", "PWD=/home/tester", "LOGNAME=tester", "XDG_SESSION_TYPE=tty", "MOTD_SHOWN=pam", "HOME=/home/tester", "SSH_CONNECTION=10.0.2.2 48446 10.0.2.15 22", "XDG_SESSION_CLASS=user", "USER=tester", "SHLVL=1", "XDG_SESSION_ID=11", "XDG_RUNTIME_DIR=/run/user/1000", "SSH_CLIENT=10.0.2.2 48446 22", "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin", "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus", "MAIL=/var/spool/mail/tester", "_=/usr/bin/strace"]) = 0
+1796541761.019359 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}, 0) = 0
+1796541761.021138 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1796541761.022125 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}) = 0
+1796541761.023294 mmap(NULL, 73759, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f17ec9a6000
+1796541761.024993 close(3)              = 0
+1796541761.032075 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}, 0) = 0
+1796541761.035976 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f17ec9a4000
+1796541761.037403 openat(AT_FDCWD, "/usr/lib/libcap.so.2", O_RDONLY|O_CLOEXEC) = 3
+1796541761.040867 read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\320{\0\0\0\0\0\0@\0\0\0\0\0\0\0x\241\0\0\0\0\0\0\0\0\0\0@\08\0\r\0@\0\33\0\32\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\330\2\0\0\0\0\0\0\330\2\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\260\206\0\0\0\0\0\0\260\206\0\0\0\0\0\0\260\206\0\0\0\0\0\0\34\0\0\0\0\0\0\0\34\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\260!\0\0\0\0\0\0\260!\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0000\0\0\0\0\0\0\0000\0\0\0\0\0\0"..., 1024) = 1024
+1796541761.046915 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=1196932, st_mode=S_IFREG|0755, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=88, st_size=43064, st_atime=1796528488 /* 2026-12-06T03:41:28.259947404+0000 */, st_atime_nsec=259947404, st_mtime=1775495227 /* 2026-04-06T17:07:07+0000 */, st_mtime_nsec=0, st_ctime=1795999295 /* 2026-11-30T00:41:35.650960846+0000 */, st_ctime_nsec=650960846}) = 0
+1796541761.049829 mmap(NULL, 45128, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f17ec998000
+1796541761.051607 mmap(0x7f17ec99b000, 20480, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x3000) = 0x7f17ec99b000
+1796541761.055208 mmap(0x7f17ec9a0000, 8192, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x8000) = 0x7f17ec9a0000
+1796541761.057288 mmap(0x7f17ec9a2000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x9000) = 0x7f17ec9a2000
+1796541761.067178 close(3)              = 0
+1796541761.070986 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}, 0) = 0
+1796541761.072781 openat(AT_FDCWD, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796541761.073961 read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\260\301\2\0\0\0\0\0\0\0\0\0@\08\0\f\0@\0\35\0\34\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0 9\0\0\0\0\0\0 9\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0U/\2\0\0\0\0\0U/\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0p\2\0\0\0\0\0\0p\2\0\0\0\0\0\0p\2\0\0\0\0\0\200>\0\0\0\0\0\0\200>\0\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\6\0\0\0\270\273\2\0\0\0\0\0\270\273\2\0\0\0\0\0"..., 1024) = 1024
+1796541761.075105 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=1183538, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=360, st_size=182512, st_atime=1796528257 /* 2026-12-06T03:37:37.039932350+0000 */, st_atime_nsec=39932350, st_mtime=1786392286 /* 2026-08-10T20:04:46+0000 */, st_mtime_nsec=0, st_ctime=1795999266 /* 2026-11-30T00:41:06.533304090+0000 */, st_ctime_nsec=533304090}) = 0
+1796541761.078321 mmap(NULL, 180712, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f17ec96b000
+1796541761.081286 mmap(0x7f17ec96f000, 143360, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x4000) = 0x7f17ec96f000
+1796541761.082976 mmap(0x7f17ec992000, 16384, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x27000) = 0x7f17ec992000
+1796541761.084065 mmap(0x7f17ec996000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x2b000) = 0x7f17ec996000
+1796541761.085346 close(3)              = 0
+1796541761.086209 newfstatat(AT_FDCWD, "/etc/ld.so.cache", {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}, 0) = 0
+1796541761.087149 openat(AT_FDCWD, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796541761.088059 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\300y\2\0\0\0\0\0@\0\0\0\0\0\0\0\240\274!\0\0\0\0\0\0\0\0\0@\08\0\20\0@\0@\0?\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0\200\3\0\0\0\0\0\0\200\3\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\340K\34\0\0\0\0\0\340K\34\0\0\0\0\0\340K\34\0\0\0\0\0\36\0\0\0\0\0\0\0\36\0\0\0\0\0\0\0\20\0\0\0\0\0\0\0\1\0\0\0\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\2408\2\0\0\0\0\0\2408\2\0\0\0\0\0\0\20\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0@\2\0\0\0\0\0\0@\2\0\0\0\0\0"..., 1024) = 1024
+1796541761.089190 fstat(3, {st_dev=makedev(0xfe, 0x1), st_ino=1182725, st_mode=S_IFREG|0755, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=4328, st_size=2215072, st_atime=1796528257 /* 2026-12-06T03:37:37.043932350+0000 */, st_atime_nsec=43932350, st_mtime=1794771704 /* 2026-11-15T19:41:44+0000 */, st_mtime_nsec=0, st_ctime=1795999264 /* 2026-11-30T00:41:04.243185546+0000 */, st_ctime_nsec=243185546}) = 0
+1796541761.090284 mmap(NULL, 2239312, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f17ec600000
+1796541761.091130 mmap(0x7f17ec624000, 1552384, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x24000) = 0x7f17ec624000
+1796541761.092386 mmap(0x7f17ec79f000, 483328, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x19f000) = 0x7f17ec79f000
+1796541761.098317 mmap(0x7f17ec815000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x214000) = 0x7f17ec815000
+1796541761.101637 mmap(0x7f17ec81b000, 31568, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f17ec81b000
+1796541761.102996 close(3)              = 0
+1796541761.104976 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f17ec968000
+1796541761.120614 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796541761.131811 rt_sigaction(SIGCHLD, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=SA_RESTORER, sa_restorer=0x7f17ec63e6f0}, NULL, 8) = 0
+1796541761.138073 openat(AT_FDCWD, "/proc/sys/kernel/overflowuid", O_RDONLY|O_CLOEXEC) = 3
+1796541761.141331 read(3, "65534\n", 4079) = 6
+1796541761.143736 read(3, "", 4073)     = 0
+1796541761.145352 close(3)              = 0
+1796541761.147185 openat(AT_FDCWD, "/proc/sys/kernel/overflowgid", O_RDONLY|O_CLOEXEC) = 3
+1796541761.148939 read(3, "65534\n", 4079) = 6
+1796541761.150036 read(3, "", 4073)     = 0
+1796541761.151357 close(3)              = 0
+1796541761.152905 ioctl(1, TCGETS2, 0x7ffc6ff3ab60) = -1 ENOTTY (Inappropriate ioctl for device)
+1796541761.156649 newfstatat(AT_FDCWD, "/proc/self/ns/user", {st_dev=makedev(0, 0x7), st_ino=4026531837, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.155515344+0000 */, st_atime_nsec=155515344, st_mtime=1796541761 /* 2026-12-06T07:22:41.155515344+0000 */, st_mtime_nsec=155515344, st_ctime=1796541761 /* 2026-12-06T07:22:41.155515344+0000 */, st_ctime_nsec=155515344}, 0) = 0
+1796541761.158626 newfstatat(AT_FDCWD, "/sys/module/user_namespace/parameters/enable", 0x7ffc6ff3af20, 0) = -1 ENOENT (No such file or directory)
+1796541761.161950 newfstatat(AT_FDCWD, "/proc/sys/user/max_user_namespaces", {st_dev=makedev(0, 0x18), st_ino=9364, st_mode=S_IFREG|0644, st_nlink=1, st_uid=0, st_gid=0, st_blksize=1024, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.161515344+0000 */, st_atime_nsec=161515344, st_mtime=1796541761 /* 2026-12-06T07:22:41.161515344+0000 */, st_mtime_nsec=161515344, st_ctime=1796541761 /* 2026-12-06T07:22:41.161515344+0000 */, st_ctime_nsec=161515344}, 0) = 0
+1796541761.165798 openat(AT_FDCWD, "/proc/sys/user/max_user_namespaces", O_RDONLY|O_CLOEXEC) = 3
+1796541761.168122 read(3, "7746\n", 4079) = 5
+1796541761.170398 read(3, "", 4074)     = 0
+1796541761.171905 close(3)              = 0
+1796541761.173627 openat(AT_FDCWD, "/proc", O_RDONLY|O_PATH) = 3
+1796541761.175352 eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 4
+1796541761.179643 rt_sigprocmask(SIG_BLOCK, [CHLD], NULL, 8) = 0
+1796541761.182332 wait4(-1, 0x7ffc6ff3abec, WNOHANG, NULL) = -1 ECHILD (No child processes)
+1796541761.184801 newfstatat(AT_FDCWD, "/proc/self/ns/cgroup", {st_dev=makedev(0, 0x7), st_ino=4026531835, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.184515343+0000 */, st_atime_nsec=184515343, st_mtime=1796541761 /* 2026-12-06T07:22:41.184515343+0000 */, st_mtime_nsec=184515343, st_ctime=1796541761 /* 2026-12-06T07:22:41.184515343+0000 */, st_ctime_nsec=184515343}, 0) = 0
+1796541761.187914 eventfd2(0, EFD_CLOEXEC) = 5
+1796541761.189056 clone(child_stack=NULL, flags=CLONE_NEWNS|CLONE_NEWCGROUP|CLONE_NEWUTS|CLONE_NEWIPC|CLONE_NEWUSER|CLONE_NEWPID|CLONE_NEWNET|SIGCHLD) = 546
+1796541761.225206 openat(3, "546/ns", O_RDONLY|O_PATH) = 6
+1796541761.228307 newfstatat(6, "cgroup", {st_dev=makedev(0, 0x7), st_ino=4026532230, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.228515341+0000 */, st_atime_nsec=228515341, st_mtime=1796541761 /* 2026-12-06T07:22:41.228515341+0000 */, st_mtime_nsec=228515341, st_ctime=1796541761 /* 2026-12-06T07:22:41.228515341+0000 */, st_ctime_nsec=228515341}, 0) = 0
+1796541761.233315 newfstatat(6, "ipc", {st_dev=makedev(0, 0x7), st_ino=4026532228, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.233515341+0000 */, st_atime_nsec=233515341, st_mtime=1796541761 /* 2026-12-06T07:22:41.233515341+0000 */, st_mtime_nsec=233515341, st_ctime=1796541761 /* 2026-12-06T07:22:41.233515341+0000 */, st_ctime_nsec=233515341}, 0) = 0
+1796541761.235813 newfstatat(6, "mnt", {st_dev=makedev(0, 0x7), st_ino=4026532226, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.235515341+0000 */, st_atime_nsec=235515341, st_mtime=1796541761 /* 2026-12-06T07:22:41.235515341+0000 */, st_mtime_nsec=235515341, st_ctime=1796541761 /* 2026-12-06T07:22:41.235515341+0000 */, st_ctime_nsec=235515341}, 0) = 0
+1796541761.239044 newfstatat(6, "net", {st_dev=makedev(0, 0x7), st_ino=4026532231, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.238515341+0000 */, st_atime_nsec=238515341, st_mtime=1796541761 /* 2026-12-06T07:22:41.238515341+0000 */, st_mtime_nsec=238515341, st_ctime=1796541761 /* 2026-12-06T07:22:41.238515341+0000 */, st_ctime_nsec=238515341}, 0) = 0
+1796541761.241327 newfstatat(6, "pid", {st_dev=makedev(0, 0x7), st_ino=4026532229, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.240515341+0000 */, st_atime_nsec=240515341, st_mtime=1796541761 /* 2026-12-06T07:22:41.240515341+0000 */, st_mtime_nsec=240515341, st_ctime=1796541761 /* 2026-12-06T07:22:41.240515341+0000 */, st_ctime_nsec=240515341}, 0) = 0
+1796541761.245416 newfstatat(6, "uts", {st_dev=makedev(0, 0x7), st_ino=4026532227, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.246515340+0000 */, st_atime_nsec=246515340, st_mtime=1796541761 /* 2026-12-06T07:22:41.246515340+0000 */, st_mtime_nsec=246515340, st_ctime=1796541761 /* 2026-12-06T07:22:41.246515340+0000 */, st_ctime_nsec=246515340}, 0) = 0
+1796541761.251124 close(6)              = 0
+1796541761.254883 write(5, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541761.255952 close(5)              = 0
+1796541761.257865 openat(3, "self/fd", O_RDONLY|O_NOCTTY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 5
+1796541761.262316 fstat(5, {st_dev=makedev(0, 0x18), st_ino=9365, st_mode=S_IFDIR|0500, st_nlink=2, st_uid=1000, st_gid=1000, st_blksize=1024, st_blocks=0, st_size=8, st_atime=1796541761 /* 2026-12-06T07:22:41.257515340+0000 */, st_atime_nsec=257515340, st_mtime=1796541761 /* 2026-12-06T07:22:41.257515340+0000 */, st_mtime_nsec=257515340, st_ctime=1796541761 /* 2026-12-06T07:22:41.257515340+0000 */, st_ctime_nsec=257515340}) = 0
+1796541761.264933 fcntl(5, F_GETFL)     = 0x18800 (flags O_RDONLY|O_NONBLOCK|O_LARGEFILE|O_DIRECTORY)
+1796541761.266972 fcntl(5, F_SETFD, FD_CLOEXEC) = 0
+1796541761.268147 getdents64(5, [{d_ino=9365, d_off=1, d_reclen=24, d_type=DT_DIR, d_name="."}, {d_ino=9360, d_off=2, d_reclen=24, d_type=DT_DIR, d_name=".."}, {d_ino=9366, d_off=3, d_reclen=24, d_type=DT_LNK, d_name="0"}, {d_ino=9367, d_off=4, d_reclen=24, d_type=DT_LNK, d_name="1"}, {d_ino=9368, d_off=5, d_reclen=24, d_type=DT_LNK, d_name="2"}, {d_ino=9369, d_off=6, d_reclen=24, d_type=DT_LNK, d_name="3"}, {d_ino=9370, d_off=7, d_reclen=24, d_type=DT_LNK, d_name="4"}, {d_ino=9371, d_off=11, d_reclen=24, d_type=DT_LNK, d_name="5"}, {d_ino=9372, d_off=12, d_reclen=24, d_type=DT_LNK, d_name="9"}, {d_ino=9373, d_off=66, d_reclen=24, d_type=DT_LNK, d_name="10"}], 32768) = 240
+1796541761.270589 close(3)              = 0
+1796541761.273315 close(9)              = 0
+1796541761.274186 close(10)             = 0
+1796541761.276126 getdents64(5, [], 32768) = 0
+1796541761.279078 close(5)              = 0
+1796541761.282083 signalfd4(-1, [CHLD], 8, SFD_CLOEXEC|SFD_NONBLOCK) = 3
+1796541761.284528 poll([{fd=3, events=POLLIN}, {fd=4, events=POLLIN}], 2, -1 <unfinished ...>) = ?
+1796541763.418652 +++ killed by SIGKILL +++

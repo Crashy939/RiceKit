@@ -1,0 +1,39 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "vm_overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "wayland_socket": "wayland-1",
+  "ordinary_gui_pid": 64786,
+  "ordinary_gui_sha256": "93b04723749192d18c24d6f9a70f2110da7a6124dcf0e1ecf0dafcf4b4494ac6",
+  "ordinary_preview_helper_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+  "fixture": {
+    "id": "gatec-preview",
+    "version": "1.0.0",
+    "preview": "preview.webp",
+    "sha256": "fb3a62f010b254b91c8327b91601545a9916cea1f45034f2e1e390369c22c9dc"
+  },
+  "workflow": [
+    "phase3 ordinary GUI and sibling helper deployed in a separate trusted directory",
+    "AT-SPI readiness passed for the actual GUI PID",
+    "Library Refresh activated through the real GUI control",
+    "Library card Gate C Preview 1.0.0 was present without the No preview placeholder",
+    "Discover page was opened in the same native Wayland GUI and exposed the same valid preview card",
+    "packages without a preview retained the No preview placeholder",
+    "private cache remained mode 0700 tester:tester",
+    "GUI process remained alive after preview completion"
+  ],
+  "additional_fail_closed_check": {
+    "pid": 66056,
+    "binary": "/home/tester/ricekit-validation/bin/phase3-no-helper/ricekit",
+    "cache_entry_present": true,
+    "helper_deployed": false,
+    "result": "No preview",
+    "gui_alive": true,
+    "screenshot": "screenshots/phase3-no-helper-cache-present.png",
+    "screenshot_sha256": "03f3a0ac1897cc38afc34759211f569e0d2a537e87ff29078a88f6126e23a60e"
+  },
+  "not_executed": [
+    "view-close cancellation, scroll stress and two-GUI cache concurrency",
+    "running-GUI corrupted-cache recovery"
+  ]
+}

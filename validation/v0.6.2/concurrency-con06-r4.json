@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-06",
+    "repetition": 4,
+    "hook": "lock_acquired",
+    "held_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 bash /home/tester/ricekit-validation/scripts/run_gui_verify_hold.sh",
+    "competing_command": "printf 'y\\n' | su - tester -c '/home/tester/ricekit-validation/bin/ordinary/ricectl remove path-import 2>&1'",
+    "timeout_seconds": 180
+  }
+]

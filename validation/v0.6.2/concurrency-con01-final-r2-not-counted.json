@@ -1,0 +1,13 @@
+[
+  {
+    "id": "CON-01",
+    "repetition": 2,
+    "result": "NOT_COUNTED",
+    "marker_armed": "/tmp/ricekit-con-CON-01-2-98027-1796346874726244657.armed",
+    "reached_checkpoint": false,
+    "reason": "The AT-SPI helper targeted a different persistent GUI instance after manual navigation; no checkpoint-bound overlap or definitive outcomes from both participants were captured.",
+    "observed_side_effect": "One apply transaction was later observed from the mismatched GUI activation; it was rolled back during cleanup.",
+    "final_state": "No active rice; Managed files: 0; no transactions require recovery",
+    "qualifies": false
+  }
+]

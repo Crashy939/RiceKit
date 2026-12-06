@@ -1,0 +1,2 @@
+8ca040f59d2b9705ecca2aa138bc3c9b29c3c0d06b7ce7c725595302eec42d9d-640x640-preview-policy-v1-fail-closed.thumb 32
+.cache.lock 0

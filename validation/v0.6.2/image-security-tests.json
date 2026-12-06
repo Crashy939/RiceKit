@@ -1,0 +1,50 @@
+{
+  "status": "PARTIAL",
+  "decoder_backend": "ricekit-preview helper using Glycin 2.2.6 C FFI with explicit BWRAP selector; ordinary GUI integration built",
+  "sandbox_environment": {
+    "glycin_version": "2.2.6",
+    "glycin_gtk4_installed": true,
+    "bwrap_present": true,
+    "user_namespaces_enabled": true,
+    "rust_gtk_integration": false,
+    "helper_ffi_integration": true,
+    "namespace_observation": "PARTIAL: recovered disposable VM booted; actual Bubblewrap/Glycin loader namespaces observed; direct profile endpoint/private-file/session-bus controls passed, while short-lived actual-loader endpoint/IPC/FD probes remain open"
+  },
+  "policy_limits_implemented": {
+    "compressed_input_bytes": 16777216,
+    "max_width": 8192,
+    "max_height": 8192,
+    "max_pixels": 25000000,
+    "max_decoded_bytes": 134217728,
+    "max_thumbnail_dimension": 640,
+    "max_concurrent_decoders": 2,
+    "max_memory_cache_bytes": 33554432,
+    "max_disk_cache_bytes": 134217728,
+    "max_decode_millis": 5000
+  },
+  "tests": {
+    "IMG-POLICY-01": "PASS: supported extension without sandbox returns SandboxUnavailable and is not sent to GTK",
+    "IMG-POLICY-02": "PASS: symlink preview rejected",
+    "IMG-POLICY-03": "PASS: unsupported SVG rejected",
+    "IMG-POLICY-04": "PASS: compressed-size limit is checked before decoding",
+    "IMG-POLICY-05": "PASS: checked dimension/pixel/decoded-byte arithmetic",
+    "IMG-POLICY-06": "PASS: cache identity includes content digest, dimensions and policy version",
+    "IMG-POLICY-07": "PASS: thumbnail publication is atomic and cache directory is private",
+    "IMG-01": "PASS: host helper smoke and Library GUI fixture decoded synthetic PNG path to validated RKP1 premultiplied RGBA",
+    "IMG-02": "PASS: host helper smoke decoded synthetic JPEG to validated RKP1 premultiplied RGBA",
+    "IMG-03": "PASS: host helper smoke and Library GUI fixture decoded synthetic static WebP to validated RKP1 premultiplied RGBA",
+    "IMG-04": "PASS: truncated PNG bytes returned nonzero status and zero stdout",
+    "IMG-05": "PARTIAL: malformed input was rejected, but decoder-specific malformed-metadata fixture is not separately recorded",
+    "IMG-06": "PASS: 25,180,797-byte encoded PNG rejected before decoding with zero stdout",
+    "IMG-07": "PASS: valid 9000x1 PNG rejected by the explicit dimension policy",
+    "IMG-08": "PARTIAL: valid 5001x5001 PNG rejected with zero stdout under loader resource pressure; explicit pixel-policy error not observed",
+    "IMG-09": "PARTIAL: valid 4096x4096 PNG produced zero stdout with a controlled Glycin allocation failure; decoded-allocation fixture is not a clean policy PASS",
+    "IMG-10": "PARTIAL: actual guest observation captured BWRAP --unshare-all/--seccomp 10, distinct loader namespaces and limits; controlled profile endpoint/private-file/session-bus probes passed, while short-lived actual-loader probes remain open",
+    "IMG-11": "PASS: animated WebP rejected by animation policy; animated PNG rejected by MIME/format validation",
+    "IMG-12": "PARTIAL: cancellation/process-group regression passed and adversarial large input terminated; live deadline fixture remains open",
+    "IMG-13": "PASS: unsupported helper extension and ordinary missing-sandbox policy fail closed",
+    "IMG-14": "PARTIAL: owned loader root hid the private tester sentinel and rejected a write outside its root; in-loader diagnostic filesystem sentinel remains open",
+    "IMG-15": "PARTIAL: owned loader had an empty route and hid the session bus; deployed Bubblewrap profile blocked a controlled endpoint and bus, while direct actual-loader probes remain open",
+    "IMG-16": "PARTIAL: private cache was populated by the GUI, no-helper cache presence remained fail-closed and corrupt-cache/parser policy tests pass; concurrent GUI recovery pending"
+  }
+}

@@ -1,0 +1,6 @@
+ordinary CLI
+ok: target/release/ricectl is a release build without fault hooks
+ordinary GUI
+ok: target/release/ricekit is a release build without fault hooks
+ordinary helper
+ok: target/release/ricekit-preview is a release build without fault hooks

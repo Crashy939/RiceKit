@@ -37,3 +37,17 @@ It is authoritative for release-readiness claims.
 - Real desktop use is **not** declared verified.
 - Development of the next release may begin; public community distribution
   must not.
+
+## v0.6.2 current Gate C authority (2026-12-05)
+
+The older rows above are retained as historical gate context. For the current
+v0.6.2 acceptance state, use
+`validation/v0.6.2/gatec-acceptance-blockers-20261205.md` and
+`validation/v0.6.2/gate-results.json`. Gate A is
+`PASS_WITH_ACCEPTED_RESIDUAL_RISK`, Gate B is `PASS`, Gate C is `PARTIAL`, and
+Gate D is `SKIPPED / NOT STARTED`. Archive interruption and archive-file
+publication are current PASS results; the matrix lists the loader, deadline,
+two-GUI cancellation, direct-loader sentinel, TOCTOU and performance
+observations that remain open. The integration-only remote/GUI sentinel and
+ordinary HTTPS fail-closed result are recorded separately and do not authorize
+Gate D. No v0.6.2 release tag or public distribution is authorized.

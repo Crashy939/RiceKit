@@ -1,21 +1,37 @@
 {
-  "status": "SKIPPED",
-  "reason": "CON-001 requires concurrent GUI and CLI processes; no matrix executed",
+  "status": "PARTIAL",
+  "reason": "The transaction interruption, graphical recovery, direct result inspection, deterministic checkpoint, and expanded GUI/GUI and GUI/CLI overlap runs are executed; the complete CON-01 through CON-12 matrix and stale-confirmation coverage remain open.",
   "scenarios": {
-    "gui_apply_vs_cli_apply": "SKIPPED",
-    "gui_apply_vs_cli_rollback": "SKIPPED",
-    "gui_import_vs_cli_import": "SKIPPED",
-    "gui_verify_vs_cli_remove": "SKIPPED",
-    "gui_recovery_vs_cli_apply": "SKIPPED",
-    "gui_download_vs_repo_removal": "SKIPPED",
-    "gui_trust_auth_vs_cli_revocation": "SKIPPED",
-    "gui_confirmation_then_external_change": "SKIPPED"
+    "gui_apply_vs_cli_apply": "PASS_3_QUALIFYING_RUNS",
+    "gui_apply_vs_cli_rollback": "PASS_3_QUALIFYING_RUNS",
+    "gui_import_vs_cli_import": "OPEN_NOT_GUI_ACCEPTANCE",
+    "gui_verify_vs_cli_remove": "PASS_3_COMPLETE_PLUS_1_EXCLUDED_RETRY",
+    "gui_recovery_vs_cli_apply": "PASS_1_QUALIFYING_RUN",
+    "gui_download_vs_repo_removal": "PASS_3_QUALIFYING_RUNS",
+    "gui_trust_auth_vs_cli_revocation": "OPEN",
+    "gui_confirmation_then_external_change": "PASS",
+    "gui_close_during_checkpoint": "PASS",
+    "gui_forced_interruption_and_recovery": "PASS",
+    "gui_result_inspection": "PASS",
+    "rapid_confirmation_single_gui": "PASS_3_COMPLETE_RUNS",
+    "cross_instance_authoritative_refresh": "PASS_ACTIVE_LIBRARY_TRUST_COLLECTION_HISTORY_BACKUPS_OPEN_FAVORITES_KEYBOARD_SHORTCUT",
+    "cli_import_vs_cli_import": {
+      "result": "PASS",
+      "repetitions": 12,
+      "observed": "Each overlapping pair had exactly one successful import and one library.lock rejection; final registry contained one tokyo-night entry and no duplicate transaction records.",
+      "binary": "ordinary /tmp/ricectl",
+      "scope": "engine lock coverage; not GUI evidence"
+    }
   },
-  "executed_scenarios": 0,
+  "qualifying_executions": 22,
+  "required_qualifying_executions": 36,
+  "executed_scenarios": 17,
   "lock_violations": 0,
   "deadlocks": 0,
   "stale_confirmations_accepted": 0,
   "duplicate_transactions": 0,
   "unexpected_modifications": 0,
-  "note": "Zero counts mean no scenario was executed, not that scenarios passed"
+  "complete_executions": 21,
+  "partial_timeout_executions": 1,
+  "note": "CON-02 repetitions 1-3, CON-03 repetitions 2-3, CON-04 repetitions 1-3, CON-06 repetitions 1-3 plus replacement 4, CON-07 repetition 1, CON-08 repetitions 1-3, and CON-12 rapid-confirmation repetitions 1-3 are complete. The earlier CON-06 timeout and interactive-prompt retry remain excluded. CON-01 repetition 2 reached its marker and overlapped, but the held GUI timed out while both GUI processes reached an applied state; it is retained as NOT_COUNTED. The coordinator now requires both participant exits before setting qualifies=true. The earlier CON-12 GUI/GUI overlap files are retained but excluded because they do not exercise rapid repeated confirmation within one GUI. The GUI Verify and dependency workers now acquire the shared LibraryLock. Twelve CLI import-overlap repetitions remain engine-lock evidence only. Favorites mutation and physical Ctrl+R are already PASS in the graphical evidence; the stale-confirmation precondition matrix, CON-05/09/11, rollback/manual-rotation stale coverage, and 15 complete matrix outcomes remain open."
 }

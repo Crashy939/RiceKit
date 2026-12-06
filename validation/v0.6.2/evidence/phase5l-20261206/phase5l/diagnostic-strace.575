@@ -1,0 +1,13 @@
+1796545466.984798 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545466.986817 mmap(0x7fef70000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fef70000000
+1796545466.988641 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1796545466.989276 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7fef7afa3000
+1796545466.990047 sigaltstack({ss_sp=0x7fef7afa4000, ss_flags=0, ss_size=8192}, NULL) = 0
+1796545466.991074 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545466.991935 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545466.993922 close(7)              = 0
+1796545467.028890 memfd_create("glycin-frame", MFD_CLOEXEC|MFD_ALLOW_SEALING) = 6
+1796545467.030035 ftruncate(6, 2)       = 0
+1796545467.030825 statx(6, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=0, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0777, stx_ino=47, stx_size=2, stx_blocks=0, stx_attributes_mask=STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545467, tv_nsec=28884692} /* 2026-12-06T08:24:27.028884692+0000 */, stx_btime={tv_sec=1796545467, tv_nsec=28884692} /* 2026-12-06T08:24:27.028884692+0000 */, stx_ctime={tv_sec=1796545467, tv_nsec=29884692} /* 2026-12-06T08:24:27.029884692+0000 */, stx_mtime={tv_sec=1796545467, tv_nsec=29884692} /* 2026-12-06T08:24:27.029884692+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=0, stx_dev_minor=1, stx_mnt_id=0}) = 0
+1796545467.031865 mmap(NULL, 2, PROT_READ|PROT_WRITE, MAP_SHARED, 6, 0) = 0x7fef7afa2000
+1796545467.210562 +++ killed by SIGKILL +++

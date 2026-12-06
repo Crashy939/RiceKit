@@ -1,0 +1,1 @@
+CLICKED pid=1941 control=Open Overview

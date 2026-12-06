@@ -1,0 +1,20 @@
+{
+  "scenario": "Standalone GUI local import",
+  "binary": "/home/tester/ricekit-validation/bin/ordinary/ricekit",
+  "binary_sha256": "bb77526786e8c0284d6d7f509bfc48fb8997f490f7e395e523a9e6d996bd2782",
+  "fixture": "/tmp/gatea-con05-r1",
+  "fixture_preparation": "Synthetic copy of /home/tester/rices/rice-a created inside the disposable VM",
+  "gui_page": "Library",
+  "input_transfer": "PASS: field focused with normal graphical pointer interaction; exact path supplied through the VM clipboard and context-menu paste",
+  "visible_path": "/tmp/gatea-con05-r1",
+  "activation": "Import from path activated through the production control",
+  "observed_result": "Imported gatea-con05-r1@1.0.0 (6 files)",
+  "library_registration": "PASS: gatea-con05-r1 1.0.0 INSTALLED",
+  "cli_list": "PASS: gatea-con05-r1 1.0.0 INSTALLED",
+  "integrity": "PASS: ricectl verify gatea-con05-r1 returned 6 files verified",
+  "worker_dispatch": "PASS: completed graphical import",
+  "transaction": "No unresolved transaction",
+  "classification": "PASS",
+  "native_chooser": "NOT VERIFIED separately; explicit-path alternative only",
+  "cleanup": "Fixture retained in disposable VM for subsequent CON-05 work; no primary desktop changes"
+}

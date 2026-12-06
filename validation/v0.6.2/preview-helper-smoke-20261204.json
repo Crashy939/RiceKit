@@ -1,0 +1,51 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "scope": "host-side helper protocol and system Glycin smoke only",
+  "ordinary_helper_sha256": "4ee8ca3d70bff1e6919cf93b9543f8f4a16f8ce4f2ece8e5ab2d0432323225bc",
+  "integration_helper_sha256": "fe456f99c899c5a23baf99fe1c10a9ee0f2b4179d717580f8361acf012e65ef5",
+  "system_dependencies": {
+    "glycin": "2.2.6-2",
+    "glycin_gtk4": "2.2.6-2",
+    "bubblewrap": "0.13.1-1",
+    "libglycin_2_so_sha256": "4b3d44f10b7515509c56a7f56c9a1674aba46066852fdd1ea38c38962fbd6743",
+    "bwrap_sha256": "33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83"
+  },
+  "decoder_boundary": {
+    "input": "stdin bytes only",
+    "sandbox_selector": "Glycin BWRAP",
+    "resource_limits": "RLIMIT_AS=256MiB, RLIMIT_CPU=6s, RLIMIT_FSIZE=160MiB, RLIMIT_NOFILE=64",
+    "parent_deadline_ms": 5000,
+    "process_group_termination": true,
+    "validated_output": "RKP1 version 1, premultiplied RGBA, checked dimensions/stride/length"
+  },
+  "fixtures": {
+    "red.png": {
+      "sha256": "a424ccd6f5f5d7495f3d7411acce451314c308ccfb92e4b0e00f68792acccd4a",
+      "bytes": 297,
+      "result": "status 0; 16x16; stride 64; format 2; payload 1024; elapsed 14.87ms"
+    },
+    "blue.jpg": {
+      "sha256": "45d2b7a7e1b6151253fdd23cf076f0a571709b59a4ba6a859d4a72983eeb4ea4",
+      "bytes": 291,
+      "result": "status 0; 16x16; stride 64; format 2; payload 1024; elapsed 15.18ms"
+    },
+    "green.webp": {
+      "sha256": "fb3a62f010b254b91c8327b91601545a9916cea1f45034f2e1e390369c22c9dc",
+      "bytes": 64,
+      "result": "status 0; 16x16; stride 64; format 2; payload 1024; elapsed 15.92ms"
+    }
+  },
+  "negative_controls": {
+    "unsupported_gif_extension": "PASS: nonzero exit and zero stdout",
+    "truncated_png_bytes": "PASS: nonzero exit and zero stdout"
+  },
+  "not_executed": [
+    "namespace and mount observation during a real Glycin loader process",
+    "filesystem/private-file sentinel in the disposable VM",
+    "network/session-bus sentinel in the disposable VM",
+    "GUI Library/Discover rendering and cancellation",
+    "concurrent cache access and corrupted-cache recovery"
+  ],
+  "interpretation": "The smoke proves the selected system decoder and output boundary work for three static formats. It is not isolation acceptance evidence and does not promote Gate C."
+}

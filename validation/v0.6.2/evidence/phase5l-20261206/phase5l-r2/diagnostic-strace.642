@@ -1,0 +1,57 @@
+1796545560.390361 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545560.393455 mmap(NULL, 134217728, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f93f8200000
+1796545560.396852 epoll_create1(EPOLL_CLOEXEC) = 3
+1796545560.399447 eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 4
+1796545560.401845 timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK) = 5
+1796545560.403064 epoll_ctl(3, EPOLL_CTL_ADD, 5, {events=EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545560.403656 epoll_ctl(3, EPOLL_CTL_ADD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545560.405597 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}) = 0
+1796545560.406567 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545560.407145 epoll_pwait(3, [{events=EPOLLIN, data=0xffffffffffffffff}], 1024, -1, NULL, 140273654054928) = 1
+1796545560.427023 read(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545560.428343 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545560.429386 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=995127109}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=0, tv_nsec=0}}) = 0
+1796545560.432545 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545560.434327 epoll_pwait(3, [{events=EPOLLIN, data=0x1}], 1024, -1, NULL, 59) = 1
+1796545561.988287 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545561.989161 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545561.990167 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545561.992987 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=58, tv_nsec=431838608}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=58, tv_nsec=431341325}}) = 0
+1796545561.993914 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545561.994779 epoll_pwait(3, [{events=EPOLLIN, data=0x1}], 1024, -1, NULL, 58) = 1
+1796545562.139490 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.140608 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.142781 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=58, tv_nsec=281766379}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=58, tv_nsec=282017405}}) = 0
+1796545562.145379 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.147160 epoll_pwait(3, [{events=EPOLLIN, data=0xffffffffffffffff}], 1024, -1, NULL, 58) = 1
+1796545562.158983 read(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545562.160182 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.160935 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=995096864}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=58, tv_nsec=264102094}}) = 0
+1796545562.161687 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.162926 epoll_pwait(3, [{events=EPOLLIN, data=0}], 1024, -1, NULL, 59) = 1
+1796545562.174463 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.175155 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.178112 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=977866303}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=977617082}}) = 0
+1796545562.179836 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.182528 epoll_pwait(3, [{events=EPOLLIN, data=0}], 1024, -1, NULL, 59) = 1
+1796545562.201122 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.201971 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.206578 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=949825545}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=949533974}}) = 0
+1796545562.207283 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.209823 epoll_pwait(3, [{events=EPOLLIN, data=0}], 1024, -1, NULL, 59) = 1
+1796545562.214558 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.214976 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.218340 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=938933635}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=937962303}}) = 0
+1796545562.220572 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.221633 epoll_pwait(3, [{events=EPOLLIN, data=0}], 1024, -1, NULL, 59) = 1
+1796545562.326152 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.326968 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.329053 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=826951551}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=828276729}}) = 0
+1796545562.330049 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.330944 epoll_pwait(3, [{events=EPOLLIN, data=0x1}], 1024, -1, NULL, 59) = 1
+1796545562.347534 read(4, 0x7f940044a530, 8) = -1 EAGAIN (Resource temporarily unavailable)
+1796545562.348099 epoll_ctl(3, EPOLL_CTL_MOD, 4, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.351180 timerfd_settime(5, 0, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=804790192}}, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=59, tv_nsec=804472834}}) = 0
+1796545562.353360 epoll_ctl(3, EPOLL_CTL_MOD, 5, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0xffffffffffffffff}) = 0
+1796545562.354365 epoll_pwait(3 <unfinished ...>) = ?
+1796545562.567095 +++ exited with 0 +++

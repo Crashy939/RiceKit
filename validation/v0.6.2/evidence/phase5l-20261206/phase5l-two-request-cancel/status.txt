@@ -1,0 +1,5 @@
+a_shell_rc=0 b_shell_rc=0\n--- a
+mode=cancel elapsed_ms=1062 result=Err(Cancelled)
+--- b
+mode=hold elapsed_ms=5155 result=Err(Timeout)
+remaining_processes\n

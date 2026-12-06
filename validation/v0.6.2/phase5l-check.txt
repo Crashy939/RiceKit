@@ -1,0 +1,2 @@
+    Checking ricekit-gui v0.6.1 (/home/Isaac/ricekit/crates/ricekit-gui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.90s

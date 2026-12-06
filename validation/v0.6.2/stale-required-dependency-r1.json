@@ -1,0 +1,22 @@
+{
+  "scenario": "required_dependency_state_changes",
+  "result": "PASS",
+  "date": "2026-12-04",
+  "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "fixture": "isolated mock PackageManager fixture, integration/debug only",
+  "fixture_package": "gatea-dep-stale@1.0.0",
+  "source_binary": "integration-debug GUI",
+  "integration_gui_sha256": "16b156879b8b2349aeef5406c3afc69ecba23c7da4d9f93555394b3a285005d8",
+  "review_correlation": "apply-1796372994840-944-0",
+  "reviewed_dependency_observation": "bash missing from the isolated mock fixture",
+  "reviewed_fingerprint": "bb09d869f99cb910f1de1fe973f3790a23348f232f481d035c95fcd6099acf3b",
+  "changed_dependency_observation": "bash installed at version 5.3-test-observation in the isolated mock fixture",
+  "revalidation": "STALE_PLAN_REJECTED; reviewed fingerprint bb09d869f99cb910f1de1fe973f3790a23348f232f481d035c95fcd6099acf3b, current 1aef3009f1eaefd3ec642af981c8022a0328375c6ba289d809ebd83892afd4b7",
+  "review_workflow": "graphical review and confirmation through the integration/debug GUI",
+  "unauthorized_file_mutation": false,
+  "unauthorized_transaction": false,
+  "package_database_mutation": false,
+  "security": "No privileged package installation or package database modification occurred.",
+  "ordinary_build": "The mock backend is unavailable to ordinary release binaries.",
+  "final_state": "No active rice; managed files: 0; no pending transactions or recovery-required state"
+}

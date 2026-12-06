@@ -1,0 +1,16 @@
+{
+  "id": "CON-03",
+  "repetition": 3,
+  "classification": "PASS",
+  "hook": "lock_acquired",
+  "marker_armed": true,
+  "reached_checkpoint": true,
+  "actual_process_overlap": true,
+  "held_exit": 0,
+  "competing_exit": 0,
+  "competing_output": "error: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)",
+  "transaction": "20261203-071615-838-18edad1f24635f98 apply Committed",
+  "final_state_at_capture": "Active rice: Comp C (comp-c 1.0.0); Managed files: 2",
+  "final_state_after_cleanup": "No active rice; Managed files: 0",
+  "evidence_source": "/tmp/con03-r3-watcher.json"
+}

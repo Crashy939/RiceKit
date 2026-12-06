@@ -1,0 +1,41 @@
+{
+  "schema": "ricekit.gate-c.preview-phase3c-cancellation.v1",
+  "date": "2026-12-04",
+  "status": "PARTIAL",
+  "environment": {
+    "qmp_socket": "/home/Isaac/rk-vm/gatec-phase2-live.qmp.sock",
+    "input": "QMP virtio pointer and keyboard",
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a"
+  },
+  "scenarios": {
+    "CANCEL-02": {
+      "status": "PASS",
+      "result": "Open Overview during a live 1024x1024 decode switched the actual page; GUI stayed alive, helper tree was absent after the bounded window, and no preview cache record was published",
+      "screenshot": "screenshots/phase3c-navigation-cancelled.png",
+      "screenshot_sha256": "b51cad2cd6ee3f9395226ee3be73d0df5a6b8f991a0794b987406be19bf7ddce"
+    },
+    "CANCEL-03": {
+      "status": "PASS",
+      "result": "Twelve rapid QMP scroll cycles during a live decode left the GUI alive with no helper descendants; the bounded cache record was later observed",
+      "screenshot": "screenshots/phase3c-scroll.png",
+      "screenshot_sha256": "4c01a7d7c57ebe84c54222cec9a0ab8cb59219ad5412e6c8e76eed5e652fb7f3"
+    },
+    "CANCEL-04": {
+      "status": "PASS",
+      "result": "The actual Library-to-Overview page transition did not leave a stale preview worker or widget update"
+    },
+    "CANCEL-05": {
+      "status": "PASS",
+      "result": "QMP lowercase ctrl+q during active decode closed the GUI; no helper, Bubblewrap or Glycin descendants remained and only the cache lock file was present"
+    },
+    "CANCEL-06": {
+      "status": "NOT_EXECUTED",
+      "result": "Two independent GUI cancellation and reaping repetitions were not completed"
+    },
+    "CANCEL-07": {
+      "status": "PARTIAL",
+      "result": "Single-GUI navigation, scroll and close orphan scans passed; the required repeated per-instance/global matrix remains open"
+    }
+  },
+  "interpretation": "The production page-change and close handlers now cancel preview tasks. The full two-GUI cancellation acceptance is not claimed."
+}

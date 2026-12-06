@@ -1,0 +1,3 @@
+6e8710324091fef8415a2595656b2555eb42ce67adb69985e5e05b9ea2c3ac38  /home/tester/ricekit-validation/fixtures/diagnostic.png
+73467cc8c83dc623bcd6e309571634b3aa6974ba7dcbfd932cd9305c0c982297  /home/tester/ricekit-validation/evidence/phase5l/ordinary.out
+73467cc8c83dc623bcd6e309571634b3aa6974ba7dcbfd932cd9305c0c982297  /home/tester/ricekit-validation/evidence/phase5l/diagnostic.out

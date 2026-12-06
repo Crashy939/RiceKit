@@ -1,0 +1,3 @@
+   1232       1 S          16:33 ydotoold --socket-path=/run/user/1000/ricekit-phase5l-ydotool.sock --socket-perm=0666
+   1926       1 Sl         07:54 /home/tester/ricekit-validation/bin/integration/ricekit
+   1941       1 Sl         07:51 /home/tester/ricekit-validation/bin/integration/ricekit

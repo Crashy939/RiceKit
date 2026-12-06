@@ -1,0 +1,3 @@
+snapshot=validation/v0.6.2/gate-c-phase5-source-snapshot-20261204.tar
+entries=765
+sha256=17fa5bc339b493ebd669b73b9e9272d01573ab0540dd1b578d9260c5180c352b

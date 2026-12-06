@@ -1,0 +1,24 @@
+RiceKit v0.6.2 — Phase 5I authorized diagnostic installation
+Date: 2026-12-06
+Environment: existing disposable QEMU overlay with snapshot=on
+Transport: tester@127.0.0.1:2233
+Original QCOW2 modified: false
+
+Command:
+  sudo -S pacman -S --needed --noconfirm strace
+
+No -u option was used and no other package was selected. No host package
+installation, system upgrade, ptrace-policy change, namespace change, seccomp
+change, loader replacement or production binary change was performed.
+
+Installed package:
+  Name: strace
+  Version: 7.3-1
+  Installed size: 1709.87 KiB
+  Repository: official Arch Linux repository
+
+Capability:
+  strace --version: strace -- version 7.3
+
+The VM was protected by QEMU snapshot mode; this package is not part of the
+ordinary or integration RiceKit distributions.

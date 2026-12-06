@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS_WITH_SCOPE",
+  "scope": "Harmless execution-boundary positive/negative controls using the isolated integration build and a loopback HTTP fixture. This is not ordinary HTTPS validation and does not promote Gate D.",
+  "ordinary_release": {
+    "cli_sha256": "37d78d9627e1be797616668146f315cbb50406a57bc9dc86bf77d181b86f1f6a",
+    "gui_sha256": "02fd2397dff2c080535952a317850eac311f6c4a0a29baad60455b3e742136b0",
+    "preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+    "loopback_http_result": "FAIL_CLOSED: remote repositories require HTTPS (test-only localhost HTTP is disabled in release builds)",
+    "loopback_http_log": "phase5e-ordinary-http-rejection.txt",
+    "loopback_http_log_sha256": "62d6c943a73a8abfaf9c768b23f9620a99974051fa60a183013a1afafb0698d1"
+  },
+  "integration_debug": {
+    "cli_sha256": "fb8c69b935dea361bf376dee69d9e14fc4a7c2702980b650faa12e3e42f38a10",
+    "gui_sha256": "37c53d3f08407772e42c582d749672923fd6049ad96abf1c2e3ec8f8a5daf014",
+    "preview_sha256": "c42e8d34c20f7e17122bec4c12df3d990b38b34111591cf73acdfb480622df05",
+    "transport": "http://127.0.0.1:8765/index.toml",
+    "repository_ids": ["gatec-execution-sentinel"],
+    "signing_key": "ephemeral dedicated validation key; private material not included",
+    "catalog_sha256": "738fa3c7a2cea53d59f761f986a4b6584758b5952b3ed6ed4957e498eb058ab6",
+    "catalog_signature_sha256": "f1c2038071c81122b5609e9e9b0e0b783a126c074ed7dc15a8ff38bbf3b34a10",
+    "package": "gatec-execution-sentinel@1.0.0",
+    "package_sha256": "dde4293ae28116464c5a6e399900701e30051f9caa388bd9b4d6c833e1e64112",
+    "gui_pid": 1029,
+    "gui_activation": "AT-SPI card Download followed by AT-SPI Confirm on the integration GUI",
+    "gui_result": "Imported gatec-execution-sentinel/gatec-execution-sentinel",
+    "verify_result": "[OK] 2 files verified",
+    "sentinel_path": "/tmp/ricekit-gatec-sentinel-executed",
+    "sentinel_observed": "ABSENT",
+    "library_registration": "gatec-execution-sentinel 1.0.0 INSTALLED",
+    "ordinary_release_not_used": true
+  },
+  "limitations": [
+    "The sentinel package was imported and verified; its exec-once payload was not executed, as required for an import-only workflow.",
+    "The loopback transport is integration-only and does not establish TLS or Gate D evidence.",
+    "This sentinel result does not close the separate direct Glycin loader-equivalence or production-loader deadline blockers."
+  ],
+  "final_vm_observation_before_clean_shutdown": {
+    "active_rice": "none",
+    "managed_files": 0,
+    "pending_transactions": 0,
+    "recovery_required": false,
+    "synthetic_performance_records": 1000,
+    "desktop_mutation": "none; packages were imported only",
+    "shutdown": "QMP quit completed cleanly; snapshot overlay was not committed to the original QCOW2"
+  }
+}

@@ -1,0 +1,353 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+   Compiling ricekit-gui v0.6.1 (/home/Isaac/ricekit/crates/ricekit-gui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.32s
+     Running unittests src/lib.rs (target/debug/build/ricekit/cde74de1872e379f/out/ricekit-cde74de1872e379f)
+
+running 128 tests
+test adapters::hyprland::tests::ambiguous_session_is_rejected_before_writes ... ok
+test adapters::hyprland::tests::lua_rice_is_accepted_on_a_lua_session ... ok
+test adapters::hyprland::tests::lua_configuration_is_not_validated_as_hyprlang ... ok
+test adapters::hyprland::tests::legacy_rice_is_rejected_on_a_lua_session ... ok
+test adapters::hyprland::tests::rejects_unbalanced_configuration ... ok
+test adapters::hyprland::tests::runtime_option_json_is_normalized ... ok
+test adapters::tests::registry_knows_all_supported_apps ... ok
+test adapters::hyprland::tests::warns_about_missing_included_file ... ok
+test adapters::tests::unsupported_operations_are_explicit ... ok
+test content::tests::thumbnail_identity_is_bounded_and_content_derived ... ok
+test content::tests::decoded_image_budget_uses_checked_arithmetic ... ok
+test content::tests::thumbnail_publication_is_atomic_and_private ... ok
+test content::tests::thumbnail_cache_rejects_hard_link_entries ... ok
+test content::tests::preview_policy_fails_closed_without_a_sandbox ... ok
+test adapters::hyprland::tests::unrelated_dotfiles_do_not_change_config_format ... ok
+test content::tests::preview_policy_rejects_symlinks_and_unsupported_formats ... ok
+test core::apply::component_tests::obsolete_component_is_planned_for_stop ... ok
+test core::backup::tests::restore_removes_files_created_during_apply ... ok
+test content::tests::concurrent_thumbnail_publication_keeps_complete_records ... ok
+test core::confirmation::tests::destination_digest_tracks_permissions_and_symlink_substitution ... ok
+test core::confirmation::tests::destination_digest_tracks_planned_file_changes ... ok
+test core::confirmation::tests::stale_plan_error_is_explicit ... ok
+test core::planner::tests::plan_describes_created_and_updated_files ... ok
+test core::apply::tests::plan_expands_directories ... ok
+test core::inventory::tests::manual_edits_are_detected ... ok
+test core::inventory::tests::inventory_roundtrip ... ok
+test core::confirmation::tests::fingerprints_are_deterministic_and_change_with_state ... ok
+test core::reconciliation::tests::changed_component_configuration_is_reloaded ... ok
+test core::backup::tests::backup_and_restore_roundtrip ... ok
+test core::apply::tests::restored_original_metadata_comes_from_source_backup ... ok
+test core::reconciliation::tests::path_ownership_matches_component_directory_only ... ok
+test core::reconciliation::tests::interactive_components_are_not_stopped ... ok
+test core::reconciliation::tests::changed_managed_service_is_reloaded ... ok
+test core::reconciliation::tests::changed_absent_service_is_started ... ok
+test core::reconciliation::tests::unknown_equivalence_never_preserves ... ok
+test core::reconciliation::tests::unchanged_configuration_is_preserved_without_signal ... ok
+test core::reconciliation::tests::changed_waybar_content_is_reloaded ... ok
+test core::reconciliation::tests::changed_stylesheet_is_reloaded ... ok
+test core::state::tests::default_state_is_empty ... ok
+test core::reconciliation::tests::changed_unmanaged_service_blocks_instead_of_signalling ... ok
+test core::reconciliation::tests::unchanged_unmanaged_service_is_a_conflict_and_untouched ... ok
+test core::reconciliation::tests::identical_waybar_content_is_preserved_when_compositor_changes ... ok
+test core::recovery::tests::pre_backup_interruption_is_aborted_without_file_changes ... ok
+test core::reconciliation::tests::unchanged_absent_service_is_started_not_preserved ... ok
+test dependencies::backends::pacman::tests::database_lock_helper_does_not_modify_anything ... ok
+test core::state::tests::save_and_load_roundtrip ... ok
+test dependencies::backends::pacman::tests::parses_pacman_sizes ... ok
+test dependencies::policy::tests::qualified_names_are_split ... ok
+test dependencies::policy::tests::rejects_injection_names ... ok
+test core::state::tests::v0_state_is_migrated_and_original_is_preserved ... ok
+test dependencies::inventory::tests::tracks_usage_and_unused_packages ... ok
+test core::transaction::tests::legacy_v0_transaction_is_migrated ... ok
+test core::transaction::tests::ids_are_unique_under_rapid_creation ... ok
+test library::import::tests::limits_are_defined ... ok
+test library::query::tests::search_is_case_insensitive_and_uses_tags ... ok
+test library::integrity::tests::aggregate_hash_is_deterministic ... ok
+test library::integrity::tests::detects_modified_files ... ok
+test library::selection::tests::spec_parsing_prefers_existing_paths ... ok
+test library::storage::tests::package_paths_reject_traversal ... ok
+test library::versions::tests::numeric_version_ordering ... ok
+test core::transaction::tests::phases_persist_and_pending_is_detected ... ok
+test library::versions::tests::stable_is_preferred ... ok
+test manifest::validator::tests::validates_ids ... ok
+test manifest::validator::tests::validates_semver ... ok
+test dependencies::transaction::tests::transaction_persists_phases ... ok
+test remote::archive::tests::validates_tar_paths ... ok
+test remote::archive::tests::rejects_destination_conflicts ... ok
+test library::repair::tests::parses_finding_details ... ok
+test remote::download::tests::revoked_publisher_cannot_authorize_download_from_cached_verified_state ... ok
+test manifest::validator::tests::rejects_unknown_components ... ok
+test remote::cache::tests::cache_info_is_empty_for_missing_cache ... ok
+test remote::provenance::tests::keys_are_stable ... ok
+test remote::publish::tests::archive_paths_strip_current_directory_components ... ok
+test remote::publish::tests::hex_helper_is_available ... ok
+test remote::publish::tests::package_filename_version_excludes_tar_suffix ... ok
+test remote::repository::tests::rejects_duplicate_and_invalid_ids ... ok
+test remote::resolver::tests::parses_remote_references ... ok
+test remote::catalog::tests::parses_and_finds_latest_stable ... ok
+test remote::catalog::tests::rejects_cross_origin_archives ... ok
+test core::recovery::tests::partial_restoration_is_recovered_and_idempotent ... ok
+test library::registry::tests::registry_roundtrip ... ok
+test remote::transport::tests::rejects_invalid_urls ... ok
+test remote::resolver::tests::cached_catalogs_from_removed_repositories_are_not_searchable ... ok
+test remote::state::tests::roundtrip_preserves_sequence ... ok
+test rotation::approval::tests::approval_requires_exact_hash ... ok
+test rotation::backends::systemd::tests::generated_units_are_valid_and_escaped ... ok
+test rotation::collection::tests::create_add_reorder_and_delete ... ok
+test rotation::config::tests::default_is_disabled ... ok
+test rotation::config::tests::rejects_invalid_schedules ... ok
+test rotation::scheduler::tests::daily_runs_once_per_day ... ok
+test rotation::scheduler::tests::missed_execution_skip_policy ... ok
+test rotation::history::tests::retention_preserves_recovery_records ... ok
+test rotation::selection::tests::sequential_wraps_and_commits ... ok
+test rotation::scheduler::tests::calendar_expression_rejects_on_login ... ok
+test rotation::eligibility::tests::eligibility_names_are_stable ... ok
+test system::filesystem::tests::accepts_simple_relative_paths ... ok
+test core::recovery::tests::recovery_rebuilds_inventory_to_restored_snapshot ... ok
+test system::faults::tests::faults_are_noops_without_configuration ... ok
+test rotation::selection::tests::shuffle_avoids_repetition_within_cycle ... ok
+test system::filesystem::tests::atomic_copy_rejects_parent_symlink_before_outside_creation ... ok
+test system::filesystem::tests::atomic_write_creates_parents ... ok
+test system::filesystem::tests::descriptor_relative_open_rejects_symlinked_parent ... ok
+test system::filesystem::tests::rejects_traversal_and_absolute_paths ... ok
+test system::filesystem::tests::timestamp_has_expected_shape ... ok
+test system::locking::tests::different_state_dirs_with_same_config_still_conflict ... ok
+test system::locking::tests::lock_files_are_not_deleted ... ok
+test system::locking::tests::exclusive_lock_blocks_second_acquirer_and_is_released_on_drop ... ok
+test system::locking::tests::same_state_dir_with_different_configs_still_conflicts ... ok
+test system::packages::tests::installs_hint_is_deduplicated ... ok
+test rotation::transaction::tests::transaction_records_pending_state ... ok
+test rotation::recovery::tests::unresolved_transaction_requires_recovery ... ok
+test system::metadata::tests::restores_permissions_and_content_hash ... ok
+test system::packages::tests::pacman_query_output_is_parsed ... ok
+test system::metadata::tests::captures_permissions_and_hash ... ok
+test system::metadata::tests::secure_mode_is_not_world_readable ... ok
+test system::packages::tests::validates_package_names ... ok
+test system::process::tests::managed_signal_paths_have_no_numeric_kill_fallback ... ok
+test system::process::tests::stop_of_an_exited_managed_process_preserves_safety_and_cleans_records ... ok
+test system::process::tests::exited_process_is_reconciled_without_a_signal ... ok
+test remote::trust::tests::trust_is_repository_scoped ... ok
+test system::test_hooks::tests::hooks_are_noops_without_environment ... ok
+test system::process::tests::stale_ownership_records_are_pruned ... ok
+test system::process::tests::verified_managed_process_is_signalled_through_pidfd ... ok
+test remote::signature::tests::verifies_and_rejects_modified_payloads ... ok
+test system::process::tests::identity_mismatch_is_never_signalled ... ok
+test system::process::tests::pidfd_open_failure_refuses_to_signal ... ok
+test system::process::tests::reused_pid_cannot_receive_a_signal ... ok
+test system::process::tests::unmanaged_process_is_not_signalled ... ok
+
+test result: ok. 128 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/main.rs (target/debug/build/ricekit/eae10993d3aa1281/out/ricectl-eae10993d3aa1281)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/backup_test.rs (target/debug/build/ricekit/1fe8821461d23dec/out/backup_test-1fe8821461d23dec)
+
+running 5 tests
+test backup_handles_files_created_during_apply ... ok
+test standalone_backup_uses_managed_list ... ok
+test restore_deletes_files_that_did_not_exist ... ok
+test restore_brings_back_original_and_removes_new_files ... ok
+test backup_records_existing_files_only ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/library_test.rs (target/debug/build/ricekit/281fce0072b36d22/out/library_test-281fce0072b36d22)
+
+running 6 tests
+test json_output_is_valid ... ok
+test remove_protects_the_active_rice ... ok
+test export_rejects_tampered_symlink_without_copying_outside_content ... ok
+test integrity_detects_tampering_and_blocks_apply ... ok
+test import_is_idempotent_and_detects_conflicts ... ok
+test versions_and_favorites_work ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/manifest_test.rs (target/debug/build/ricekit/685d07b114cd8030/out/manifest_test-685d07b114cd8030)
+
+running 9 tests
+test detects_missing_manifest_file ... ok
+test parses_second_example_for_switching ... ok
+test detects_unknown_component ... ok
+test parses_bundled_example ... ok
+test detects_unsupported_schema_version ... ok
+test detects_path_traversal_in_sources ... ok
+test detects_absolute_target_paths ... ok
+test detects_missing_dotfile_source ... ok
+test validates_bundled_example ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/phase4_enospc.rs (target/debug/build/ricekit/17969a959ad18819/out/phase4_enospc-17969a959ad18819)
+
+running 4 tests
+test isolated_cache_publication_reports_enospc ... ok
+test isolated_registry_persistence_failure_is_recoverable ... ok
+test isolated_archive_extraction_reports_enospc ... ok
+test isolated_library_staging_reports_enospc_without_registry_record ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests/phase4_execution_boundary.rs (target/debug/build/ricekit/efe64825aa983e62/out/phase4_execution_boundary-efe64825aa983e62)
+
+running 1 test
+test local_import_info_and_verify_do_not_execute_configuration_sentinels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/phase4_filesystem.rs (target/debug/build/ricekit/b754596cb7cbf478/out/phase4_filesystem-b754596cb7cbf478)
+
+running 1 test
+test source_replacement_after_validation_stays_contained_and_registry_matches ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/phase4_interruption.rs (target/debug/build/ricekit/e6c3642fabcc1cfc/out/phase4_interruption-e6c3642fabcc1cfc)
+
+running 2 tests
+test interrupted_after_package_rename_is_repaired_without_data_loss ... ok
+test interrupted_before_registry_persistence_is_repaired_idempotently ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/remote_security.rs (target/debug/build/ricekit/631041b778cec14d/out/remote_security-631041b778cec14d)
+
+running 13 tests
+test rejects_excessive_directory_depth ... ok
+test rejects_non_empty_staging_directory ... ok
+test extracts_safe_archive ... ok
+test rejects_duplicate_and_conflicting_destinations ... ok
+test rejects_links_and_special_files ... ok
+test rejects_special_permission_bits ... ok
+test rejects_path_traversal ... ok
+test rejects_pax_path_escape ... ok
+test rejects_symlinked_archive_path ... ok
+test rejects_truncated_archive_and_over_limit_compressed_stream ... ok
+test rejects_one_byte_over_production_decompressed_boundary ... ok
+test accepts_exact_production_decompressed_boundary ... ok
+test rejects_archive_entry_count_without_large_files ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.61s
+
+     Running tests/rollback_test.rs (target/debug/build/ricekit/e60319dd898d97a2/out/rollback_test-e60319dd898d97a2)
+
+running 3 tests
+test state_is_not_updated_when_a_backup_cannot_be_created ... ok
+test applying_and_rolling_back_restores_previous_configuration ... ok
+test switching_two_rices_and_rolling_back_twice_returns_to_original ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.04s
+
+     Running tests/rotation_simulation.rs (target/debug/build/ricekit/bc2f9ba9f9ac6ab2/out/rotation_simulation-bc2f9ba9f9ac6ab2)
+
+running 4 tests
+test simulates_365_daily_occurrences_without_duplicates ... ok
+test shuffle_cycles_have_no_repeats_within_a_stable_cycle ... ok
+test simulates_52_weekly_occurrences ... ok
+test history_stays_bounded_and_keeps_recovery_records ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/v011_regression.rs (target/debug/build/ricekit/c16e4e89f8d77d5c/out/v011_regression-c16e4e89f8d77d5c)
+
+running 10 tests
+test lock_allows_only_one_holder_in_100_rounds ... ok
+test new_commands_are_available ... ok
+test transaction_recovery_is_idempotent ... ok
+test dry_run_plan_matches_apply_and_is_inert ... ok
+test permissions_are_preserved ... ok
+test manual_modifications_are_detected ... ok
+test exclusive_concurrent_applies_and_unique_ids ... ok
+test permission_matrix_is_preserved ... ok
+test switching_rices_reconciles_managed_files ... ok
+test recovery_from_every_phase_is_safe ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.20s
+
+     Running tests/verify_components.rs (target/debug/build/ricekit/67ba1f05fb6c0e55/out/verify_components-67ba1f05fb6c0e55)
+
+running 4 tests
+test stale_pid_file_is_not_treated_as_managed ... ok
+test stale_identity_never_signals_an_unrelated_process ... ok
+test managed_process_is_identified_and_stopped_exclusively ... ok
+test immediate_exit_is_detected_during_startup_verification ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.59s
+
+     Running tests/verify_interruptions.rs (target/debug/build/ricekit/31a795f006726640/out/verify_interruptions-31a795f006726640)
+
+running 3 tests
+test batch_recovery_is_deterministic ... ok
+test rollback_and_recover_interrupts_are_safe ... ok
+test real_signals_during_apply_are_recovered ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.51s
+
+     Running tests/verify_migration.rs (target/debug/build/ricekit/1488c63efd346758/out/verify_migration-1488c63efd346758)
+
+running 4 tests
+test unknown_permissions_are_not_invented ... ok
+test old_backup_without_metadata_sidecar_restores_content ... ok
+test damaged_v0_state_is_reported ... ok
+test valid_v0_state_is_migrated_once_and_preserved ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.03s
+
+     Running tests/verify_security.rs (target/debug/build/ricekit/3f9d07966cdc75d4/out/verify_security-3f9d07966cdc75d4)
+
+running 4 tests
+test symlink_swapped_after_validation_is_rejected ... ok
+test directory_swapped_after_validation_is_rejected ... ok
+test traversal_absolute_and_symlinks_are_rejected ... ok
+test special_files_and_read_only_targets_are_handled ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/build/ricekit-gui/8c9edb65a7e99136/out/ricekit_gui-8c9edb65a7e99136)
+
+running 11 tests
+test preview::tests::protocol_output_limit_is_bounded_by_policy ... ok
+test preview::tests::rejects_malformed_helper_protocol ... ok
+test tests::library_filter_matches_query_and_flags ... ok
+test tests::explicit_path_entry_validation_is_strict_and_shell_free ... ok
+test preview::tests::rejects_untrusted_helper_locations ... ok
+test preview::tests::rejects_corrupt_cache_records ... ok
+test tests::metadata_is_rendered_as_inert_plain_text ... ok
+test tests::metadata_length_is_bounded ... ok
+test tests::preview_rejects_unsupported_and_oversized_files ... ok
+test preview::tests::pre_exec_closes_inherited_fd_and_keeps_standard_streams ... ok
+test preview::tests::cancellation_terminates_decoder_process_group ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/main.rs (target/debug/build/ricekit-gui/3424247948fcea2b/out/ricekit-3424247948fcea2b)
+
+running 6 tests
+test worker::tests::correlation_ids_are_unique ... ok
+test app::tests::leaving_a_page_cancels_all_preview_workers ... ok
+test worker::tests::session_context_capture_is_read_only ... ok
+test worker::tests::rollback_review_worker_returns_a_plan ... ok
+test worker::tests::plan_worker_delivers_error_for_unknown_package ... ok
+test worker::tests::verify_worker_requires_the_shared_library_lock ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/ricekit-preview.rs (target/debug/build/ricekit-gui/ae43d38c88704298/out/ricekit_preview-ae43d38c88704298)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ricekit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ricekit_gui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

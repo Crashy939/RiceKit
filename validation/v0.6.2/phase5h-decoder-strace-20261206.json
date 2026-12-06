@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "vm": "gatea-recovered-auth.20261202.qcow2 with snapshot=on; SSH 2233; original QCOW2 untouched",
+  "tool": "strace 7.3-1 from the official Arch repository",
+  "ordinary_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+  "fixture_sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+  "command": "strace -ff -ttt -s 256 -e trace=process,execve,desc,signal -o /tmp/gatec-strace-preview ricekit-preview --decode-stdin webp",
+  "result": "PASS_WITH_SCOPE: preview helper exit 0; 36-byte RKP1 output; no stderr; all trace files exported",
+  "chain_observed": [
+    "ordinary ricekit-preview",
+    "Glycin loader selection",
+    "bwrap exec fallback /usr/local/sbin -> /usr/local/bin -> /usr/bin",
+    "glycin-image-rs --dbus-fd 9",
+    "loader worker threads and descendant lifecycle"
+  ],
+  "sandbox_arguments_observed": "--unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --setenv HOME /tmp-home --setenv XDG_RUNTIME_DIR /tmp-run --seccomp 10",
+  "namespace_creation_observed": "clone(CLONE_NEWNS|CLONE_NEWCGROUP|CLONE_NEWUTS|CLONE_NEWIPC|CLONE_NEWUSER|CLONE_NEWPID|CLONE_NEWNET|SIGCHLD)",
+  "descriptor_observation": "loader received dbus-fd 9; memfd_create glycin-frame observed; helper closes inherited descriptors before exec",
+  "termination_observation": "bwrap and loader descendants were killed by die-with-parent after helper exit; no post-run glycin/bwrap/ricekit-preview process remained",
+  "resource_observation": "The Glycin sandbox-launch child (PID 545) emitted Error setrlimit(RLIMIT_AS) before execve(/usr/bin/bwrap): prlimit64 requested 1090168422 bytes for both soft and hard limits and returned EPERM. RiceKit's helper had already set 256 MiB for both limits successfully. The warning is not strace interference and does not prove resource-limit equivalence.",
+  "untraced_control": "preview exit 0; 36-byte RKP1 output; empty stderr; no post-run glycin/bwrap/ricekit-preview process",
+  "qualification": "PARTIAL/BLOCKED: resource warning diagnosed as a nested Glycin limit-raise rejection; strace still does not provide a trusted active-loader pause or complete in-sandbox positive/negative sentinels; no decoder PASS claimed",
+  "trace_directory": "decoder-strace-20261206/",
+  "additional_tools_installed": false,
+  "security_policy_changed": false,
+  "production_binary_changed": false,
+  "resource_diagnosis_evidence": "phase5j-resource-limits-20261206.json",
+  "resource_trace_directory": "decoder-strace-resource-20261206/",
+  "resource_trace_manifest_sha256": "82878437b3c076cce2a5b8c005464c233c4ee50a4c401bba1cd2a3e4e11878e9"
+}

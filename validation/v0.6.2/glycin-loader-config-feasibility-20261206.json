@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-06",
+  "objective": "Source-level feasibility of a trusted private Glycin external-loader configuration",
+  "decision": "PARTIAL",
+  "owner_option": "OPTION_A_RETAIN_GLYCIN_BWRAP",
+  "implementation_or_deployment": "NOT_PERFORMED",
+  "source": {
+    "glycin_release": "2.2.6",
+    "glycin_source_archive_sha256": "6a114aa1117ec2d7bd578c8cefd235d993304dedfd1a62575dc31be9a146b791",
+    "glycin_core_crate": "4.0.5",
+    "glycin_core_crate_sha256": "fdade20eb67ac75b5c306a99c594155e1096ea7aa536741f64158afa1ffdeb36",
+    "config_rs_sha256": "02161753524159f35790c6b8c77f073834a0ac5ba723cc7983ab751ea2c72d80",
+    "sandbox_rs_sha256": "250152c162920947fd4462619ae115b04b83c4cd3727f8bbc03f97b44cb25cf4",
+    "glycin_h_sha256": "6aef5e96765a58b151ebc08c9fad35c84a2784c32fd6776ee974cf6930bd574d",
+    "ricekit_preview_rs_sha256": "19fccb9c87cfec4e8feda88b9cb439f90687b41ad048db8becd7d415ee4037e0"
+  },
+  "deployed_arch_evidence": {
+    "basis": "retained Phase 5J trace from the snapshot-protected validation guest; no VM restart in this source-only batch",
+    "glycin": "2.2.6",
+    "bubblewrap": "0.13.1",
+    "loader_path": "/usr/lib/glycin-loaders/2+/glycin-image-rs",
+    "loader_sha256": "bf04e0cc4cd450778f11ed5e270fdc7008826e0a369406112cc1bf1950bd127f",
+    "bwrap_path": "/usr/bin/bwrap",
+    "bwrap_sha256": "33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83",
+    "observed_config_dirs": [
+      "/home/tester/.local/share/glycin-loaders/2+/conf.d",
+      "/usr/local/share/glycin-loaders/2+/conf.d",
+      "/usr/share/glycin-loaders/2+/conf.d"
+    ],
+    "observed_loader_exec": "/usr/lib/glycin-loaders/2+/glycin-image-rs",
+    "observed_sandbox_prefix": "--unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --seccomp",
+    "evidence": "phase5j-resource-limits-20261206.json; decoder-strace-resource-20261206/"
+  },
+  "configuration_model": {
+    "override": "GLYCIN_DATA_DIR selects only one data root",
+    "normal_discovery": "GLib user data directory followed by system data directories; XDG_DATA_HOME/XDG_DATA_DIRS feed those GLib locations",
+    "relative_path": "glycin-loaders/2+/conf.d/*.conf",
+    "duplicate_mime_precedence": "first loaded entry wins; builtins precede external entries; user data precedes system data",
+    "cache_scope": "one Config cache per Glycin process",
+    "exec_resolution": "canonicalize existing Exec path, otherwise retain path; execute directly without a shell",
+    "expose_base_dir": "adds an input parent mount only when enabled and a file source has a path",
+    "fontconfig": "adds font/config/cache mounts only when enabled",
+    "protocol": "peer-to-peer D-Bus over a Unix socket; loader receives --dbus-fd N; upstream macro supplies protocol entry point"
+  },
+  "c_api_surface": {
+    "available": ["gly_loader_new_for_bytes", "gly_loader_set_sandbox_selector", "gly_loader_load"],
+    "loader_config_selector": "NOT_EXPOSED",
+    "trusted_barrier": "NOT_EXPOSED",
+    "process_or_socket_handle": "NOT_EXPOSED"
+  },
+  "production_trust_review": {
+    "preview_spawn_env": "env_clear plus fixed PATH/HOME/XDG paths/GIO_USE_VFS/LC_ALL",
+    "glycin_data_dir_reaches_production_helper": false,
+    "custom_xdg_data_reaches_production_helper": false,
+    "descriptor_boundary": "close_range(3, UINT_MAX)",
+    "package_controlled_loader_selection": "NOT_DEMONSTRATED",
+    "manual_direct_helper_environment": "can select alternate Glycin config if invoked outside the ordinary GUI; outside the ordinary GUI threat path"
+  },
+  "diagnostic_design": {
+    "private_config": "FEASIBLE through integration-only GLYCIN_DATA_DIR",
+    "protocol_compatible_loader": "FEASIBLE with pinned glycin-utils/glycin-core protocol implementation",
+    "same_bwrap_construction": "EXPECTED but must be captured and compared",
+    "active_synchronization_under_current_production_path": "NOT_AVAILABLE",
+    "reason": "production helper discards stderr and C API exposes no trusted barrier or loader handle",
+    "direct_sentinels": "NOT_EXECUTED",
+    "deadline": "NOT_EXECUTED",
+    "two_gui_cancellation": "NOT_EXECUTED"
+  },
+  "equivalence_requirements": [
+    "Bubblewrap executable and complete arguments",
+    "Mounts and namespaces",
+    "credentials and capabilities",
+    "seccomp filter",
+    "cleared and inherited environment",
+    "descriptor closure and D-Bus descriptor",
+    "AS/CPU/FSIZE/NOFILE limits",
+    "parent-death, cancellation, reaping",
+    "protocol and cache publication"
+  ],
+  "authorization_required_before_next_step": [
+    "build private protocol-compatible diagnostic loader",
+    "create private GLYCIN_DATA_DIR in snapshot guest",
+    "add diagnostic-only synchronization channel absent from ordinary binaries",
+    "run through integration-only Glycin/Bubblewrap path"
+  ],
+  "product_defect_demonstrated": false,
+  "gate_c": "PARTIAL",
+  "gate_d": "SKIPPED_NOT_STARTED",
+  "security_constraints_preserved": {
+    "resource_limits": "AS=256MiB;CPU=6s;FSIZE=160MiB;NOFILE=64",
+    "sandbox_weakened": false,
+    "ordinary_loader_replaced": false,
+    "host_modified": false,
+    "original_qcow2_modified": false,
+    "real_install_enabled": false,
+    "unattended_rotation_enabled": false,
+    "release_tag_created": false
+  }
+}

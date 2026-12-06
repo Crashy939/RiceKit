@@ -6,6 +6,7 @@
 
 pub mod apply;
 pub mod backup;
+pub mod confirmation;
 pub mod inventory;
 pub mod planner;
 pub mod reconciliation;

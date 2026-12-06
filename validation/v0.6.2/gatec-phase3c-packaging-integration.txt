@@ -1,0 +1,6 @@
+integration CLI
+error: target/gatec-phase3c-integration/release/ricectl contains integration-test fault hooks
+       build packaging artefacts from an ordinary release build
+integration GUI
+error: target/gatec-phase3c-integration/release/ricekit contains integration-test fault hooks
+       build packaging artefacts from an ordinary release build

@@ -1,0 +1,19 @@
+{
+  "source_widget": "gtk::Entry from explicit_path_row()",
+  "source_label": "Rice directory path",
+  "source_id": "import-from-path-path",
+  "editable_state": "GTK default editable Entry; production callback reads entry.text()",
+  "live_states": ["editable", "focusable", "sensitive", "showing", "visible"],
+  "atspi_tree": {
+    "search_control": "role=entry, name='', EditableText available",
+    "rice_directory_control": "role=text, name='Rice directory path', no independently usable entry exposed",
+    "import_button": "role=button, name='Import from path'"
+  },
+  "atspi_helper_result": "Writing the exposed text node does not populate the visible GTK Entry; activating the button yields Invalid path / A path is required",
+  "qmp_result": "QMP pointer and keyboard events did not transfer focus from the search control to the visible path Entry in the recovered session",
+  "focus_api_result": "AT-SPI grab_focus on the exposed path text node returned atspi_error; the Refresh button remained the only observed focused control",
+  "worker_reached": false,
+  "library_lock_reached": false,
+  "production_change": false,
+  "classification": "ENVIRONMENTAL_ACCESSIBILITY_BLOCKER"
+}
