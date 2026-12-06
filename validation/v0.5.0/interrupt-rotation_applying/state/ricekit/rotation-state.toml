@@ -1,8 +1,0 @@
-schema_version = 1
-cursor = 0
-shuffle_remaining = []
-shuffle_cycle = 0
-paused = true
-pause_reason = "rotation recovery required"
-consecutive_failures = 0
-recovery_required = true

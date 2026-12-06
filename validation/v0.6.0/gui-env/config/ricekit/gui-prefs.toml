@@ -1,7 +1,0 @@
-startup_page = "settings"
-width = 1100
-height = 760
-restore_window_size = true
-theme = "dark"
-reduced_motion = false
-preview_density = false

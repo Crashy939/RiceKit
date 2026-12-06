@@ -1,9 +1,0 @@
-{
-    "layer": "top",
-    "height": 30,
-    "modules-left": ["hyprland/workspaces"],
-    "modules-center": ["clock"],
-    "clock": {
-        "format": "{:%d/%m %H:%M}"
-    }
-}
