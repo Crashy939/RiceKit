@@ -5,30 +5,70 @@
 //! headless unit tests. They enforce the security boundaries that the widgets
 //! rely on before any untrusted package content reaches a GTK widget.
 
-use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
-pub const MAX_PREVIEW_BYTES: u64 = 16 * 1024 * 1024;
+pub mod preview;
+
 pub const MAX_TEXT_CHARS: usize = 4096;
 
-/// Bounded pre-check before any image decoder sees an untrusted preview.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PathEntryKind {
+    Directory,
+    File,
+}
+
+/// Validate a path entered explicitly by the user.
 ///
-/// GTK's `Picture` widget is only given a path after this check passes. SVG is
-/// rejected outright: untrusted packages must never cause active SVG content
-/// to be rendered by the application.
-pub fn preview_allowed(path: &Path) -> bool {
-    let Ok(metadata) = fs::metadata(path) else {
-        return false;
-    };
-    if !metadata.is_file() || metadata.len() > MAX_PREVIEW_BYTES {
-        return false;
+/// The GUI passes the resulting path directly to the existing engine worker;
+/// this function deliberately performs no shell expansion, interpolation or
+/// command execution.
+pub fn validate_path_entry(input: &str, kind: PathEntryKind) -> Result<PathBuf, String> {
+    let trimmed = input.trim();
+    if trimmed.is_empty() {
+        return Err("A path is required.".to_string());
     }
-    let extension = path
-        .extension()
-        .and_then(|value| value.to_str())
-        .unwrap_or("")
-        .to_ascii_lowercase();
-    matches!(extension.as_str(), "png" | "webp" | "jpg" | "jpeg")
+    let path = PathBuf::from(trimmed);
+    if !path.is_absolute() {
+        return Err("Enter an absolute path.".to_string());
+    }
+    let valid = match kind {
+        PathEntryKind::Directory => path.is_dir(),
+        PathEntryKind::File => path.is_file(),
+    };
+    if !valid {
+        return Err(format!(
+            "Path does not name an existing {}: {trimmed}",
+            match kind {
+                PathEntryKind::Directory => "directory",
+                PathEntryKind::File => "file",
+            }
+        ));
+    }
+    Ok(path)
+}
+
+pub fn library_filter_matches(
+    metadata: &str,
+    query: &str,
+    favorites: bool,
+    compatible: bool,
+) -> bool {
+    let metadata = metadata.to_ascii_lowercase();
+    let query = query.to_ascii_lowercase();
+    metadata.contains(&query)
+        && (!favorites || metadata.contains("favorite=true"))
+        && (!compatible || metadata.contains("integrity=verified"))
+}
+
+/// Returns true only when the shared content policy authorizes a sandboxed
+/// decoder and the separate helper executable is available beside RiceKit.
+/// The helper is intentionally required at runtime; a missing deployment
+/// falls back to the inert placeholder.
+pub fn preview_allowed(path: &Path) -> bool {
+    matches!(
+        ricekit::content::preview_decision(path),
+        ricekit::content::PreviewDecision::SandboxUnavailable
+    ) && preview::helper_available()
 }
 
 /// Render untrusted package metadata as inert plain text.
@@ -64,11 +104,11 @@ mod tests {
     fn preview_rejects_unsupported_and_oversized_files() {
         let root = tempfile::tempdir().unwrap();
         let good = root.path().join("preview.webp");
-        fs::write(&good, b"small").unwrap();
-        assert!(preview_allowed(&good));
+        std::fs::write(&good, b"small").unwrap();
+        assert_eq!(preview_allowed(&good), preview::helper_available());
 
         let svg = root.path().join("preview.svg");
-        fs::write(&svg, b"small").unwrap();
+        std::fs::write(&svg, b"small").unwrap();
         assert!(!preview_allowed(&svg));
 
         let missing = root.path().join("missing.png");
@@ -76,8 +116,9 @@ mod tests {
 
         // Oversized compressed data is rejected before any decoder runs.
         let oversized = root.path().join("preview.png");
-        let file = fs::File::create(&oversized).unwrap();
-        file.set_len(MAX_PREVIEW_BYTES + 1).unwrap();
+        let file = std::fs::File::create(&oversized).unwrap();
+        file.set_len(ricekit::content::MAX_PREVIEW_BYTES + 1)
+            .unwrap();
         assert!(!preview_allowed(&oversized));
     }
 
@@ -97,5 +138,28 @@ mod tests {
     fn metadata_length_is_bounded() {
         let long = "x".repeat(MAX_TEXT_CHARS * 2);
         assert_eq!(plain_text(&long, false).len(), MAX_TEXT_CHARS);
+    }
+
+    #[test]
+    fn explicit_path_entry_validation_is_strict_and_shell_free() {
+        let root = tempfile::tempdir().unwrap();
+        let file = root.path().join("key.pub");
+        std::fs::write(&file, "public-key").unwrap();
+        assert_eq!(
+            validate_path_entry(file.to_str().unwrap(), PathEntryKind::File).unwrap(),
+            file
+        );
+        assert!(validate_path_entry("$HOME/key.pub", PathEntryKind::File).is_err());
+        assert!(validate_path_entry("relative/path", PathEntryKind::Directory).is_err());
+        assert!(validate_path_entry(file.to_str().unwrap(), PathEntryKind::Directory).is_err());
+    }
+
+    #[test]
+    fn library_filter_matches_query_and_flags() {
+        let remote = "remote-theme remote theme gatea favorite=false integrity=verified";
+        assert!(library_filter_matches(remote, "REMOTE-THEME", false, false));
+        assert!(!library_filter_matches(remote, "other", false, false));
+        assert!(!library_filter_matches(remote, "remote", true, false));
+        assert!(library_filter_matches(remote, "remote", false, true));
     }
 }

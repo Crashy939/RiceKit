@@ -1,0 +1,104 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-05",
+  "scope": "Gate C Phase 5C targeted native-runtime closure; Gate D not started",
+  "production_source_changed": false,
+  "loader_diagnostics": {
+    "status": "PARTIAL",
+    "ordinary_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+    "fixture": "4096x4096 lossless WebP; guest_sha256=89afff01b2138cd419c371be4e81093854f4fcaf53bc722c831d1d4e79f70d98",
+    "actual_chain": "ordinary ricekit-preview -> Bubblewrap -> nested Bubblewrap -> /usr/lib/glycin-loaders/2+/glycin-image-rs",
+    "evidence": {
+      "process_chain_sha256": "d2042670620011162a4f67b9df04e3d1dd3904acc10625d1900850bb18076456",
+      "process_details_sha256": "3be4bb10f6df0b92f648f4ff7be0f2001c264c78ab471440fa8b33cc002b8fe2"
+    },
+    "observed_controls": [
+      "inner loader had distinct mount, network, PID, user, IPC, UTS and cgroup namespaces",
+      "inner loader route table was empty while the outer helper had the guest route",
+      "inner loader HOME was /tmp-home and command line contained --clearenv and --seccomp 10",
+      "production helper limits observed: 256 MiB address space, 6 s CPU, 160 MiB file size, 64 open files",
+      "standard streams and Glycin private protocol descriptors were the only observed loader descriptors"
+    ],
+    "open": "Direct endpoint, desktop-IPC and arbitrary-inherited-FD probes against the short-lived real Glycin process remain unclosed; no equivalence PASS is claimed."
+  },
+  "actual_loader_deadline": {
+    "status": "PARTIAL",
+    "result": "The real 4096x4096 helper exited with zero protocol output and a Glycin remote I/O/resource error before the five-second deadline; this is contained failure evidence, not timeout acceptance.",
+    "stderr_sha256": "c802d5d2077e9d9a16870d7059cf601b5de01b7736025de3a70eefcd62672ac8",
+    "controlled_deadline_regression": "PASS retained from preview.rs; it is not substituted for actual Glycin timeout evidence."
+  },
+  "two_gui_cancellation": {
+    "status": "PARTIAL",
+    "gui_a_pid": 2290,
+    "gui_b_pid": 4727,
+    "ordinary_gui_hash": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "evidence": {
+      "two_gui_refresh_capture_sha256": "f7582461a3e017c63e71818bf9ff85b391c96464804fbd700c294e65e2a75601",
+      "gui_b_helper_capture_sha256": "4439fac69e67da8d88e8fa81b9f6c0fe2fdcd029d3893872903552508568ede0"
+    },
+    "observed": "Both GUI processes were alive; GUI B produced two active ricekit-preview helpers and nested Bubblewrap/Glycin descendants, and GUI A subsequently produced two active helpers. The native close path was exercised in prior Phase 5B evidence.",
+    "limitation": "A single capture did not prove one active decoder owned by each GUI at the same instant; per-instance cancellation and complete repeated orphan acceptance remain open."
+  },
+  "resource_failure": {
+    "status": "PARTIAL_PASS",
+    "fixture": "phase5c-gui-a@1.0.0 and phase5c-gui-b@1.0.0, each with a 4096x4096 WebP",
+    "ordinary_gui_observation": "Library displayed No preview for both adversarial fixture cards and remained alive",
+    "cache_observation": "Only the existing valid 32-byte thumbnail record and .cache.lock remained; no oversized record was published",
+    "follow_up": "Valid preview restoration and follow-up decode remain PASS in Phase 5B evidence; this batch did not reclassify that retained result.",
+    "verification": "ordinary ricectl status reported no active rice and zero managed files; recover --dry-run reported no transactions requiring recovery"
+  },
+  "archive_file_publication": {
+    "status": "PASS",
+    "test": "tests/phase5_publication.rs::archive_file_publication_failure_leaves_no_partial_archive_and_retries",
+    "result": "A permission failure at the real archive destination left no partial archive, preserved the source, and a retry after fixture restoration succeeded.",
+    "test_source_sha256": "b50b3e76106478ea973fd3955fcac2c93ad801da60e22192ec0ef8c8f2d2696a"
+  },
+  "execution_sentinels": {
+    "status": "PARTIAL",
+    "retained": "Local CLI import/info/verify sentinel absence and integration-only signed Discover evidence remain valid.",
+    "open": "A dedicated current remote/download GUI positive-control sentinel and complete EXEC-01..06 matrix are not promoted from unrelated successful downloads."
+  },
+  "performance": {
+    "status": "PARTIAL",
+    "retained": "Ordinary binary sizes, guest startup/PSS observations and two-helper PSS remain recorded in Phase 5B.",
+    "not_executed": [
+      "multiple cold/warm intrinsic GUI timings",
+      "1000-record browse/search/scroll workload",
+      "complete two-GUI aggregate memory and descendant peak sampling",
+      "installed sandbox runtime footprint",
+      "cache eviction and cancellation latency matrix"
+    ]
+  },
+  "final_vm_state": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "snapshot_mode": true,
+    "ordinary_gui_pid": 2290,
+    "active_rice": "none",
+    "managed_files": 0,
+    "recovery_required": false,
+    "test_owned_second_gui_and_loopback_server": "stopped",
+    "original_qcow2_modified": false,
+    "real_install_enabled": false,
+    "unattended_rotation_enabled": false
+  },
+  "traceability": {
+    "workspace_tests": "222 passed, 0 failed, 0 ignored",
+    "test_log_sha256": "2e3b66341d34d9023b4f2b2ea999d516b1d081d92e23a2dead98cf601d124266",
+    "snapshot": "gate-c-phase5-source-snapshot-20261205.tar",
+    "snapshot_sha256": "7bfb8b73ddc2db157daaa819a5e7fd638ccf14b985ced4bc712651adac53a101",
+    "snapshot_entries": 1212,
+    "snapshot_check_log_sha256": "46dc7dc7594e985515dadb38f1c157bd418b639618f37075b388c35fc24693e0",
+    "confirmation_source_sha256": "23c80ae896a6099e0a996914c38552e122fb391f0d9bfc3ab02488ad2081a751",
+    "ordinary_cli_sha256": "2684d31d6d238176c0d424e2f3b6b476e79c0251d30208601fc1879e51ce2aa7",
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "ordinary_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+    "ordinary_packaging": "PASS",
+    "integration_packaging": "REJECTED",
+    "gate_d": "SKIPPED_NOT_STARTED"
+  },
+  "gate_c_decision": "PARTIAL",
+  "acceptance_matrix": "gatec-acceptance-blockers-20261205.md",
+  "acceptance_matrix_sha256": "3ff475ab1e0cb2601613cff7aff7c3f57be4719b58388f53052265777b4b0363",
+  "acceptance_option": "OPTION_A_RETAIN_PARTIAL",
+  "option_b_status": "NOT_APPLIED_REQUIRES_EXPLICIT_OWNER_AUTHORIZATION"
+}

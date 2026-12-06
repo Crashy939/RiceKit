@@ -1,0 +1,10 @@
+{
+  "scenario": "CON-11 GUI collection creation versus CLI collection creation",
+  "repetitions": [
+    {"repetition": 1, "gui_collection": "con11-gui-20261203-r1", "cli_collection": "con11-cli-20261203-r1", "checkpoint": "lock_acquired", "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)", "gui_result": "COMPLETED", "gui_collection_state": "0 pinned package(s)", "cli_collection_state": "not found", "qualifies": true},
+    {"repetition": 2, "gui_collection": "con11-gui-20261203-r2", "cli_collection": "con11-cli-20261203-r2", "checkpoint": "lock_acquired", "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)", "gui_result": "COMPLETED", "gui_collection_state": "0 pinned package(s)", "cli_collection_state": "not found", "qualifies": true},
+    {"repetition": 3, "gui_collection": "con11-gui-20261203-r3", "cli_collection": "con11-cli-20261203-r3", "checkpoint": "lock_acquired", "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)", "gui_result": "COMPLETED", "gui_collection_state": "0 pinned package(s)", "cli_collection_state": "not found", "qualifies": true}
+  ],
+  "final_state": "Three GUI collections persisted; no CLI competitor collection created; no active rice; managed files 0",
+  "operation": "Create collection"
+}

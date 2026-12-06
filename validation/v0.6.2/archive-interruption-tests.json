@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "tests": {
+    "ARC-14": "PASS: deterministic SIGKILL after the first archive payload write left partial staging, ordinary cache clean removed the incomplete state, and retry import plus verify succeeded",
+    "ARC-15": "PASS: actual disposable ENOSPC during extraction in a private tmpfs namespace",
+    "ARC-16": "PASS: permission failure at the real archive destination left no partial archive and retry succeeded"
+  },
+  "library_publication_tests": {
+    "LIB-INT-01": "PASS: interruption after package publication repaired without data loss",
+    "LIB-INT-02": "PASS: interruption before registry persistence repaired idempotently",
+    "LIB-PUB-FAIL-01": "PASS: package-file publication rename failed under an isolated read-only destination; existing version remained intact, no new registry entry was created, and retry succeeded"
+  },
+  "evidence": {
+    "regression_log": "phase5-regression-final.txt",
+    "regression_log_sha256": "7dbd0e3393d211808d201d6f57851a3af787f5fdff9d734b9c6aaee897f103a2",
+    "interruption_source": "tests/phase4_interruption.rs",
+    "interruption_source_sha256": "e5bd3332499f823ec5fd757a8c0de3e1af5e6267baffd2b97a5d358369b5e09c",
+    "phase5_archive_interruption_source": "tests/phase5_archive_interruption.rs",
+    "phase5_archive_interruption_source_sha256": "84342ea5f70b55b69a281eb24db41bdee95b02eb8a3ba6994d53ddbb4fcbde73",
+    "phase5_publication_source": "tests/phase5_publication.rs",
+    "phase5_publication_source_sha256": "b50b3e76106478ea973fd3955fcac2c93ad801da60e22192ec0ef8c8f2d2696a"
+  },
+  "reason": "Archive extraction interruption and archive-file publication failure are current PASS results, each backed by a dedicated Phase 5 test. Package-file publication remains separately covered by the library publication evidence."
+}

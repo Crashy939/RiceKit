@@ -1,0 +1,2 @@
+1796539457.626917 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796539458.119352 +++ exited with 0 +++

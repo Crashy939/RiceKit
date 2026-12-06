@@ -1,0 +1,2 @@
+1796545781.275411 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545783.020483 +++ killed by SIGKILL +++

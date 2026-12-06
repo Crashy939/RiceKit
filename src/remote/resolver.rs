@@ -8,6 +8,7 @@ use crate::library::registry::Registry;
 use crate::system::filesystem::RicekitPaths;
 
 use super::catalog::{Catalog, CatalogPackage};
+use super::repository::Repositories;
 use super::state::RemoteState;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -66,29 +67,36 @@ pub fn load_catalog(paths: &RicekitPaths, repository: &str) -> Result<Catalog> {
     Catalog::parse(&bytes)
 }
 
+/// Returns repositories that are still configured and enabled. Cached
+/// catalogs are deliberately not treated as repository registrations: a
+/// removed repository may leave historical cache files behind, but those
+/// files must never become selectable input for a new operation.
+fn active_repository_ids(paths: &RicekitPaths) -> Result<Vec<String>> {
+    let repositories = Repositories::load(paths)?;
+    Ok(repositories
+        .repositories
+        .into_iter()
+        .filter(|repository| repository.enabled)
+        .map(|repository| repository.id)
+        .collect())
+}
+
 /// Finds a package in one repository or across all cached catalogs.
 pub fn find_package(
     paths: &RicekitPaths,
     package: &PackageRef,
 ) -> Result<(String, Catalog, CatalogPackage)> {
+    let active = active_repository_ids(paths)?;
     let mut candidates = Vec::new();
     if let Some(repository) = &package.repository {
+        if !active.iter().any(|configured| configured == repository) {
+            return Err(RiceKitError::Validation(format!(
+                "repository is not configured or enabled: {repository}"
+            )));
+        }
         candidates.push(repository.clone());
     } else {
-        let dir = paths.cache_home.join("ricekit/remote/catalogs");
-        if let Ok(entries) = fs::read_dir(dir) {
-            for entry in entries.filter_map(|entry| entry.ok()) {
-                if entry.path().extension().and_then(|value| value.to_str()) == Some("toml") {
-                    candidates.push(
-                        entry
-                            .file_name()
-                            .to_string_lossy()
-                            .trim_end_matches(".toml")
-                            .to_string(),
-                    );
-                }
-            }
-        }
+        candidates.extend(active);
     }
     candidates.sort();
     let mut found = Vec::new();
@@ -133,18 +141,9 @@ pub fn search_cached(
     let needle = query.trim().to_ascii_lowercase();
     let registry = Registry::load(paths)?;
     let remote_state = RemoteState::load(paths)?;
-    let dir = paths.cache_home.join("ricekit/remote/catalogs");
+    let active = active_repository_ids(paths)?;
     let mut hits = Vec::new();
-    let entries = match fs::read_dir(&dir) {
-        Ok(entries) => entries,
-        Err(_) => return Ok(hits),
-    };
-    for entry in entries.filter_map(|entry| entry.ok()) {
-        let repo = entry
-            .file_name()
-            .to_string_lossy()
-            .trim_end_matches(".toml")
-            .to_string();
+    for repo in active {
         if repository.map(|value| value != repo).unwrap_or(false) {
             continue;
         }
@@ -208,6 +207,19 @@ pub fn search_cached(
 mod tests {
     use super::*;
 
+    fn test_paths() -> RicekitPaths {
+        let root = tempfile::tempdir().unwrap();
+        let root = Box::leak(Box::new(root));
+        let paths = RicekitPaths::new(
+            root.path().join("config"),
+            root.path().join("data"),
+            root.path().join("state"),
+            root.path().join("cache"),
+        );
+        paths.ensure_all().unwrap();
+        paths
+    }
+
     #[test]
     fn parses_remote_references() {
         let reference = parse_ref("community/tokyo-night@1.1.0").unwrap();
@@ -215,5 +227,39 @@ mod tests {
         assert_eq!(reference.id, "tokyo-night");
         assert_eq!(reference.version.as_deref(), Some("1.1.0"));
         assert!(parse_ref("../bad").is_err());
+    }
+
+    #[test]
+    fn cached_catalogs_from_removed_repositories_are_not_searchable() {
+        let paths = test_paths();
+        let mut repositories = Repositories {
+            schema_version: 1,
+            repositories: Vec::new(),
+        };
+        repositories
+            .add(super::super::repository::RepositoryRecord {
+                id: "current".into(),
+                name: "Current".into(),
+                url: "https://example.org/index.toml".into(),
+                enabled: true,
+                priority: 100,
+                signature_required: true,
+                trusted_key: None,
+                last_sync: None,
+                last_error: None,
+            })
+            .unwrap();
+        repositories.save(&paths).unwrap();
+        let catalogs = paths.cache_home.join("ricekit/remote/catalogs");
+        fs::create_dir_all(&catalogs).unwrap();
+        fs::write(
+            catalogs.join("removed.toml"),
+            "schema_version = 1\n[repository]\nid = \"removed\"\nname = \"Removed\"\ndescription = \"test\"\nsequence = 1\ngenerated_at = \"2026-11-29T00:00:00Z\"\nexpires_at = \"2099-01-01T00:00:00Z\"\n[[packages]]\nid = \"obsolete-theme\"\nname = \"Obsolete Theme\"\nversion = \"1.0.0\"\narchive = \"packages/obsolete.tar.zst\"\narchive_sha256 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\narchive_size = 100\n",
+        )
+        .unwrap();
+        assert!(search_cached(&paths, "obsolete", None, false)
+            .unwrap()
+            .is_empty());
+        assert!(find_package(&paths, &parse_ref("removed/obsolete-theme").unwrap()).is_err());
     }
 }

@@ -1,0 +1,1 @@
+sha256sum: '/home/tester/.cache/ricekit/previews/*-640x640-preview-policy-v1-fail-closed.thumb': No such file or directory

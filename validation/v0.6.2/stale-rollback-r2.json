@@ -1,0 +1,13 @@
+{
+  "scenario": "rollback_stale_confirmation",
+  "result": "PASS",
+  "binary_sha256": "60f6bd6482964c3f887b2e62e0b11846cc9c6fc496ef0795113359ad90873324",
+  "gui_pid": 6816,
+  "backup_id": "20261204-022420-6816-18edebc599562c7f",
+  "effective_destination": "hypr/hyprland.lua",
+  "reviewed_fingerprint": "34c73099fa26cb8423d1606a75e8be24327efb55d7d02c19f549f7a288af74d4",
+  "external_change_sha256": "a3d34c587c169786b141f83d496fe263680fc978bb6a044ef6e8e937880c1b33",
+  "observed_result": "STALE_PLAN_REJECTED",
+  "unauthorized_restoration": false,
+  "fresh_rollback": "attempted after stale rejection; manual-modification protection correctly refused overwrite until fixture restoration"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CON-05",
+    "repetition": 1,
+    "hook": "lock_acquired",
+    "held_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 RICEKIT_IMPORT_SOURCE=/tmp/gatea-con05-r1 bash /home/tester/ricekit-validation/scripts/run_gui_import_hold.sh",
+    "competing_command": "su - tester -c 'XDG_RUNTIME_DIR=/run/user/1000 /home/tester/ricekit-validation/bin/ordinary/ricectl import /tmp/gatea-con05-r1 2>&1'",
+    "timeout_seconds": 180
+  },
+  {
+    "id": "CON-05",
+    "repetition": 2,
+    "hook": "lock_acquired",
+    "held_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 RICEKIT_IMPORT_SOURCE=/tmp/gatea-con05-r2 bash /home/tester/ricekit-validation/scripts/run_gui_import_hold.sh",
+    "competing_command": "su - tester -c 'XDG_RUNTIME_DIR=/run/user/1000 /home/tester/ricekit-validation/bin/ordinary/ricectl import /tmp/gatea-con05-r2 2>&1'",
+    "timeout_seconds": 180
+  },
+  {
+    "id": "CON-05",
+    "repetition": 3,
+    "hook": "lock_acquired",
+    "held_command": "RICEKIT_INTEGRATION_GUI=/home/tester/ricekit-validation/bin/integration-debug/ricekit RICEKIT_SESSION_BUS=unix:path=/run/user/1000/bus RICEKIT_AT_SPI_BUS=unix:path=/run/user/1000/at-spi/bus_0 RICEKIT_IMPORT_SOURCE=/tmp/gatea-con05-r3 bash /home/tester/ricekit-validation/scripts/run_gui_import_hold.sh",
+    "competing_command": "su - tester -c 'XDG_RUNTIME_DIR=/run/user/1000 /home/tester/ricekit-validation/bin/ordinary/ricectl import /tmp/gatea-con05-r3 2>&1'",
+    "timeout_seconds": 180
+  }
+]

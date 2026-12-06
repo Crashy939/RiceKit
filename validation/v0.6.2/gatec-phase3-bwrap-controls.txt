@@ -1,0 +1,7 @@
+probe_start=2026-12-04T11:37:10+00:00
+outer_endpoint=0
+sandbox_endpoint=7
+sandbox_private=1
+sandbox_bus=1
+sandbox_fd42=0
+bwrap_status=0

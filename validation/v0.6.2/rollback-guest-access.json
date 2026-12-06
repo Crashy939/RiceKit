@@ -1,0 +1,13 @@
+{
+  "classification": "GUEST_ACCESS_RECOVERED_WITH_DISPOSABLE_PASSWORD",
+  "qemu_overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "original_images_modified": false,
+  "qemu_state": "RUNNING; QMP query-status returned running=true; authorized overlay only.",
+  "ssh_forward": "127.0.0.1:2222 accepts SSH and completes key exchange.",
+  "tester_access": "PASS via disposable validation authentication; the newly added host public key remains rejected by the effective SSH configuration.",
+  "root_access": "Not attempted; no credentials guessed.",
+  "required_owner_action": "None for this diagnostic batch; disposable authentication was used only for the validation VM. Do not reuse it outside the VM or attach the overlay to another VM.",
+  "qemu_pid_observed": 337666,
+  "qmp_socket": "/home/Isaac/rk-vm/qmp-gatea-diagnostic.sock",
+  "serial_socket": "/home/Isaac/rk-vm/serial-gatea-diagnostic.sock"
+}

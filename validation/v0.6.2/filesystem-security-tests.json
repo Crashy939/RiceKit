@@ -1,0 +1,36 @@
+{
+  "status": "PARTIAL",
+  "tests": {
+    "FS-01": "PASS: safe relative and contained package paths",
+    "FS-02": "PASS: symlink substitution rejected by existing security regressions and no-follow copy/extraction paths",
+    "FS-03": "PASS_WITH_SCOPE: parent symlink checks and Linux descriptor-relative openat2/openat publication are enforced for the exercised package-copy and archive-entry paths",
+    "FS-04": "PASS_WITH_SCOPE: integration-only library_source_hashed checkpoint replaced an unconfirmed local source after validation; publication remained contained and registry/integrity matched the substituted content, but no authenticated expected package-content digest was available for this local import",
+    "FS-05": "PASS: hard-link package inputs rejected",
+    "FS-06": "PASS: publisher-controlled cache path syntax rejected and cache identity is content-derived",
+    "FS-07": "PASS: four concurrent production thumbnail publications serialized through the cache lock and produced four complete records",
+    "FS-08": "PASS: existing atomic registry and package publication regressions",
+    "FS-DESCRIPTOR-01": "PASS: pre-existing symlinked parent is rejected before outside creation",
+    "FS-DESCRIPTOR-02": "PASS: descriptor-relative package copy and archive regular-entry creation reject symlink traversal on Linux",
+    "FS-ENOSPC-01": "PASS: private-tmpfs archive extraction reports ENOSPC",
+    "FS-ENOSPC-02": "PASS: private-tmpfs library staging reports ENOSPC without a registry record",
+    "FS-ENOSPC-03": "PASS: private-tmpfs cache publication reports ENOSPC",
+    "FS-ENOSPC-04": "PASS: private-tmpfs registry persistence failure is recoverable and idempotent",
+    "FS-INT-01": "PASS: interruption after package publication is repaired without data loss",
+    "FS-INT-02": "PASS: interruption before registry persistence is repaired idempotently"
+  },
+  "evidence": {
+    "focused_phase4_log": "phase4-focused-current.txt",
+    "focused_phase4_log_sha256": "18cff5396b9f11c63cac1179c38cb5c1eefb2f53456fbd17391bd00503bbe7cf",
+    "phase4b_regression_log": "phase4b-regression-final.txt",
+    "phase4b_regression_log_sha256": "b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813",
+    "phase4b_enospc_test": "tests/phase4_enospc.rs",
+    "phase4b_interruption_test": "tests/phase4_interruption.rs",
+    "phase4b_filesystem_source_sha256": "ece32054aff26f0905cc0cb5f7c31c293293921e730f4bf7fd4828d1556958f9",
+    "export_source": "src/library/mod.rs",
+    "export_source_sha256": "d072eb72bb4af11118c0575cb000ed37a3e47ba9b5e9d1ad678f7004b02bf0e9",
+    "source_replacement_test": "tests/phase4_filesystem.rs",
+    "source_replacement_test_sha256": "6e977da27393d0255cc937ae60cb029e5547538c379a832618d505635e5b2b5a",
+    "interruption_test_sha256": "e5bd3332499f823ec5fd757a8c0de3e1af5e6267baffd2b97a5d358369b5e09c",
+    "enospc_test_sha256": "059f4ebb5ff3b1cd69902b203d2b6f39222415c7eab0db54a771dd92136486e6"
+  }
+}

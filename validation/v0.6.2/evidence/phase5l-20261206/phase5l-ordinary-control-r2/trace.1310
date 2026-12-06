@@ -1,0 +1,3 @@
+1796546423.453182 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7fb6e12ee990) = 1311
+1796546423.482010 wait4(1311 <unfinished ...>) = ?
+1796546425.038108 +++ exited with 0 +++

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-05",
+  "objective": "Deterministic decoder validation for loader equivalence, production deadline and two-GUI cancellation",
+  "owner_option": "OPTION_A_RETAIN_GLYCIN_BWRAP",
+  "environment": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "snapshot_mode": true,
+    "hyprland": "0.57.2",
+    "wayland_compositor_pid": 326,
+    "bubblewrap": "0.13.1",
+    "glycin_loader_path": "/usr/lib/glycin-loaders/2+/glycin-image-rs",
+    "glycin_loader_sha256": "bf04e0cc4cd450778f11ed5e270fdc7008826e0a369406112cc1bf1950bd127f",
+    "ssh_and_native_session": "PASS",
+    "original_qcow2_modified": false
+  },
+  "source_identity": {
+    "preview_source_sha256": "06fa0cb837851945f563ff462f2ec9def962489d35c62cbf87b5f7d7c274daaf",
+    "helper_source_sha256": "19fccb9c87cfec4e8feda88b9cb439f90687b41ad048db8becd7d415ee4037e0",
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "ordinary_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+  },
+  "diagnostic_mechanism": {
+    "status": "BLOCKED",
+    "production_loader_configuration": "ricekit-preview calls gly_loader_set_sandbox_selector(BWRAP); the production helper clears the environment, sets the process-group and closes descriptors >=3 before Glycin starts",
+    "available_glycin_diagnostic_hook": "NONE_FOUND",
+    "available_loader_barrier": "NONE_FOUND",
+    "available_host_observers": {
+      "gdb": false,
+      "strace": false,
+      "bpftrace": false,
+      "nsenter": true
+    },
+    "technical_blocker": "Glycin 2.2.6 exposes no trusted pause/barrier through the deployed C API or loader configuration. The real glycin-image-rs process is short-lived and exits before a direct endpoint, session-IPC or arbitrary-FD probe can be armed. Replacing the loader, adding an environment-controlled pause, or using package-controlled content would not demonstrate the production boundary and is not authorized.",
+    "prior_actual_chain_retained": "gatec-phase5c-native-closure.json"
+  },
+  "loader_sandbox_equivalence": {
+    "status": "BLOCKED",
+    "observed": [
+      "actual production chain ricekit-preview -> Bubblewrap -> nested Bubblewrap -> glycin-image-rs",
+      "inner mount, network, PID, user, IPC, UTS and cgroup namespaces were distinct",
+      "inner route table was empty",
+      "inner HOME was /tmp-home and command line included --clearenv and --seccomp 10",
+      "production launch boundary closed non-standard inherited descriptors"
+    ],
+    "unclosed": [
+      "direct actual-loader network endpoint probe",
+      "direct actual-loader desktop/session D-Bus probe",
+      "direct arbitrary-inherited-FD probe against the real loader"
+    ],
+    "product_defect_demonstrated": false
+  },
+  "production_decoder_deadline": {
+    "status": "PARTIAL",
+    "qualifying_evidence": "preview.rs process-group deadline regression passed and the helper boundary kills and reaps its child group",
+    "actual_glycin_observation": "NOT_PROVEN: the deterministic 4096x4096 helper run ended in Glycin allocation/resource failure before five seconds",
+    "unverified": [
+      "actual Glycin operation held beyond five seconds",
+      "complete actual-loader descendant termination and reap",
+      "deadline-specific cache and follow-up preview result"
+    ],
+    "product_defect_demonstrated": false
+  },
+  "two_gui_cancellation": {
+    "status": "BLOCKED",
+    "qualifying_evidence": "prior single-GUI navigation/close cleanup and GUI-B close with GUI-A survival are retained",
+    "unclosed": [
+      "two independent active decoder operations at the same instant",
+      "per-GUI ownership before cancellation",
+      "complete repeated orphan and stale-cache matrix"
+    ],
+    "product_defect_demonstrated": false
+  },
+  "decision": "Gate C remains PARTIAL; no product correction is claimed; no new diagnostic component is included in distributed binaries; Gate D remains SKIPPED_NOT_STARTED"
+}

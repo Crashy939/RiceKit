@@ -1,0 +1,6 @@
+ordinary_rc=0 diagnostic_rc=0
+36 /home/tester/ricekit-validation/evidence/phase5l/ordinary.out
+36 /home/tester/ricekit-validation/evidence/phase5l/diagnostic.out
+72 total
+00000000: 524b 5031 0100 0000 0100 0000 0100 0000  RKP1............
+00000000: 524b 5031 0100 0000 0100 0000 0100 0000  RKP1............

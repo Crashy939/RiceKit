@@ -1,0 +1,9 @@
+{
+  "scenario": "rollback_stale_confirmation",
+  "result": "NOT_COUNTED",
+  "reviewed_via_gui": true,
+  "observed_result": "rollback committed",
+  "reason": "The external edit was not proven to target the selected backup's effective destination set; this attempt is not evidence of stale rejection.",
+  "desktop_state": "restored to no active rice after the attempt",
+  "follow_up": "repeat with a confirmed destination from the selected backup metadata"
+}

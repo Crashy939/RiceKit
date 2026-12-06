@@ -1,0 +1,5 @@
+error: target/gatec-phase5e-integration/release/ricectl contains integration-test fault hooks
+       build packaging artefacts from an ordinary release build
+error: target/gatec-phase5e-integration/release/ricekit contains integration-test fault hooks
+       build packaging artefacts from an ordinary release build
+ok: target/gatec-phase5e-integration/release/ricekit-preview is a release build without fault hooks

@@ -1,0 +1,59 @@
+1796545562.110092 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545562.113505 mmap(0x7f31c4000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f31c4000000
+1796545562.115703 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1796545562.116635 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f31ce9c5000
+1796545562.117466 sigaltstack({ss_sp=0x7f31ce9c6000, ss_flags=0, ss_size=8192}, NULL) = 0
+1796545562.119682 close(7)              = 0
+1796545562.172621 write(2, "RICEKIT_DIAG_ACTIVE", 19) = 19
+1796545562.174015 write(2, " request=", 9) = 9
+1796545562.174917 write(2, "FAST-20261206\\n", 15) = 15
+1796545562.175940 write(2, " pid=", 5)  = 5
+1796545562.176874 write(2, "2", 1)      = 1
+1796545562.177831 write(2, " ", 1)      = 1
+1796545562.178767 write(2, "delay_ms=100", 12) = 12
+1796545562.179651 write(2, "\n", 1)     = 1
+1796545562.181759 openat(AT_FDCWD, "/home/tester/ricekit-diagnostic-private-sentinel", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+1796545562.183828 openat(AT_FDCWD, "/home/tester/ricekit-diagnostic-outside-write-sentinel", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 6
+1796545562.185085 write(6, "must-not-escape", 15) = 15
+1796545562.186600 close(6)              = 0
+1796545562.188491 ioctl(6, FIONBIO, [1]) = 0
+1796545562.191996 ioctl(6, FIONBIO, [0]) = 0
+1796545562.193103 poll([{fd=6, events=POLLOUT}], 1, 149) = 1 ([{fd=6, revents=POLLOUT|POLLERR|POLLHUP}])
+1796545562.194457 close(6)              = 0
+1796545562.195898 statx(AT_FDCWD, "/run/user/1000/bus", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7f31ce1fc280) = -1 ENOENT (No such file or directory)
+1796545562.196909 statx(0, NULL, AT_STATX_SYNC_AS_STAT, STATX_ALL, NULL) = -1 EFAULT (Bad address)
+1796545562.198111 fcntl(9, F_GETFD)     = 0
+1796545562.198795 fcntl(42, F_GETFD)    = -1 EBADF (Bad file descriptor)
+1796545562.199940 write(2, "RICEKIT_DIAG_PROBES", 19) = 19
+1796545562.200925 write(2, " request=", 9) = 9
+1796545562.201699 write(2, "FAST-20261206\\n", 15) = 15
+1796545562.202554 write(2, " pid=", 5)  = 5
+1796545562.203303 write(2, "2", 1)      = 1
+1796545562.204571 write(2, " ", 1)      = 1
+1796545562.205748 write(2, "private_read=rejected:NotFound outside_write=unexpected-created network=rejected:ConnectionRefused session_bus=rejected:NotFound fd9=open fd42=closed:uncategorized error", 169) = 169
+1796545562.206856 write(2, "\n", 1)     = 1
+1796545562.207753 prlimit64(0, RLIMIT_AS, NULL, {rlim_cur=262144*1024, rlim_max=262144*1024}) = 0
+1796545562.209151 prlimit64(0, RLIMIT_CPU, NULL, {rlim_cur=6, rlim_max=6}) = 0
+1796545562.210664 prlimit64(0, RLIMIT_FSIZE, NULL, {rlim_cur=163840*1024, rlim_max=163840*1024}) = 0
+1796545562.211850 prlimit64(0, RLIMIT_NOFILE, NULL, {rlim_cur=64, rlim_max=64}) = 0
+1796545562.213385 write(2, "RICEKIT_DIAG_LIMITS", 19) = 19
+1796545562.214317 write(2, " request=", 9) = 9
+1796545562.214855 write(2, "FAST-20261206\\n", 15) = 15
+1796545562.215421 write(2, " pid=", 5)  = 5
+1796545562.216327 write(2, "2", 1)      = 1
+1796545562.217673 write(2, " ", 1)      = 1
+1796545562.219094 write(2, "as=268435456/268435456 cpu=6/6 fsize=167772160/167772160 nofile=64/64", 69) = 69
+1796545562.220332 write(2, "\n", 1)     = 1
+1796545562.324025 write(2, "RICEKIT_DIAG_READY_TO_COMPLETE", 30) = 30
+1796545562.325895 write(2, " request=", 9) = 9
+1796545562.326746 write(2, "FAST-20261206\\n", 15) = 15
+1796545562.327492 write(2, " pid=", 5)  = 5
+1796545562.328594 write(2, "2", 1)      = 1
+1796545562.329377 write(2, " ", 1)      = 1
+1796545562.329873 write(2, "true", 4)   = 4
+1796545562.330737 write(2, "\n", 1)     = 1
+1796545562.331516 memfd_create("glycin-frame", MFD_CLOEXEC|MFD_ALLOW_SEALING) = 6
+1796545562.332408 ftruncate(6, 4)       = 0
+1796545562.333164 statx(6, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=0, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0777, stx_ino=1078, stx_size=4, stx_blocks=0, stx_attributes_mask=STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545562, tv_nsec=330891564} /* 2026-12-06T08:26:02.330891564+0000 */, stx_btime={tv_sec=1796545562, tv_nsec=330891564} /* 2026-12-06T08:26:02.330891564+0000 */, stx_ctime={tv_sec=1796545562, tv_nsec=331891564} /* 2026-12-06T08:26:02.331891564+0000 */, stx_mtime={tv_sec=1796545562, tv_nsec=331891564} /* 2026-12-06T08:26:02.331891564+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=0, stx_dev_minor=1, stx_mnt_id=0}) = 0
+1796545562.334929 mmap(NULL, 4, PROT_READ|PROT_WRITE, MAP_SHARED, 6, 0) = 0x7f31ce9c4000
+1796545562.576039 +++ killed by SIGKILL +++

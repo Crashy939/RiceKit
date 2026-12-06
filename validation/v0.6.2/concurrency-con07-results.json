@@ -1,0 +1,17 @@
+[
+  {
+    "id": "CON-07",
+    "repetition": 1,
+    "hook": "during_recover",
+    "fault": null,
+    "reached_checkpoint": true,
+    "actual_process_overlap": true,
+    "held_exit": 0,
+    "competing_exit": 0,
+    "held_output": "sig=11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796254147_516153198\ndbus=unix:path=/tmp/dbus-Sh7Ss8j44a,guid=ec4d9a3f1d75e09a93ab37ed6b10b065\n3333 bash /home/tester/rk_session.sh /tmp/ricekit-integration-gui RICEKIT_TEST_HOOK=during_recover RICEKIT_TEST_HOOK_FILE=/tmp/ricekit-con-CON-07-1 overview\n",
+    "competing_output": "error: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)\n",
+    "transactions": "ted\n20261202-143848-4787-18ed76b0f5985717  apply  Committed\n20261202-144118-4918-18ed76d3dd80615b  apply  Committed\n20261202-144231-5770-18ed76e4ca3cd593  apply  Committed\n20261202-144507-5900-18ed770911f0ba48  apply  Committed\n20261202-144644-6757-18ed771faf173a99  rollback  RolledBack\n20261202-144752-6757-18ed772f7cb1be2c  rollback  RolledBack\n20261202-144920-7271-18ed77441037566b  apply  Committed\n20261202-145133-7901-18ed7762f7f80c75  apply  Committed\n20261202-145417-8709-18ed77894016e392  apply  Committed\n20261202-145553-8834-18ed779f90ea15ca  apply  Committed\n20261202-145654-9408-18ed77ada7a991a7  rollback  RolledBack\n20261202-145704-9557-18ed77aff97f690c  apply  Committed\n20261202-145906-9687-18ed77cc687621f1  apply  Committed\n20261202-145923-10341-18ed77d06ad8ac27  rollback  RolledBack\n20261202-150020-10440-18ed77ddb7d19f1b  apply  Committed\n20261202-150154-10574-18ed77f3b1602ff3  apply  Committed\n20261202-150232-11128-18ed77fc5529e2c6  apply  Committed\n20261202-150433-11255-18ed7818acaa417d  apply  Committed\n20261202-150543-11561-18ed7828e76f0d04  apply  Committed\n20261202-150619-11983-18ed7831464c663e  apply  Committed\n20261202-150948-12828-18ed7862034cda5a  apply  Committed\n20261202-151258-13937-18ed788e1595f9fa  apply  Committed\n20261202-151358-14009-18ed789c1b17a870  apply  Committed\n20261202-152012-14757-18ed78f344ca7ea3  apply  Committed\n20261202-152413-15438-18ed792b7371023a  apply  Committed\n20261202-152523-16101-18ed793b979c8dc4  rollback  RolledBack\n20261202-152750-16451-18ed795dd6118d02  apply  Committed\n20261202-152857-17177-18ed796d6f296ba9  apply  RolledBack\n20261202-153112-17400-18ed798cd97e9f4b  apply  Committed\n20261202-153320-18050-18ed79aacf74dab4  apply  Committed\n20261202-154030-19753-18ed7a0ee0e10dd3  apply  Committed\n20261202-154123-20077-18ed7a1b38a25364  apply  Committed\n20261202-154352-20460-18ed7a3dc471e15b  apply  Committed\n20261202-233047-700-18ed93b8a1260dbf  apply  RolledBack\n20261202-233057-728-18ed93bae086e91b  apply  RolledBack\n20261202-233124-782-18ed93c134f71b46  apply  Committed\n20261202-233630-1000-18ed940890e64043  apply  Committed\n20261202-233828-1415-18ed94240c5611e1  apply  Committed\n20261202-234957-2385-18ed94c44099308e  apply  Committed\n20261202-235146-2685-18ed94ddcd7518fe  apply  Committed\n20261202-235349-2979-18ed94fa4a4a7d60  apply  Committed\n20261202-235630-3231-18ed951fd0e2ad23  apply  BackupComplete",
+    "status": "Active rice: comp-c (comp-c 1.0.0)\nApplied at: 2026-12-02T23:58:11Z\nLast backup: 20261202-235349-2979-18ed94fa497742a2\n\nManaged files: 4\n\nPending transactions: 1\n  20261202-235630-3231-18ed951fd0e2ad23 (BackupComplete)",
+    "qualifies": true
+  }
+]

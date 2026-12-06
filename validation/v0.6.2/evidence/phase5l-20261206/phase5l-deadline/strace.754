@@ -1,0 +1,47 @@
+1796545728.816309 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545728.818020 mmap(0x7f3b74000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f3b74000000
+1796545728.819662 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1796545728.820324 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f3b7cd9d000
+1796545728.821168 sigaltstack({ss_sp=0x7f3b7cd9e000, ss_flags=0, ss_size=8192}, NULL) = 0
+1796545728.822732 close(7)              = 0
+1796545728.857956 write(2, "RICEKIT_DIAG_ACTIVE", 19) = 19
+1796545728.859005 write(2, " request=", 9) = 9
+1796545728.859677 write(2, "DEADLINE-20261206\\n", 19) = 19
+1796545728.860188 write(2, " pid=", 5)  = 5
+1796545728.861528 write(2, "2", 1)      = 1
+1796545728.862582 write(2, " ", 1)      = 1
+1796545728.863665 write(2, "delay_ms=12000", 14) = 14
+1796545728.864946 write(2, "\n", 1)     = 1
+1796545728.866631 openat(AT_FDCWD, "/home/tester/ricekit-diagnostic-private-sentinel", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+1796545728.867848 openat(AT_FDCWD, "/home/tester/ricekit-diagnostic-outside-write-sentinel", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 6
+1796545728.869141 write(6, "must-not-escape", 15) = 15
+1796545728.870151 close(6)              = 0
+1796545728.871367 ioctl(6, FIONBIO, [1]) = 0
+1796545728.873043 ioctl(6, FIONBIO, [0]) = 0
+1796545728.873889 poll([{fd=6, events=POLLOUT}], 1, 149) = 1 ([{fd=6, revents=POLLOUT|POLLERR|POLLHUP}])
+1796545728.874743 close(6)              = 0
+1796545728.875706 statx(AT_FDCWD, "/run/user/1000/bus", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7f3b7c5fc280) = -1 ENOENT (No such file or directory)
+1796545728.877006 statx(0, NULL, AT_STATX_SYNC_AS_STAT, STATX_ALL, NULL) = -1 EFAULT (Bad address)
+1796545728.878016 fcntl(9, F_GETFD)     = 0
+1796545728.878587 fcntl(42, F_GETFD)    = -1 EBADF (Bad file descriptor)
+1796545728.879112 write(2, "RICEKIT_DIAG_PROBES", 19) = 19
+1796545728.880122 write(2, " request=", 9) = 9
+1796545728.880906 write(2, "DEADLINE-20261206\\n", 19) = 19
+1796545728.881617 write(2, " pid=", 5)  = 5
+1796545728.882728 write(2, "2", 1)      = 1
+1796545728.883723 write(2, " ", 1)      = 1
+1796545728.884194 write(2, "private_read=rejected:NotFound outside_write=unexpected-created network=rejected:ConnectionRefused session_bus=rejected:NotFound fd9=open fd42=closed:uncategorized error", 169) = 169
+1796545728.885066 write(2, "\n", 1)     = 1
+1796545728.885918 prlimit64(0, RLIMIT_AS, NULL, {rlim_cur=262144*1024, rlim_max=262144*1024}) = 0
+1796545728.886634 prlimit64(0, RLIMIT_CPU, NULL, {rlim_cur=6, rlim_max=6}) = 0
+1796545728.887131 prlimit64(0, RLIMIT_FSIZE, NULL, {rlim_cur=163840*1024, rlim_max=163840*1024}) = 0
+1796545728.888090 prlimit64(0, RLIMIT_NOFILE, NULL, {rlim_cur=64, rlim_max=64}) = 0
+1796545728.889177 write(2, "RICEKIT_DIAG_LIMITS", 19) = 19
+1796545728.890051 write(2, " request=", 9) = 9
+1796545728.890706 write(2, "DEADLINE-20261206\\n", 19) = 19
+1796545728.891311 write(2, " pid=", 5)  = 5
+1796545728.891977 write(2, "2", 1)      = 1
+1796545728.893982 write(2, " ", 1)      = 1
+1796545728.894723 write(2, "as=268435456/268435456 cpu=6/6 fsize=167772160/167772160 nofile=64/64", 69) = 69
+1796545728.896591 write(2, "\n", 1)     = 1
+1796545731.878123 +++ killed by SIGKILL +++

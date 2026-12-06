@@ -8,6 +8,7 @@ use crate::library::registry::Registry;
 use crate::system::filesystem::RicekitPaths;
 
 use super::provenance::ProvenanceStore;
+use super::repository::Repositories;
 use super::resolver;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -21,18 +22,14 @@ pub struct AvailableUpdate {
 pub fn available(paths: &RicekitPaths) -> Result<Vec<AvailableUpdate>> {
     let registry = Registry::load(paths)?;
     let provenance = ProvenanceStore::load(paths)?;
-    let dir = paths.cache_home.join("ricekit/remote/catalogs");
     let mut updates = Vec::new();
-    let entries = match std::fs::read_dir(&dir) {
-        Ok(entries) => entries,
-        Err(_) => return Ok(updates),
-    };
-    for entry in entries.filter_map(|entry| entry.ok()) {
-        let repo = entry
-            .file_name()
-            .to_string_lossy()
-            .trim_end_matches(".toml")
-            .to_string();
+    let repositories = Repositories::load(paths)?;
+    for repo in repositories
+        .repositories
+        .into_iter()
+        .filter(|repository| repository.enabled)
+        .map(|repository| repository.id)
+    {
         let Ok(catalog) = resolver::load_catalog(paths, &repo) else {
             continue;
         };

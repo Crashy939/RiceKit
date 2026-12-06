@@ -1,0 +1,18 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.07s
+     Running unittests src/lib.rs (target/debug/build/ricekit/39e770af35a92496/out/ricekit-39e770af35a92496)
+
+running 10 tests
+test system::filesystem::tests::accepts_simple_relative_paths ... ok
+test system::filesystem::tests::atomic_copy_rejects_parent_symlink_before_outside_creation ... ok
+test system::filesystem::tests::atomic_directory_rename_rejects_symlinked_destination_parent ... ok
+test system::filesystem::tests::atomic_write_creates_parents ... ok
+test system::filesystem::tests::rejects_traversal_and_absolute_paths ... ok
+test system::filesystem::tests::descriptor_relative_open_rejects_symlinked_parent ... ok
+test system::filesystem::tests::timestamp_has_expected_shape ... ok
+test system::filesystem::tests::descriptor_relative_copy_stays_in_pinned_parent_after_substitution ... ok
+test system::filesystem::tests::descriptor_relative_directory_publish_stays_in_pinned_parent_after_substitution ... ok
+test system::filesystem::tests::descriptor_relative_new_file_stays_in_pinned_parent_after_substitution ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.01s
+

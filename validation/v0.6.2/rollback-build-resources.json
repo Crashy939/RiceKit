@@ -1,0 +1,18 @@
+{
+  "classification": "DIAGNOSTIC_BUILD_SUCCEEDED_DEV_PROFILE",
+  "diagnostic_attempt": "CARGO_BUILD_JOBS=1 CARGO_INCREMENTAL=0 cargo rustc -p ricekit-gui --bin ricekit --locked -- -C debuginfo=1 -C strip=none",
+  "normal_release_binary_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "normal_release_build_id": "0a18987734bb1a10cc485ad72ac1eba092fc9bb0",
+  "host_memory": "7.0 GiB total, 3.5 GiB available at inspection",
+  "host_swap": "4.0 GiB total, 1.5 GiB available at inspection",
+  "disk": "36 GiB available; 4% inodes used",
+  "historical_kernel_evidence": "The kernel recorded OOM kills of rustc during earlier diagnostic builds.",
+  "latest_attempt": "Succeeded with one Cargo job and incremental compilation disabled; reused the existing development-profile dependency cache.",
+  "diagnostic_executable": "/home/Isaac/ricekit/target/debug/ricekit",
+  "diagnostic_executable_sha256": "40b9f4d4f2b6d54d41b52c08a867763f95191586b95951f1187dc930eef817be",
+  "diagnostic_build_id": "e4623ecc5afd865bfe4c34f294930ac6f70a04f0",
+  "diagnostic_profile": "dev; debuginfo=1; strip=none; integration_hooks=false",
+  "diagnostic_build_log": "/tmp/ricekit-gui-diagnostic-build.log",
+  "normal_release_profile_modified": false,
+  "integration_hooks_enabled": false
+}

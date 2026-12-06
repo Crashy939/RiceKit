@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "limits": {
+    "compressed_bytes": 536870912,
+    "extracted_bytes": 1073741824,
+    "entry_bytes": 536870912,
+    "files": 20000,
+    "depth": 32
+  },
+  "tests": {
+    "ARC-01": "PASS: existing safe archive extraction regression",
+    "ARC-02": "PASS: parent-directory traversal rejected",
+    "ARC-03": "PASS: absolute path rejected",
+    "ARC-04": "PASS: symbolic link rejected",
+    "ARC-05": "PASS: hard link rejected",
+    "ARC-06": "PASS: duplicate and file/child destination conflicts rejected",
+    "ARC-07": "PASS: FIFO, block and character special files rejected",
+    "ARC-08": "PASS: compressed input is bounded by actual bytes read; exact 1 GiB decompressed expansion is accepted and a 1 GiB plus one byte fixture is rejected immediately",
+    "ARC-09": "PASS: 20001-entry synthetic archive rejected without large physical files",
+    "ARC-10": "PASS: 33-component directory path rejected by the production extractor",
+    "ARC-11": "PASS: truncated zstd/tar fixture rejected",
+    "ARC-12": "PASS: setuid/setgid metadata rejected",
+    "ARC-13": "PASS: PAX extended-header path escape rejected",
+    "ARC-14": "PASS: deterministic SIGKILL during archive extraction cleaned staging and an ordinary retry plus verify succeeded",
+    "ARC-15": "PASS: isolated private-tmpfs archive extraction reports ENOSPC without host filesystem mutation",
+    "ARC-16": "PASS: permission failure at the real archive destination left no partial archive and retry succeeded",
+    "ARC-SECURITY-01": "PASS: archive path itself must be a regular non-symlink file",
+    "ARC-SECURITY-02": "PASS: destination must be empty staging and existing data is preserved"
+  },
+  "evidence": {
+    "focused_phase4_log": "phase4-focused-current.txt",
+    "focused_phase4_log_sha256": "18cff5396b9f11c63cac1179c38cb5c1eefb2f53456fbd17391bd00503bbe7cf",
+    "phase4b_regression_log": "phase4b-regression-final.txt",
+    "phase4b_regression_log_sha256": "b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813",
+    "phase4b_boundary_test": "tests/remote_security.rs::accepts_exact_production_decompressed_boundary, rejects_one_byte_over_production_decompressed_boundary",
+    "phase4b_boundary_source_sha256": "971b07e01819230532e9a28b6232932cdfbb393a247f98a1c7aa1ded9d272e23",
+    "phase4b_enospc_test": "tests/phase4_enospc.rs",
+    "phase4b_enospc_evidence_log_sha256": "b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813",
+    "workspace_regression_log": "phase4-regression-full.txt",
+    "workspace_regression_log_sha256": "fb049cd3cba922fb4a519c4622fa477cd02113fc4a3a4fd9ae03671a1ddd43dc",
+    "archive_source": "src/remote/archive.rs",
+    "archive_source_sha256": "8caeeb4c2f2bcccaeceabba1e97ff34e9285b8125801bf8740408606c97dc4b5",
+    "interruption_test": "tests/phase4_interruption.rs",
+    "interruption_test_sha256": "e5bd3332499f823ec5fd757a8c0de3e1af5e6267baffd2b97a5d358369b5e09c",
+    "phase5_archive_interruption_source": "tests/phase5_archive_interruption.rs",
+    "phase5_archive_interruption_source_sha256": "84342ea5f70b55b69a281eb24db41bdee95b02eb8a3ba6994d53ddbb4fcbde73",
+    "phase5_publication_test": "tests/phase5_publication.rs::archive_file_publication_failure_leaves_no_partial_archive_and_retries",
+    "phase5_publication_test_sha256": "b50b3e76106478ea973fd3955fcac2c93ad801da60e22192ec0ef8c8f2d2696a"
+  }
+}

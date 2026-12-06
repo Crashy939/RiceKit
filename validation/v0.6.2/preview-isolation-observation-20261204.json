@@ -1,0 +1,53 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "environment": {
+    "qemu_pid": 787749,
+    "disk_mode": "snapshot=on",
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "guest_user": "tester",
+    "hyprland_instance": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796380153_1753075546",
+    "wayland_socket": "wayland-1",
+    "gui_pid": 578,
+    "waybar": "absent in recovered overlay; environmental state, not decoder result"
+  },
+  "observed_processes": [
+    {
+      "role": "ordinary helper",
+      "command": "/home/tester/ricekit-validation/bin/ordinary/ricekit-preview --decode-stdin png",
+      "namespace": {
+        "mount": "mnt:[4026531832]",
+        "network": "net:[4026531833]",
+        "user": "user:[4026531837]"
+      }
+    },
+    {
+      "role": "bwrap sandbox launcher",
+      "command_prefix": "bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --seccomp 10 /usr/lib/glycin-loaders/2+/glycin-image-rs",
+      "namespace": {
+        "mount": "mnt:[4026532226]",
+        "network": "net:[4026532231]",
+        "user": "user:[4026532345]"
+      }
+    },
+    {
+      "role": "Glycin loader",
+      "command": "/usr/lib/glycin-loaders/2+/glycin-image-rs --dbus-fd 9",
+      "namespace": {
+        "mount": "mnt:[4026532226]",
+        "network": "net:[4026532231]",
+        "user": "user:[4026532345]"
+      }
+    }
+  ],
+  "observations": {
+    "namespace_separation": "PASS:loader mount/network/user namespace IDs differ from the ordinary helper",
+    "mount_controls": "PASS:observed --ro-bind /usr, --dev /dev, tmpfs HOME/runtime and no-following host home bind",
+    "seccomp_control": "OBSERVED:bwrap command included --seccomp 10; filter contents not independently decoded",
+    "resource_limits": "NOT_OBSERVED:the short-lived loader was not captured with /proc limits",
+    "filesystem_sentinel": "NOT_EXECUTED",
+    "network_session_bus_sentinel": "NOT_EXECUTED",
+    "arbitrary_fd_sentinel": "NOT_EXECUTED"
+  },
+  "interpretation": "This is actual process and namespace evidence from the disposable guest, not a mocked sandbox result. It supports the decoder boundary but does not complete the isolation matrix."
+}

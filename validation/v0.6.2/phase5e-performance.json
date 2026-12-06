@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-05",
+  "status": "PARTIAL",
+  "vm": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "disk_mode": "snapshot-on",
+    "display": "Wayland/Hyprland tester session",
+    "ordinary_gui_sha256": "02fd2397dff2c080535952a317850eac311f6c4a0a29baad60455b3e742136b0"
+  },
+  "startup_and_memory": {
+    "method": "ordinary release GUI; run_persistent_session.sh; AT-SPI readiness sentinel; three sequential runs",
+    "readiness_ms": [7850, 8061, 8269],
+    "readiness_min_ms": 7850,
+    "readiness_max_ms": 8269,
+    "idle_pss_kb": [192819, 185282, 187724],
+    "idle_pss_max_kb": 192819,
+    "idle_pss_target_kb": 81920,
+    "target_result": "FAIL_TARGET_NOT_MET"
+  },
+  "library_workload": {
+    "records_imported": 1000,
+    "package_ids": "perf-0000 through perf-0999",
+    "operation": "ordinary ricectl import; no package applied and no desktop files managed",
+    "authoritative_count": 1000,
+    "post_import_gui_pss_kb": 403014,
+    "exact_searches": [
+      {"query": "perf-0999", "set_text_ms": 7964, "result_verified": "Performance Record 0999 1.0.0"},
+      {"query": "perf-0001", "set_text_ms": 10534, "result_verified": "Performance Record 0001 1.0.0"}
+    ],
+    "post_search_a11y_probe_nodes": 96,
+    "search_result_card_count": 1
+  },
+  "footprint": {
+    "installed_glycin_loaders_bytes": 14824240,
+    "ordinary_validation_bin_directory_bytes": 11109848,
+    "private_preview_cache_bytes": 3310
+  },
+  "not_executed": [
+    "intrinsic GTK/Wayland startup independent of AT-SPI readiness",
+    "scroll-latency benchmark with 1000 visible records",
+    "cache eviction and bounded cache-growth benchmark",
+    "complete two-GUI aggregate footprint",
+    "actual Glycin peak decoder memory",
+    "production-loader timeout performance measurement"
+  ],
+  "interpretation": "The current ordinary GUI remained usable and returned exact filtered records, but the measured readiness and memory figures do not satisfy the previously stated performance targets. No performance PASS is claimed."
+}

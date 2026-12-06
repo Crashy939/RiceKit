@@ -25,7 +25,7 @@ use serde::Serialize;
 use crate::core::state;
 use crate::error::{Result, RiceKitError};
 use crate::manifest;
-use crate::system::filesystem::RicekitPaths;
+use crate::system::filesystem::{assert_no_symlink_ancestors, copy_file_atomic, RicekitPaths};
 
 use import::ImportOutcome;
 use query::Filters;
@@ -163,17 +163,39 @@ impl Library {
                 target.display()
             )));
         }
+        // Validate the complete user-selected destination before create_dir_all.
+        // Otherwise a pre-existing symlink in the destination chain could make
+        // export create files outside the requested tree.
+        let boundary = if destination.is_absolute() {
+            Path::new("/")
+        } else {
+            Path::new(".")
+        };
+        assert_no_symlink_ancestors(destination, boundary)?;
+        assert_no_symlink_ancestors(&target, boundary)?;
         fs::create_dir_all(&target)?;
         let mut copied = 0;
         for entry in fs::read_dir(&resolved.root)? {
             let entry = entry?;
             let path = entry.path();
-            if path.is_file() {
-                fs::copy(&path, target.join(entry.file_name()))?;
+            let metadata = fs::symlink_metadata(&path)?;
+            if metadata.file_type().is_symlink() {
+                return Err(RiceKitError::security(format!(
+                    "refusing to export a symbolic link: {}",
+                    path.display()
+                )));
+            }
+            if metadata.is_file() {
+                copy_file_atomic(&path, &target.join(entry.file_name()))?;
                 copied += 1;
-            } else if path.is_dir() {
+            } else if metadata.is_dir() {
                 copy_dir(&path, &target.join(entry.file_name()))?;
                 copied += count_files(&path);
+            } else {
+                return Err(RiceKitError::security(format!(
+                    "refusing to export unsupported file type: {}",
+                    path.display()
+                )));
             }
         }
         Ok(copied)
@@ -301,10 +323,22 @@ fn copy_dir(source: &Path, destination: &Path) -> Result<()> {
     for entry in fs::read_dir(source)? {
         let entry = entry?;
         let path = entry.path();
-        if path.is_file() {
-            fs::copy(&path, destination.join(entry.file_name()))?;
-        } else if path.is_dir() {
+        let metadata = fs::symlink_metadata(&path)?;
+        if metadata.file_type().is_symlink() {
+            return Err(RiceKitError::security(format!(
+                "refusing to export a symbolic link: {}",
+                path.display()
+            )));
+        }
+        if metadata.is_file() {
+            copy_file_atomic(&path, &destination.join(entry.file_name()))?;
+        } else if metadata.is_dir() {
             copy_dir(&path, &destination.join(entry.file_name()))?;
+        } else {
+            return Err(RiceKitError::security(format!(
+                "refusing to export unsupported file type: {}",
+                path.display()
+            )));
         }
     }
     Ok(())

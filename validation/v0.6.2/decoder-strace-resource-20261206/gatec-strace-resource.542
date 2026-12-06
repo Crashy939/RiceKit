@@ -1,0 +1,97 @@
+1796541760.601928 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541760.603723 mmap(0x7f850c000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f850c000000
+1796541760.607628 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796541760.615272 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796541760.618074 write(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.628100 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f851731b000
+1796541760.633891 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796541760.636709 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f851751bce8, parent_tid=0x7f851751b990, exit_signal=0, stack=0x7f851731b000, stack_size=0x1ffc80, tls=0x7f851751b6c0} => {parent_tid=[543]}, 88) = 543
+1796541760.639884 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541760.642198 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.656072 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.659702 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.666139 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.667501 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.687928 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.689992 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.702588 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.707939 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.722741 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.750227 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.756118 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.758666 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.773713 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.783329 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.788352 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.790884 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.804246 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.812587 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.819189 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.821412 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.834230 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.891381 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541760.894039 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541760.897190 close(8)              = 0
+1796541760.905223 ioctl(8, FIONBIO, [1]) = 0
+1796541760.906859 ioctl(9, FIONBIO, [1]) = 0
+1796541760.916209 memfd_create("seccomp-bpf-filter", 0) = 10
+1796541760.921001 write(10, " \0\0\0\4\0\0\0\25\0\0)>\0\0\300 \0\0\0\0\0\0\0005\0\0\1\0\0\0@\25\0\0R\377\377\377\377\25\0P\0g\0\0\0\25\0O\0\206\0\0\0\25\0N\0\233\0\0\0\25\0M\0\241\0\0\0\25\0L\0\243\0\0\0\25\0K\0\245\0\0\0\25\0J\0\246\0\0\0\25\0I\0\263\0\0\0\25\0H\0\355\0\0\0\25\0G\0\356\0\0\0\25\0F\0\357\0\0\0\25\0E\0\370\0\0\0\25\0D\0\371\0\0\0\25\0C\0\372\0\0\0\25\0B\0\0\1\0\0\25\0A\0\20\1\0\0\25\0@\0\27\1\0\0\25\0?\0*\1\0\0\25\0>\0004\1\0\0\25\0000\0\254\1\0\0\25\0/\0\255\1\0\0\25\0.\0\256\1\0\0\25\0-\0\257\1\0\0\25\0,\0\260\1\0\0\25\0+\0\261\1\0\0\25\0*\0\263\1\0\0\25\0)\0\272\1\0\0"..., 704) = 704
+1796541760.922082 lseek(10, 0, SEEK_SET) = 0
+1796541760.924176 openat(AT_FDCWD, "/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 11
+1796541760.925057 fstat(11, {st_dev=makedev(0xfe, 0x1), st_ino=2, st_mode=S_IFDIR|0555, st_nlink=17, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=8, st_size=4096, st_atime=1796534257 /* 2026-12-06T05:17:37.457656957+0000 */, st_atime_nsec=457656957, st_mtime=1795999596 /* 2026-11-30T00:46:36.829792885+0000 */, st_mtime_nsec=829792885, st_ctime=1795999596 /* 2026-11-30T00:46:36.829792885+0000 */, st_ctime_nsec=829792885}) = 0
+1796541760.929151 getdents64(11, [{d_ino=1310721, d_off=1923849039305665258, d_reclen=24, d_type=DT_DIR, d_name="boot"}, {d_ino=17, d_off=2522934889751829020, d_reclen=32, d_type=DT_REG, d_name="setup.sh"}, {d_ino=131073, d_off=2664989590229584896, d_reclen=24, d_type=DT_DIR, d_name="var"}, {d_ino=16, d_off=2816161063661939397, d_reclen=24, d_type=DT_LNK, d_name="sbin"}, {d_ino=393218, d_off=2893528815538242255, d_reclen=24, d_type=DT_DIR, d_name="mnt"}, {d_ino=262145, d_off=3363801820711004441, d_reclen=24, d_type=DT_DIR, d_name="etc"}, {d_ino=2, d_off=3426418981681270162, d_reclen=24, d_type=DT_DIR, d_name="."}, {d_ino=14, d_off=4567145666132370742, d_reclen=24, d_type=DT_LNK, d_name="lib"}, {d_ino=786433, d_off=4617583644932027413, d_reclen=24, d_type=DT_DIR, d_name="dev"}, {d_ino=1048578, d_off=4811268493392111056, d_reclen=24, d_type=DT_DIR, d_name="root"}, {d_ino=393217, d_off=6095420081524144557, d_reclen=24, d_type=DT_DIR, d_name="run"}, {d_ino=15, d_off=6852409305765491239, d_reclen=32, d_type=DT_LNK, d_name="lib64"}, {d_ino=524289, d_off=6924107265901440363, d_reclen=24, d_type=DT_DIR, d_name="sys"}, {d_ino=1441793, d_off=7304508765706076541, d_reclen=24, d_type=DT_DIR, d_name="home"}, {d_ino=917505, d_off=7332576261900630933, d_reclen=24, d_type=DT_DIR, d_name="proc"}, {d_ino=786434, d_off=7526543251523278533, d_reclen=24, d_type=DT_DIR, d_name="srv"}, {d_ino=1048577, d_off=7683848143401926864, d_reclen=24, d_type=DT_DIR, d_name="tmp"}, {d_ino=11, d_off=7691696498417368609, d_reclen=32, d_type=DT_DIR, d_name="lost+found"}, {d_ino=1179649, d_off=7909813438732937520, d_reclen=24, d_type=DT_DIR, d_name="usr"}, {d_ino=524290, d_off=8983537582223321239, d_reclen=24, d_type=DT_DIR, d_name="opt"}, {d_ino=13, d_off=9087132775548227606, d_reclen=24, d_type=DT_LNK, d_name="bin"}, {d_ino=2, d_off=9223372036854775807, d_reclen=24, d_type=DT_DIR, d_name=".."}], 32768) = 552
+1796541760.932532 statx(11, "lib", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=0, stx_gid=0, stx_mode=S_IFLNK|0777, stx_ino=14, stx_size=7, stx_blocks=0, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796528257, tv_nsec=560932384} /* 2026-12-06T03:37:37.560932384+0000 */, stx_btime={tv_sec=1795999256, tv_nsec=369579226} /* 2026-11-30T00:40:56.369579226+0000 */, stx_ctime={tv_sec=1795999256, tv_nsec=369579226} /* 2026-11-30T00:40:56.369579226+0000 */, stx_mtime={tv_sec=1760286101, tv_nsec=0} /* 2025-10-12T16:21:41+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796541760.936357 statx(11, "lib64", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=0, stx_gid=0, stx_mode=S_IFLNK|0777, stx_ino=15, stx_size=7, stx_blocks=0, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796528256, tv_nsec=933932343} /* 2026-12-06T03:37:36.933932343+0000 */, stx_btime={tv_sec=1795999256, tv_nsec=370579323} /* 2026-11-30T00:40:56.370579323+0000 */, stx_ctime={tv_sec=1795999256, tv_nsec=371579420} /* 2026-11-30T00:40:56.371579420+0000 */, stx_mtime={tv_sec=1760286101, tv_nsec=0} /* 2025-10-12T16:21:41+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796541760.938755 getdents64(11, [], 32768) = 0
+1796541760.939190 close(11)             = 0
+1796541760.943384 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f851711a000
+1796541760.947412 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796541760.949578 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f851731ace8, parent_tid=0x7f851731a990, exit_signal=0, stack=0x7f851711a000, stack_size=0x1ffc80, tls=0x7f851731a6c0} => {parent_tid=[544]}, 88) = 544
+1796541760.953366 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541760.954777 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541761.025255 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541761.034331 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796541761.036661 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541761.049316 ioctl(8, FIONBIO, [1]) = 0
+1796541761.051007 epoll_ctl(3, EPOLL_CTL_ADD, 8, {events=EPOLLONESHOT, data=0x1}) = 0
+1796541761.068150 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541762.753970 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541762.770608 epoll_ctl(3, EPOLL_CTL_MOD, 8, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0x1}) = 0
+1796541762.773260 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541762.789329 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541762.799666 close(11)             = 0
+1796541762.815366 close(10)             = 0
+1796541762.819860 close(9)              = 0
+1796541762.826007 ioctl(10, FIONBIO, [1]) = 0
+1796541762.835690 epoll_create1(EPOLL_CLOEXEC) = 11
+1796541762.838674 epoll_ctl(11, EPOLL_CTL_ADD, 10, {events=EPOLLIN, data=0}) = 0
+1796541762.840308 close(11)             = 0
+1796541762.848814 mmap(NULL, 8392704, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f851687a000
+1796541762.852115 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796541762.853933 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f851707ace8, parent_tid=0x7f851707a990, exit_signal=0, stack=0x7f851687a000, stack_size=0x7ffc80, tls=0x7f851707a6c0} => {parent_tid=[550]}, 88) = 550
+1796541762.861178 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541762.865715 rt_sigprocmask(SIG_SETMASK, ~[RTMIN RT_1], [], 8) = 0
+1796541762.869654 eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 11
+1796541762.871694 mmap(NULL, 8392704, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f8516079000
+1796541762.876865 rt_sigprocmask(SIG_BLOCK, ~[], ~[KILL STOP RTMIN RT_1], 8) = 0
+1796541762.879789 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f8516879ce8, parent_tid=0x7f8516879990, exit_signal=0, stack=0x7f8516079000, stack_size=0x7ffc80, tls=0x7f85168796c0} => {parent_tid=[551]}, 88) = 551
+1796541762.883584 rt_sigprocmask(SIG_SETMASK, ~[KILL STOP RTMIN RT_1], NULL, 8) = 0
+1796541762.885739 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796541762.891064 write(11, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541762.899795 poll([{fd=10, events=POLLOUT}], 1, 0) = 1 ([{fd=10, revents=POLLOUT}])
+1796541762.901201 poll([{fd=10, events=POLLOUT}], 1, -1) = 1 ([{fd=10, revents=POLLOUT}])
+1796541762.902378 write(10, "RIFF\32\0\0\0WEBPVP8L\r\0\0\0/\0\0\0\20\7\20\21\21\210\210\376\7\0", 34) = 34
+1796541762.918561 fcntl(9, F_DUPFD_CLOEXEC, 3) = 12
+1796541762.930580 close(12)             = 0
+1796541762.933289 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796541762.945177 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541762.950230 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 ([{fd=6, revents=POLLIN}], left {tv_sec=0, tv_nsec=0})
+1796541762.953875 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541762.958339 close(10)             = 0
+1796541762.962862 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541763.056114 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541763.069755 close(9)              = 0
+1796541763.074436 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796541763.078920 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541763.080769 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8 <unfinished ...>) = ?
+1796541763.421713 +++ exited with 0 +++

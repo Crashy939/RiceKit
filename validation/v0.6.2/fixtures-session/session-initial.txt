@@ -1,0 +1,3 @@
+hyprland-instance=11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796371404_1434633934
+session=wayland-1
+config=/home/tester/.config/hypr/hyprland.lua

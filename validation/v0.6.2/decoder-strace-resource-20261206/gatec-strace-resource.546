@@ -1,0 +1,199 @@
+1796541761.224603 read(5, "\1\0\0\0\0\0\0\0", 8) = 8
+1796541761.256201 close(5)              = 0
+1796541761.322148 ioctl(5, SIOCGIFINDEX, {ifr_name="lo", ifr_ifindex=1}) = 0
+1796541761.323714 close(5)              = 0
+1796541761.350048 close(5)              = 0
+1796541761.351817 openat(3, "self", O_RDONLY|O_PATH) = 5
+1796541761.354639 openat(5, "uid_map", O_RDWR|O_CLOEXEC) = 6
+1796541761.356858 write(6, "0 1000 1\n", 9) = 9
+1796541761.358346 close(6)              = 0
+1796541761.361289 openat(5, "setgroups", O_RDWR|O_CLOEXEC) = 6
+1796541761.365312 write(6, "deny\n", 5) = 5
+1796541761.367938 close(6)              = 0
+1796541761.369162 openat(5, "gid_map", O_RDWR|O_CLOEXEC) = 6
+1796541761.371024 write(6, "0 1000 1\n", 9) = 9
+1796541761.373044 close(6)              = 0
+1796541761.374089 close(5)              = 0
+1796541761.409704 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.413024 openat2(5, "/usr", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.416737 close(5)              = 0
+1796541761.419143 fstat(6, {st_dev=makedev(0xfe, 0x1), st_ino=1179649, st_mode=S_IFDIR|0755, st_nlink=8, st_uid=65534, st_gid=65534, st_blksize=4096, st_blocks=8, st_size=4096, st_atime=1796541717 /* 2026-12-06T07:21:57.149517333+0000 */, st_atime_nsec=149517333, st_mtime=1796541717 /* 2026-12-06T07:21:57.149517333+0000 */, st_mtime_nsec=149517333, st_ctime=1796541717 /* 2026-12-06T07:21:57.149517333+0000 */, st_ctime_nsec=149517333}) = 0
+1796541761.421949 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.423246 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 7
+1796541761.424850 close(5)              = 0
+1796541761.427223 mkdirat(7, "usr", 0755) = 0
+1796541761.430239 openat(7, "usr", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.432643 fstat(5, {st_dev=makedev(0, 0x34), st_ino=5, st_mode=S_IFDIR|0755, st_nlink=2, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=40, st_atime=1796541761 /* 2026-12-06T07:22:41.427515332+0000 */, st_atime_nsec=427515332, st_mtime=1796541761 /* 2026-12-06T07:22:41.427515332+0000 */, st_mtime_nsec=427515332, st_ctime=1796541761 /* 2026-12-06T07:22:41.427515332+0000 */, st_ctime_nsec=427515332}) = 0
+1796541761.439908 openat(AT_FDCWD, "/newroot/usr", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.441130 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_RDONLY|MOUNT_ATTR_NOSUID|MOUNT_ATTR_NODEV, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.446008 close(8)              = 0
+1796541761.448619 close(7)              = 0
+1796541761.450172 close(5)              = 0
+1796541761.451157 close(6)              = 0
+1796541761.452930 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.454222 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.456122 close(5)              = 0
+1796541761.457368 mkdirat(6, "dev", 0755) = 0
+1796541761.459122 openat(6, "dev", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.462392 fstat(5, {st_dev=makedev(0, 0x34), st_ino=6, st_mode=S_IFDIR|0755, st_nlink=2, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=40, st_atime=1796541761 /* 2026-12-06T07:22:41.456515331+0000 */, st_atime_nsec=456515331, st_mtime=1796541761 /* 2026-12-06T07:22:41.456515331+0000 */, st_mtime_nsec=456515331, st_ctime=1796541761 /* 2026-12-06T07:22:41.456515331+0000 */, st_ctime_nsec=456515331}) = 0
+1796541761.468924 close(5)              = 0
+1796541761.470002 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.472405 openat2(5, "/dev", {flags=O_RDONLY|O_NOFOLLOW|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 7
+1796541761.473930 close(5)              = 0
+1796541761.474830 openat(7, "null", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.478664 close(5)              = 0
+1796541761.481019 openat(7, "null", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.482338 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.483307 openat2(8, "/dev/null", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.485852 close(8)              = 0
+1796541761.489393 openat(AT_FDCWD, "/newroot/dev/null", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.490122 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.490890 close(8)              = 0
+1796541761.491724 close(11)             = 0
+1796541761.492974 close(5)              = 0
+1796541761.495312 openat(7, "zero", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.497357 close(5)              = 0
+1796541761.498606 openat(7, "zero", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.499857 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.500974 openat2(8, "/dev/zero", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.501842 close(8)              = 0
+1796541761.504182 openat(AT_FDCWD, "/newroot/dev/zero", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.505080 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.506224 close(8)              = 0
+1796541761.507118 close(11)             = 0
+1796541761.508144 close(5)              = 0
+1796541761.509022 openat(7, "full", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.512360 close(5)              = 0
+1796541761.513776 openat(7, "full", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.515341 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.516810 openat2(8, "/dev/full", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.518402 close(8)              = 0
+1796541761.522205 openat(AT_FDCWD, "/newroot/dev/full", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.524090 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.524931 close(8)              = 0
+1796541761.525608 close(11)             = 0
+1796541761.527653 close(5)              = 0
+1796541761.528816 openat(7, "random", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.531284 close(5)              = 0
+1796541761.532366 openat(7, "random", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.533230 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.534037 openat2(8, "/dev/random", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.535088 close(8)              = 0
+1796541761.538254 openat(AT_FDCWD, "/newroot/dev/random", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.539336 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.540210 close(8)              = 0
+1796541761.541257 close(11)             = 0
+1796541761.542347 close(5)              = 0
+1796541761.545279 openat(7, "urandom", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.548860 close(5)              = 0
+1796541761.549598 openat(7, "urandom", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.550658 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.551379 openat2(8, "/dev/urandom", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.552791 close(8)              = 0
+1796541761.555747 openat(AT_FDCWD, "/newroot/dev/urandom", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.556315 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.557027 close(8)              = 0
+1796541761.557708 close(11)             = 0
+1796541761.558144 close(5)              = 0
+1796541761.560293 openat(7, "tty", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.563111 close(5)              = 0
+1796541761.564912 openat(7, "tty", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.566028 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 8
+1796541761.567167 openat2(8, "/dev/tty", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 11
+1796541761.568405 close(8)              = 0
+1796541761.572315 openat(AT_FDCWD, "/newroot/dev/tty", O_RDONLY|O_CLOEXEC|O_PATH) = 8
+1796541761.573346 mount_setattr(8, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_NOSUID, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.574295 close(8)              = 0
+1796541761.575276 close(11)             = 0
+1796541761.577628 close(5)              = 0
+1796541761.579208 symlinkat("/proc/self/fd/0", 7, "stdin") = 0
+1796541761.581887 symlinkat("/proc/self/fd/1", 7, "stdout") = 0
+1796541761.583190 symlinkat("/proc/self/fd/2", 7, "stderr") = 0
+1796541761.583986 symlinkat("/proc/self/fd", 7, "fd") = 0
+1796541761.584707 symlinkat("/proc/kcore", 7, "core") = 0
+1796541761.586002 mkdirat(7, "shm", 0755) = 0
+1796541761.586769 mkdirat(7, "pts", 0755) = 0
+1796541761.587369 openat(7, "pts", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH|O_DIRECTORY) = 5
+1796541761.590058 close(5)              = 0
+1796541761.591171 symlinkat("pts/ptmx", 7, "ptmx") = 0
+1796541761.594907 close(6)              = 0
+1796541761.596906 close(7)              = 0
+1796541761.598376 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.600083 openat2(5, "/etc/ld.so.cache", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.601279 close(5)              = 0
+1796541761.601909 fstat(6, {st_dev=makedev(0xfe, 0x1), st_ino=286543, st_mode=S_IFREG|0644, st_nlink=1, st_uid=65534, st_gid=65534, st_blksize=4096, st_blocks=152, st_size=73759, st_atime=1796541717 /* 2026-12-06T07:21:57.122517334+0000 */, st_atime_nsec=122517334, st_mtime=1796541716 /* 2026-12-06T07:21:56.567517359+0000 */, st_mtime_nsec=567517359, st_ctime=1796541716 /* 2026-12-06T07:21:56.587517359+0000 */, st_ctime_nsec=587517359}) = 0
+1796541761.603092 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.603857 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 7
+1796541761.604744 close(5)              = 0
+1796541761.605312 mkdirat(7, "etc", 0700) = 0
+1796541761.607354 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.608321 openat2(5, "/etc", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 8
+1796541761.610836 close(5)              = 0
+1796541761.612150 close(7)              = 0
+1796541761.613234 openat(8, "ld.so.cache", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0444) = 5
+1796541761.615173 close(5)              = 0
+1796541761.616426 openat(8, "ld.so.cache", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.617950 fstat(5, {st_dev=makedev(0, 0x34), st_ino=8, st_mode=S_IFREG|0444, st_nlink=1, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=0, st_atime=1796541761 /* 2026-12-06T07:22:41.612515324+0000 */, st_atime_nsec=612515324, st_mtime=1796541761 /* 2026-12-06T07:22:41.612515324+0000 */, st_mtime_nsec=612515324, st_ctime=1796541761 /* 2026-12-06T07:22:41.612515324+0000 */, st_ctime_nsec=612515324}) = 0
+1796541761.621679 openat(AT_FDCWD, "/newroot/etc/ld.so.cache", O_RDONLY|O_CLOEXEC|O_PATH) = 7
+1796541761.622660 mount_setattr(7, "", AT_EMPTY_PATH|AT_RECURSIVE, {attr_set=MOUNT_ATTR_RDONLY|MOUNT_ATTR_NOSUID|MOUNT_ATTR_NODEV, attr_clr=0, propagation=0 /* MS_??? */, userns_fd=0}, 32) = 0
+1796541761.623733 close(7)              = 0
+1796541761.624392 close(8)              = 0
+1796541761.625126 close(5)              = 0
+1796541761.627957 close(6)              = 0
+1796541761.630102 openat(AT_FDCWD, "/oldroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.631801 openat2(5, "/nix/store", {flags=O_RDONLY|O_PATH, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = -1 ENOENT (No such file or directory)
+1796541761.636006 close(5)              = 0
+1796541761.637407 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.639074 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.640250 close(5)              = 0
+1796541761.641106 mkdirat(6, "tmp-home", 0755) = 0
+1796541761.642916 openat(6, "tmp-home", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.645361 fstat(5, {st_dev=makedev(0, 0x34), st_ino=9, st_mode=S_IFDIR|0755, st_nlink=2, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=40, st_atime=1796541761 /* 2026-12-06T07:22:41.640515322+0000 */, st_atime_nsec=640515322, st_mtime=1796541761 /* 2026-12-06T07:22:41.640515322+0000 */, st_mtime_nsec=640515322, st_ctime=1796541761 /* 2026-12-06T07:22:41.640515322+0000 */, st_ctime_nsec=640515322}) = 0
+1796541761.650382 close(6)              = 0
+1796541761.651381 close(5)              = 0
+1796541761.652090 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.652804 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.653561 close(5)              = 0
+1796541761.654215 mkdirat(6, "tmp-run", 0755) = 0
+1796541761.655607 openat(6, "tmp-run", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 5
+1796541761.657069 fstat(5, {st_dev=makedev(0, 0x34), st_ino=10, st_mode=S_IFDIR|0755, st_nlink=2, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=0, st_size=40, st_atime=1796541761 /* 2026-12-06T07:22:41.653515322+0000 */, st_atime_nsec=653515322, st_mtime=1796541761 /* 2026-12-06T07:22:41.653515322+0000 */, st_mtime_nsec=653515322, st_ctime=1796541761 /* 2026-12-06T07:22:41.653515322+0000 */, st_ctime_nsec=653515322}) = 0
+1796541761.662030 close(6)              = 0
+1796541761.663770 close(5)              = 0
+1796541761.665664 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.666837 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.668007 close(5)              = 0
+1796541761.668807 symlinkat("/usr/lib", 6, "lib") = 0
+1796541761.669572 close(6)              = 0
+1796541761.670875 openat(AT_FDCWD, "/newroot", O_RDONLY|O_NOCTTY|O_CLOEXEC|O_PATH) = 5
+1796541761.672059 openat2(5, "/", {flags=O_RDONLY|O_CLOEXEC|O_PATH|O_DIRECTORY, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_IN_ROOT}, 24) = 6
+1796541761.673077 close(5)              = 0
+1796541761.673812 symlinkat("/usr/lib", 6, "lib64") = 0
+1796541761.674915 close(6)              = 0
+1796541761.683071 openat(AT_FDCWD, "/", O_RDONLY|O_DIRECTORY) = 5
+1796541761.688173 fchdir(5)             = 0
+1796541761.691778 close(5)              = 0
+1796541761.741147 openat(3, "self", O_RDONLY|O_PATH) = 5
+1796541761.743910 openat(5, "uid_map", O_RDWR|O_CLOEXEC) = 6
+1796541761.747281 write(6, "1000 0 1\n", 9) = 9
+1796541761.748205 close(6)              = 0
+1796541761.749010 openat(5, "gid_map", O_RDWR|O_CLOEXEC) = 6
+1796541761.749825 write(6, "1000 0 1\n", 9) = 9
+1796541761.750327 close(6)              = 0
+1796541761.751323 close(5)              = 0
+1796541761.753244 read(10, " \0\0\0\4\0\0\0\25\0\0)>\0\0\300 \0\0\0\0\0\0\0005\0\0\1\0\0\0@\25\0\0R\377\377\377\377\25\0P\0g\0\0\0\25\0O\0\206\0\0\0\25\0N\0\233\0\0\0\25\0M\0\241\0\0\0\25\0L\0\243\0\0\0\25\0K\0\245\0\0\0\25\0J\0\246\0\0\0\25\0I\0\263\0\0\0\25\0H\0\355\0\0\0\25\0G\0\356\0\0\0\25\0F\0\357\0\0\0\25\0E\0\370\0\0\0\25\0D\0\371\0\0\0\25\0C\0\372\0\0\0\25\0B\0\0\1\0\0\25\0A\0\20\1\0\0\25\0@\0\27\1\0\0\25\0?\0*\1\0\0\25\0>\0004\1\0\0\25\0000\0\254\1\0\0\25\0/\0\255\1\0\0\25\0.\0\256\1\0\0\25\0-\0\257\1\0\0\25\0,\0\260\1\0\0\25\0+\0\261\1\0\0\25\0*\0\263\1\0\0\25\0)\0\272\1\0\0"..., 4079) = 704
+1796541761.754005 read(10, "", 3375)    = 0
+1796541761.754953 close(10)             = 0
+1796541761.757640 rt_sigprocmask(SIG_BLOCK, ~[], [CHLD], 8) = 0
+1796541761.761266 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f17ec968a50) = 2
+1796541761.768285 rt_sigprocmask(SIG_SETMASK, [CHLD], NULL, 8) = 0
+1796541761.772065 openat(3, "self/fd", O_RDONLY|O_NOCTTY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 5
+1796541761.774392 fstat(5, {st_dev=makedev(0, 0x18), st_ino=9163, st_mode=S_IFDIR|0500, st_nlink=2, st_uid=1000, st_gid=1000, st_blksize=1024, st_blocks=0, st_size=7, st_atime=1796541761 /* 2026-12-06T07:22:41.434515332+0000 */, st_atime_nsec=434515332, st_mtime=1796541761 /* 2026-12-06T07:22:41.434515332+0000 */, st_mtime_nsec=434515332, st_ctime=1796541761 /* 2026-12-06T07:22:41.434515332+0000 */, st_ctime_nsec=434515332}) = 0
+1796541761.780077 fcntl(5, F_GETFL)     = 0x18800 (flags O_RDONLY|O_NONBLOCK|O_LARGEFILE|O_DIRECTORY)
+1796541761.781694 fcntl(5, F_SETFD, FD_CLOEXEC) = 0
+1796541761.784015 getdents64(5, [{d_ino=9163, d_off=1, d_reclen=24, d_type=DT_DIR, d_name="."}, {d_ino=9152, d_off=2, d_reclen=24, d_type=DT_DIR, d_name=".."}, {d_ino=9173, d_off=3, d_reclen=24, d_type=DT_LNK, d_name="0"}, {d_ino=9174, d_off=4, d_reclen=24, d_type=DT_LNK, d_name="1"}, {d_ino=9175, d_off=5, d_reclen=24, d_type=DT_LNK, d_name="2"}, {d_ino=9176, d_off=6, d_reclen=24, d_type=DT_LNK, d_name="3"}, {d_ino=9177, d_off=7, d_reclen=24, d_type=DT_LNK, d_name="4"}, {d_ino=9164, d_off=11, d_reclen=24, d_type=DT_LNK, d_name="5"}, {d_ino=9178, d_off=66, d_reclen=24, d_type=DT_LNK, d_name="9"}], 32768) = 216
+1796541761.785984 close(3)              = 0
+1796541761.787080 close(9)              = 0
+1796541761.790094 getdents64(5, [], 32768) = 0
+1796541761.794152 close(5)              = 0
+1796541761.804168 wait4(-1 <unfinished ...>) = ?
+1796541763.437795 +++ killed by SIGKILL +++

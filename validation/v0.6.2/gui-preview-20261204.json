@@ -1,0 +1,26 @@
+{
+  "status": "PASS_FOR_SYNTHETIC_LIBRARY_CASE",
+  "date": "2026-12-04",
+  "vm_overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "ordinary_gui_pid": 578,
+  "ordinary_gui_sha256": "29a187c082a771d7ffe470fc2e8660685f23aa62969d31fab1df0fa3cac64fc0",
+  "fixture": {
+    "id": "gatec-preview",
+    "version": "1.0.0",
+    "preview": "preview.webp",
+    "sha256": "fb3a62f010b254b91c8327b91601545a9916cea1f45034f2e1e390369c22c9dc"
+  },
+  "workflow": [
+    "fixture imported with ordinary ricectl and integrity verified",
+    "ordinary GUI started on native Hyprland/Wayland with AT-SPI",
+    "Refresh activated through the real GUI control",
+    "AT-SPI card was present as Gate C Preview 1.0.0 without the No preview placeholder",
+    "GUI process remained alive after helper completion",
+    "cache root observed as 0700 tester:tester with a 1052-byte thumbnail record"
+  ],
+  "not_executed": [
+    "Discover-page preview",
+    "scroll/cancellation stress",
+    "missing-sandbox placeholder in running GUI"
+  ]
+}

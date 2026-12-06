@@ -1,0 +1,5 @@
+   1232       1 S          17:44 ydotoold --socket-path=/run/user/1000/ricekit-phase5l-ydotool.sock --socket-perm=0666
+   1926       1 Rl         09:05 /home/tester/ricekit-validation/bin/integration/ricekit
+   1941       1 Rl         09:02 /home/tester/ricekit-validation/bin/integration/ricekit
+   3284       1 Sl+        00:05 hyprland-dialog --title Application Not Responding --text An application RiceKit - org.ricekit.RiceKit is not responding. What do you want to do with it? --buttons Terminate;Wait
+   3286       1 Sl+        00:05 hyprland-dialog --title Application Not Responding --text An application RiceKit - org.ricekit.RiceKit is not responding. What do you want to do with it? --buttons Terminate;Wait

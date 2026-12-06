@@ -7,6 +7,7 @@
 
 pub mod adapters;
 pub mod cli;
+pub mod content;
 pub mod core;
 pub mod dependencies;
 pub mod error;

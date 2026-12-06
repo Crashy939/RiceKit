@@ -122,6 +122,10 @@ pub fn import_rice(paths: &RicekitPaths, source: &Path, dry_run: bool) -> Result
     }
 
     let source_integrity = integrity::compute(&root, &id, &version)?;
+    // Integration-only boundary used to deterministically replace a source
+    // after validation and before staging. Release builds compile this to a
+    // no-op, so package import never waits on test state in production.
+    test_hooks::wait_at("library_source_hashed");
     let mut registry = Registry::load(paths)?;
 
     if let Some(existing) = registry.find(&id, &version) {
@@ -194,7 +198,11 @@ pub fn import_rice(paths: &RicekitPaths, source: &Path, dry_run: bool) -> Result
     if let Some(parent) = destination.parent() {
         fs::create_dir_all(parent)?;
     }
-    fs::rename(&staged_package, &destination)?;
+    // Integration-only boundary: the package is fully staged and verified,
+    // immediately before the atomic publication rename. Release builds
+    // compile this to a no-op and cannot be paused by package content.
+    test_hooks::wait_at("library_ready_to_publish");
+    crate::system::filesystem::rename_directory_atomic(&staged_package, &destination)?;
     test_hooks::wait_at("library_published");
 
     registry.upsert(LibraryRecord {

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "CON-06",
+    "repetition": 4,
+    "hook": "lock_acquired",
+    "fault": null,
+    "reached_checkpoint": false,
+    "actual_process_overlap": false,
+    "held_exit": null,
+    "competing_exit": null,
+    "held_output": "TIMEOUT",
+    "competing_output": "",
+    "transactions": "-bash: line 1: /tmp/ricectl: No such file or directory",
+    "status": "-bash: line 1: /tmp/ricectl: No such file or directory",
+    "qualifies": false
+  }
+]

@@ -1,0 +1,11 @@
+1796546424.013131 execve("/usr/lib/glycin-loaders/2+/glycin-image-rs", ["/usr/lib/glycin-loaders/2+/glyci"..., "--dbus-fd", "9"], 0x557ec1433190 /* 3 vars */) = 0
+1796546424.028064 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1796546424.042108 openat(AT_FDCWD, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546424.057332 openat(AT_FDCWD, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546424.072100 openat(AT_FDCWD, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546424.105014 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796546424.113970 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+1796546424.133875 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fc3bb3ffce8, parent_tid=0x7fc3bb3ff990, exit_signal=0, stack=0x7fc3bb1ff000, stack_size=0x1ffe00, tls=0x7fc3bb3ff6c0}, 88) = -1 ENOSYS (Function not implemented)
+1796546424.137769 clone(child_stack=0x7fc3bb3fedf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[3], tls=0x7fc3bb3ff6c0, child_tidptr=0x7fc3bb3ffce8) = 3
+1796546424.743984 clone(child_stack=0x7fc3bb1fddf0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[4], tls=0x7fc3bb1fe6c0, child_tidptr=0x7fc3bb1fece8) = 4
+1796546425.060079 +++ killed by SIGKILL +++

@@ -1,0 +1,46 @@
+{
+  "scenario": "CON-05 GUI import versus CLI import",
+  "repetitions": [
+    {
+      "repetition": 5,
+      "fixture": "/tmp/gatea-con05-r5",
+      "checkpoint": "lock_acquired",
+      "marker": "/tmp/ricekit-con-CON-05-manual-r5",
+      "gui_binary_sha256": "d8ec6292f6130c510690783cb1dd06cd3b539f8a34cf77d1f263b4ff40255565",
+      "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)",
+      "gui_result": "COMPLETED",
+      "transaction": "20261203-100647-1390-18edb66d5d018ac8 import Committed",
+      "registry": "gatea-con05-r5 1.0.0 INSTALLED",
+      "integrity": "6 files verified",
+      "qualifies": true
+    },
+    {
+      "repetition": 6,
+      "fixture": "/tmp/gatea-con05-r6",
+      "checkpoint": "lock_acquired",
+      "marker": "/tmp/ricekit-con-CON-05-manual-r6",
+      "gui_binary_sha256": "d8ec6292f6130c510690783cb1dd06cd3b539f8a34cf77d1f263b4ff40255565",
+      "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)",
+      "gui_result": "COMPLETED",
+      "transaction": "20261203-101103-1467-18edb6a9094cbd4b import Committed",
+      "registry": "gatea-con05-r6 1.0.0 INSTALLED",
+      "integrity": "6 files verified",
+      "qualifies": true
+    },
+    {
+      "repetition": 7,
+      "fixture": "/tmp/gatea-con05-r7",
+      "checkpoint": "lock_acquired",
+      "marker": "/tmp/ricekit-con-CON-05-manual-r7",
+      "gui_binary_sha256": "d8ec6292f6130c510690783cb1dd06cd3b539f8a34cf77d1f263b4ff40255565",
+      "cli_result": "REJECTED: another RiceKit operation is already in progress (library.lock)",
+      "gui_result": "COMPLETED",
+      "transaction": "20261203-101721-1564-18edb701055a1a83 import Committed",
+      "registry": "gatea-con05-r7 1.0.0 INSTALLED",
+      "integrity": "6 files verified",
+      "qualifies": true
+    }
+  ],
+  "final_state": "No active rice; managed files 0; all three registry entries verified",
+  "notes": "r2-r4 were retained as excluded idempotent/timeout attempts; they are not counted."
+}

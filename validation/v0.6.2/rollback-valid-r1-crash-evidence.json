@@ -1,0 +1,13 @@
+{
+  "scenario": "fresh_valid_graphical_rollback",
+  "result": "NOT_COUNTED_PRODUCT_DEFECT",
+  "binary_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "gui_pid": 8815,
+  "trace": ["REVIEW_PRESENTED", "USER_CONFIRMED", "EXECUTION_STARTED"],
+  "observed": "The ordinary GUI process terminated with SIGABRT while the rollback worker was executing; no clean GUI operation result was emitted.",
+  "transaction": "20261204-034339-8815-18edf019993ac733",
+  "journal_after_crash": {"operation": "rollback", "phase": "ROLLED_BACK", "status": "recovered", "final_result": "recovered"},
+  "recovery": "ordinary ricectl recover completed the interrupted rollback and restored hyprland.lua",
+  "classification": "PRODUCT_DEFECT_CANDIDATE",
+  "reason_not_counted": "The graphical rollback did not provide definitive clean completion; external recovery was required. No PASS is claimed."
+}

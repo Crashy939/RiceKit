@@ -1,0 +1,48 @@
+{
+  "status": "PARTIAL",
+  "policy": "No package configuration is intentionally executed during import, download, preview or inspection; harmless sentinel evidence is required per workflow.",
+  "tests": {
+    "EXEC-01": "PASS: actual local CLI import of a Hyprland config containing an inert touch sentinel did not create the sentinel",
+    "EXEC-02": "PASS_INTEGRATION_ONLY: current Discover GUI refreshed and displayed the signed gatea-validation catalog; no ordinary TLS claim",
+    "EXEC-03": "PASS_INTEGRATION_ONLY: current Discover GUI opened and confirmed a signed gatea-validation/gatea-theme@1.0.0 download; verify passed afterward",
+    "EXEC-04": "PASS: ordinary GUI imported a package containing preview.webp and verified the resulting library card; the helper accepts image bytes only",
+    "EXEC-05": "PASS: actual CLI info/manifest inspection of the sentinel package did not create the sentinel",
+    "EXEC-06": "PASS: actual CLI verification of the sentinel package did not create the sentinel"
+  },
+  "evidence": {
+    "test": "tests/phase4_execution_boundary.rs::local_import_info_and_verify_do_not_execute_configuration_sentinels",
+    "sentinel": "disposable path under the test root; remained absent",
+    "positive_control": "NOT_REQUIRED_FOR_THIS_NON-EXECUTION_ASSERTION; no payload was run",
+    "focused_phase4_log": "phase4-focused-current.txt",
+    "focused_phase4_log_sha256": "18cff5396b9f11c63cac1179c38cb5c1eefb2f53456fbd17391bd00503bbe7cf",
+    "phase4b_regression_log": "phase4b-regression-final.txt",
+    "phase4b_regression_log_sha256": "b66c04d19f12dca91a83a7b08ca0e01a7031f9dc1e26c5bae0dac3f50a8b5813",
+    "execution_test_source": "tests/phase4_execution_boundary.rs",
+    "execution_test_source_sha256": "babb14d13a0d867f93a8fdf1e2cf44442f1a396aa1a2413ec246be1265feb79e",
+    "phase5_remote_download_gui": "SUPERSEDED_BY_PHASE5B: gatec-phase5b-native-runtime.json; remote/catalog results are integration-only",
+    "phase5_local_regression_log": "phase5-regression-final.txt;sha256=7dbd0e3393d211808d201d6f57851a3af787f5fdff9d734b9c6aaee897f103a2"
+  },
+  "phase5c_current": {
+    "status": "PARTIAL",
+    "ordinary_gui_import_and_preview": "PASS retained; configuration sentinel remained absent and preview path accepted image bytes only",
+    "signed_discover": "PASS_INTEGRATION_ONLY retained; loopback transport is not ordinary HTTPS evidence",
+    "positive_control": "Not used to claim a product execution boundary; no configuration payload was intentionally executed",
+    "open": "A complete direct-loader sentinel matrix remains open; current remote/download GUI positive control is retained separately as integration-only",
+    "evidence": "gatec-phase5c-native-closure.json"
+  },
+  "phase5e_current": {
+    "status": "PASS_WITH_SCOPE",
+    "workflows": {
+      "local_import": "PASS: ordinary CLI import of an inert configuration sentinel; marker absent",
+      "remote_catalog_browse": "PASS_INTEGRATION_ONLY: signed Discover catalog displayed through gatec-execution-sentinel loopback; not ordinary HTTPS evidence",
+      "signed_download": "PASS_INTEGRATION_ONLY: actual integration GUI download/confirmation completed and ricectl verify reported two files",
+      "preview_generation": "PASS: ordinary GUI preview workflow accepted bounded image bytes; configuration marker remained absent",
+      "manifest_inspection": "PASS: ordinary CLI info/manifest inspection did not create the marker",
+      "package_verification": "PASS: ordinary CLI verification did not create the marker"
+    },
+    "positive_control": "The signed integration package was downloaded and verified through the real GUI path; its harmless exec-once marker remained absent",
+    "ordinary_transport_control": "The ordinary release rejected the same loopback URL with 'remote repositories require HTTPS'",
+    "evidence": "phase5e-execution-sentinels.json",
+    "limitations": "Integration loopback is not TLS or Gate D evidence. Direct filesystem/network/session-bus/inherited-FD loader sentinels remain in the ISO matrix and are not inferred from these workflow results."
+  }
+}

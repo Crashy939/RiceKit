@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-03",
+    "repetition": 2,
+    "hook": "lock_acquired",
+    "held_command": "bash /home/tester/run_gui_apply_hold.sh",
+    "competing_command": "su - tester -c 'XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /tmp/ricectl apply --yes comp-c 2>&1'",
+    "timeout_seconds": 180
+  }
+]

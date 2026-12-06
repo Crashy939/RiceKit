@@ -1,0 +1,81 @@
+1796545727.236689 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545727.238612 mmap(0x7fd658000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fd658000000
+1796545727.241252 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796545727.243002 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796545727.244056 write(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.246808 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7fd653dff000
+1796545727.248185 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545727.248714 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fd653fffce8, parent_tid=0x7fd653fff990, exit_signal=0, stack=0x7fd653dff000, stack_size=0x1ffc80, tls=0x7fd653fff6c0} => {parent_tid=[745]}, 88) = 745
+1796545727.251646 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545727.253519 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545727.272929 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.274167 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545727.276489 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.277610 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545727.289942 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.293331 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545727.294835 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.296555 close(8)              = 0
+1796545727.300508 ioctl(8, FIONBIO, [1]) = 0
+1796545727.301912 ioctl(9, FIONBIO, [1]) = 0
+1796545727.307057 memfd_create("seccomp-bpf-filter", 0) = 10
+1796545727.309091 write(10, " \0\0\0\4\0\0\0\25\0\0)>\0\0\300 \0\0\0\0\0\0\0005\0\0\1\0\0\0@\25\0\0R\377\377\377\377\25\0P\0g\0\0\0\25\0O\0\206\0\0\0\25\0N\0\233\0\0\0\25\0M\0\241\0\0\0\25\0L\0\243\0\0\0\25\0K\0\245\0\0\0\25\0J\0\246\0\0\0\25\0I\0\263\0\0\0\25\0H\0\355\0\0\0\25\0G\0\356\0\0\0\25\0F\0\357\0\0\0\25\0E\0\370\0\0\0\25\0D\0\371\0\0\0\25\0C\0\372\0\0\0\25\0B\0\0\1\0\0\25\0A\0\20\1\0\0\25\0@\0\27\1\0\0\25\0?\0*\1\0\0\25\0>\0004\1\0\0\25\0000\0\254\1\0\0\25\0/\0\255\1\0\0\25\0.\0\256\1\0\0\25\0-\0\257\1\0\0\25\0,\0\260\1\0\0\25\0+\0\261\1\0\0\25\0*\0\263\1\0\0\25\0)\0\272\1\0\0"..., 704) = 704
+1796545727.310121 lseek(10, 0, SEEK_SET) = 0
+1796545727.310842 openat(AT_FDCWD, "/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 11
+1796545727.311550 fstat(11, {st_dev=makedev(0xfe, 0x1), st_ino=2, st_mode=S_IFDIR|0555, st_nlink=17, st_uid=0, st_gid=0, st_blksize=4096, st_blocks=8, st_size=4096, st_atime=1796534257 /* 2026-12-06T05:17:37.457656957+0000 */, st_atime_nsec=457656957, st_mtime=1795999596 /* 2026-11-30T00:46:36.829792885+0000 */, st_mtime_nsec=829792885, st_ctime=1795999596 /* 2026-11-30T00:46:36.829792885+0000 */, st_ctime_nsec=829792885}) = 0
+1796545727.312621 getdents64(11, [{d_ino=1310721, d_off=1923849039305665258, d_reclen=24, d_type=DT_DIR, d_name="boot"}, {d_ino=17, d_off=2522934889751829020, d_reclen=32, d_type=DT_REG, d_name="setup.sh"}, {d_ino=131073, d_off=2664989590229584896, d_reclen=24, d_type=DT_DIR, d_name="var"}, {d_ino=16, d_off=2816161063661939397, d_reclen=24, d_type=DT_LNK, d_name="sbin"}, {d_ino=393218, d_off=2893528815538242255, d_reclen=24, d_type=DT_DIR, d_name="mnt"}, {d_ino=262145, d_off=3363801820711004441, d_reclen=24, d_type=DT_DIR, d_name="etc"}, {d_ino=2, d_off=3426418981681270162, d_reclen=24, d_type=DT_DIR, d_name="."}, {d_ino=14, d_off=4567145666132370742, d_reclen=24, d_type=DT_LNK, d_name="lib"}, {d_ino=786433, d_off=4617583644932027413, d_reclen=24, d_type=DT_DIR, d_name="dev"}, {d_ino=1048578, d_off=4811268493392111056, d_reclen=24, d_type=DT_DIR, d_name="root"}, {d_ino=393217, d_off=6095420081524144557, d_reclen=24, d_type=DT_DIR, d_name="run"}, {d_ino=15, d_off=6852409305765491239, d_reclen=32, d_type=DT_LNK, d_name="lib64"}, {d_ino=524289, d_off=6924107265901440363, d_reclen=24, d_type=DT_DIR, d_name="sys"}, {d_ino=1441793, d_off=7304508765706076541, d_reclen=24, d_type=DT_DIR, d_name="home"}, {d_ino=917505, d_off=7332576261900630933, d_reclen=24, d_type=DT_DIR, d_name="proc"}, {d_ino=786434, d_off=7526543251523278533, d_reclen=24, d_type=DT_DIR, d_name="srv"}, {d_ino=1048577, d_off=7683848143401926864, d_reclen=24, d_type=DT_DIR, d_name="tmp"}, {d_ino=11, d_off=7691696498417368609, d_reclen=32, d_type=DT_DIR, d_name="lost+found"}, {d_ino=1179649, d_off=7909813438732937520, d_reclen=24, d_type=DT_DIR, d_name="usr"}, {d_ino=524290, d_off=8983537582223321239, d_reclen=24, d_type=DT_DIR, d_name="opt"}, {d_ino=13, d_off=9087132775548227606, d_reclen=24, d_type=DT_LNK, d_name="bin"}, {d_ino=2, d_off=9223372036854775807, d_reclen=24, d_type=DT_DIR, d_name=".."}], 32768) = 552
+1796545727.314095 statx(11, "lib", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=0, stx_gid=0, stx_mode=S_IFLNK|0777, stx_ino=14, stx_size=7, stx_blocks=0, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796528257, tv_nsec=560932384} /* 2026-12-06T03:37:37.560932384+0000 */, stx_btime={tv_sec=1795999256, tv_nsec=369579226} /* 2026-11-30T00:40:56.369579226+0000 */, stx_ctime={tv_sec=1795999256, tv_nsec=369579226} /* 2026-11-30T00:40:56.369579226+0000 */, stx_mtime={tv_sec=1760286101, tv_nsec=0} /* 2025-10-12T16:21:41+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545727.315635 statx(11, "lib64", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=0, stx_gid=0, stx_mode=S_IFLNK|0777, stx_ino=15, stx_size=7, stx_blocks=0, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796528256, tv_nsec=933932343} /* 2026-12-06T03:37:36.933932343+0000 */, stx_btime={tv_sec=1795999256, tv_nsec=370579323} /* 2026-11-30T00:40:56.370579323+0000 */, stx_ctime={tv_sec=1795999256, tv_nsec=371579420} /* 2026-11-30T00:40:56.371579420+0000 */, stx_mtime={tv_sec=1760286101, tv_nsec=0} /* 2025-10-12T16:21:41+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545727.317495 getdents64(11, [], 32768) = 0
+1796545727.317989 close(11)             = 0
+1796545727.319125 statx(AT_FDCWD, "/home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID, stx_blksize=4096, stx_attributes=0, stx_nlink=1, stx_uid=1000, stx_gid=1000, stx_mode=S_IFREG|0755, stx_ino=1469924, stx_size=3503856, stx_blocks=6848, stx_attributes_mask=STATX_ATTR_COMPRESSED|STATX_ATTR_IMMUTABLE|STATX_ATTR_APPEND|STATX_ATTR_NODUMP|STATX_ATTR_ENCRYPTED|STATX_ATTR_AUTOMOUNT|STATX_ATTR_MOUNT_ROOT|STATX_ATTR_VERITY|STATX_ATTR_DAX, stx_atime={tv_sec=1796545384, tv_nsec=915878771} /* 2026-12-06T08:23:04.915878771+0000 */, stx_btime={tv_sec=1796545379, tv_nsec=837878404} /* 2026-12-06T08:22:59.837878404+0000 */, stx_ctime={tv_sec=1796545379, tv_nsec=952878413} /* 2026-12-06T08:22:59.952878413+0000 */, stx_mtime={tv_sec=1796545358, tv_nsec=0} /* 2026-12-06T08:22:38+0000 */, stx_rdev_major=0, stx_rdev_minor=0, stx_dev_major=254, stx_dev_minor=1, stx_mnt_id=0x27}) = 0
+1796545727.323339 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7fd653bfe000
+1796545727.326112 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545727.327028 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fd653dfece8, parent_tid=0x7fd653dfe990, exit_signal=0, stack=0x7fd653bfe000, stack_size=0x1ffc80, tls=0x7fd653dfe6c0} => {parent_tid=[746]}, 88) = 746
+1796545727.330153 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545727.331856 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545727.392173 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545727.399859 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545727.402945 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545727.406132 ioctl(8, FIONBIO, [1]) = 0
+1796545727.408786 epoll_ctl(3, EPOLL_CTL_ADD, 8, {events=EPOLLONESHOT, data=0x1}) = 0
+1796545727.415054 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545728.733407 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.737553 epoll_ctl(3, EPOLL_CTL_MOD, 8, {events=EPOLLIN|EPOLLPRI|EPOLLERR|EPOLLHUP|EPOLLONESHOT, data=0x1}) = 0
+1796545728.738132 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545728.744987 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.748917 close(11)             = 0
+1796545728.752406 close(10)             = 0
+1796545728.755012 close(9)              = 0
+1796545728.758584 ioctl(10, FIONBIO, [1]) = 0
+1796545728.766303 epoll_create1(EPOLL_CLOEXEC) = 11
+1796545728.768048 epoll_ctl(11, EPOLL_CTL_ADD, 10, {events=EPOLLIN, data=0}) = 0
+1796545728.769089 close(11)             = 0
+1796545728.771101 mmap(NULL, 8392704, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7fd6533fa000
+1796545728.774153 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545728.775090 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fd653bface8, parent_tid=0x7fd653bfa990, exit_signal=0, stack=0x7fd6533fa000, stack_size=0x7ffc80, tls=0x7fd653bfa6c0} => {parent_tid=[752]}, 88) = 752
+1796545728.779172 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545728.781069 rt_sigprocmask(SIG_SETMASK, ~[RTMIN RT_1], [], 8) = 0
+1796545728.782578 eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 11
+1796545728.783691 mmap(NULL, 8392704, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7fd652bf9000
+1796545728.785038 rt_sigprocmask(SIG_BLOCK, ~[], ~[KILL STOP RTMIN RT_1], 8) = 0
+1796545728.785826 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fd6533f9ce8, parent_tid=0x7fd6533f9990, exit_signal=0, stack=0x7fd652bf9000, stack_size=0x7ffc80, tls=0x7fd6533f96c0} => {parent_tid=[753]}, 88) = 753
+1796545728.788454 rt_sigprocmask(SIG_SETMASK, ~[KILL STOP RTMIN RT_1], NULL, 8) = 0
+1796545728.789792 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545728.794075 poll([{fd=10, events=POLLOUT}], 1, 0) = 1 ([{fd=10, revents=POLLOUT}])
+1796545728.794980 poll([{fd=10, events=POLLOUT}], 1, -1) = 1 ([{fd=10, revents=POLLOUT}])
+1796545728.795455 write(10, "\211PNG\r\n\32\n\0\0\0\rIHDR\0\0\0\1\0\0\0\1\10\4\0\0\0\265\34\f\2\0\0\0\vIDATx\332cd\370\17\0\1\5\1\1'\30\343f\0\0\0\0IEND\256B`\202RICEKIT-DIAG:DEADLINE-20261206\\n", 100) = 100
+1796545728.796734 fcntl(9, F_DUPFD_CLOEXEC, 3) = 12
+1796545728.798786 close(12)             = 0
+1796545728.799731 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796545728.802772 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.804358 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 1 ([{fd=6, revents=POLLIN}], left {tv_sec=0, tv_nsec=0})
+1796545728.805821 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.808844 close(10)             = 0
+1796545728.809864 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545728.835016 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.836171 close(9)              = 0
+1796545728.837859 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545728.842913 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545728.844660 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8 <unfinished ...>) = ?
+1796545731.904114 +++ killed by SIGKILL +++

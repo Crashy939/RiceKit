@@ -1,0 +1,19 @@
+{
+  "schema": "ricekit.gate-c.preview-phase3c-sandbox-unavailable.v1",
+  "date": "2026-12-04",
+  "status": "PARTIAL",
+  "condition": "ricekit-preview present while /usr/bin/bwrap was temporarily absent in the disposable overlay",
+  "result": {
+    "ordinary_gui_ready": true,
+    "gui_pid": 67259,
+    "cache_after_refresh": "only .cache.lock, no published preview record",
+    "helper_or_loader_observed": false,
+    "screenshot": "screenshots/phase3c-sandbox-unavailable.png",
+    "screenshot_sha256": "9a3c575e8864145251507678dfa04a2cc5f97a7d3e85767c73f3b8ee210ded6e"
+  },
+  "restoration": {
+    "bwrap_restored": true,
+    "bwrap_sha256": "33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83"
+  },
+  "limitation": "The screenshot was page-level Overview rather than an isolated card-level No preview assertion; fail-closed no-cache and GUI-liveness evidence is counted, visual placeholder rendering is not."
+}

@@ -1,0 +1,15 @@
+{
+  "classification": "NOT_A_CRASH_REPRODUCTION_SAFE_FAILURE",
+  "date": "2026-12-04",
+  "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "diagnostic_gui_sha256": "40b9f4d4f2b6d54d41b52c08a867763f95191586b95951f1187dc930eef817be",
+  "diagnostic_gui_build_id": "e4623ecc5afd865bfe4c34f294930ac6f70a04f0",
+  "diagnostic_cli_sha256": "e560df235179c1b860c766511d8e7a8650988477d475c2659cf7f58342f56829",
+  "gui_trace": ["ROLLBACK_REVIEW_REQUESTED", "SESSION_RESOLUTION_COMPLETED", "REVIEW_CREATED", "REVIEW_PRESENTED", "USER_CONFIRMED", "EXECUTION_STARTED", "OPERATION_RESULT_PRESENTED: Rollback failed"],
+  "gui_process_remained_alive": true,
+  "remote_cli_status": "No active rice; managed files: 0; library records: 15",
+  "remote_cli_dry_run": "error: there is no backup to roll back to",
+  "result": "Safe failure before file restoration because current authoritative state has no last_backup. No crash, no transaction commit, and no desktop mutation observed.",
+  "log_path": "/tmp/ricekit-rollback-diagnostic-20261204.log",
+  "log_sha256": "cd38da5a9fda75c1037b6871087b26c91992c3f544a4146288378e10e4aed190"
+}

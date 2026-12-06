@@ -1,0 +1,110 @@
+{
+  "phase": "5H",
+  "date": "2026-12-06",
+  "status": "PARTIAL",
+  "vm": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "transport": "SSH 2233; QMP gatec-phase5h-live-qmp.sock; VNC 127.0.0.1:5907",
+    "session": "native Wayland wayland-1; Hyprland PID 312; tester UID 1000; AT-SPI bus_0",
+    "final_state": "No active rice; managed files 0; no test GUI processes; QEMU stopped through owned QMP",
+    "original_qcow2_modified": false
+  },
+  "source_and_binaries": {
+    "source_snapshot": "gate-c-phase5h-source-snapshot-20261206.tar",
+    "source_snapshot_sha256": "56af86f48da943c917f5e8cd44f77908b858b5322cdaf04ad3197cbf4115658a",
+    "snapshot_check": "PASS: cargo check --workspace --locked from isolated extraction",
+    "ordinary": {
+      "ricectl": "1aeadb0eb605838659b9ad02141681bd6954e940186ecaf564e184b7d7f27176",
+      "ricekit": "fba3b4f085b5e7f16fc14e66b989b82db53cd50d3cfdd1ce203c5bf5a63f8ab6",
+      "ricekit-preview": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+    },
+    "integration": {
+      "ricectl": "054e551a3504e1f72764bef788d06c283b51f0aed66235fc901495ed44422602",
+      "ricekit": "374870c6051caae49884b84f659c91d2237c42c9e64d7ffb4a9e93b2aed526bd",
+      "ricekit-preview": "a4e776e57358828f75c18cf3bfe8db101d44e923275adffddabb54f3231c4c91"
+    }
+  },
+  "graphical_current_ordinary": {
+    "search": "PASS: editable search input Comp C displayed exactly one Comp C 1.0.0 record",
+    "favorites": "PASS: actual Unfavorite then Favorite actions changed and restored favorite=true",
+    "apply_review": "PASS: comp-c@1.0.0 review showed effective Lua config and fingerprint 3a62d2f4a9037eda1de35bad598353aab37330078e3f808d7a82502d1308ddc7; cancelled without writes",
+    "refresh": "PASS: actual Refresh control activated",
+    "navigation": "PASS: Open Overview then Open Library reacquired the Library model",
+    "scroll": "PASS_WITH_SCOPE: QMP PageDown/PageUp/Home sequence completed and GUI remained alive",
+    "active_rice": "PASS_WITH_SCOPE: authoritative status showed No active rice and Managed files 0",
+    "fixture_rejection": "PASS: legacy Hyprlang gatea-con05-r1 was rejected against the native Lua session without writes",
+    "not_qualified_in_this_batch": [
+      "native file chooser selection",
+      "sort-by-import-date checkbox activation",
+      "favorites-only checkbox activation",
+      "positive active-rice identification",
+      "fresh graphical import on the current ordinary binary",
+      "current exact-version graphical selection"
+    ]
+  },
+  "virtualization_benchmark": {
+    "binary": "current integration release ricekit",
+    "workload": "isolated perf-bench fixtures; 0, 100, 500, 1000 and 1000-preview records; three runs each",
+    "metrics": {
+      "0": {"model": [0, 0, 0], "binds": [0, 0, 0], "pss_kib": [181191, 180832, 179240], "first_visible_ms": [1183.677, 1227.724, 1119.492]},
+      "100": {"model": [100, 100, 100], "binds": [100, 100, 100], "pss_kib": [141756, 50087, 128146], "first_visible_ms": []},
+      "500": {"model": [500, 500, 500], "binds": [129, 129, 129], "pss_kib": [53958, 44235, 130372], "first_visible_ms": []},
+      "1000": {"model": [1000, 1000, 1000], "binds": [129, 129, 129], "pss_kib": [54404, 47095, 113436], "first_visible_ms": []},
+      "1000-preview": {"model": [1000, 1000, 1000], "binds": [129, 129, 120], "pss_kib": [46060, 43847, 47129], "first_visible_ms": []}
+    },
+    "qualification": "PARTIAL: model and bounded initial binds were observed, but populated first-frame markers were not consistently emitted and PSS was highly variable; no memory reduction or performance PASS is inferred",
+    "raw_prefix": "phase5h-current3-r{1,2,3}-{0,100,500,1000,1000-preview}-{timing,metrics,gui}.log",
+    "ordinary_release": {
+      "binary": "ordinary ricekit",
+      "sha256": "fba3b4f085b5e7f16fc14e66b989b82db53cd50d3cfdd1ce203c5bf5a63f8ab6",
+      "workload": "same isolated perf-bench fixtures; three runs each; 3-second stabilization after AT-SPI readiness",
+      "metrics": {
+        "0": {"ready_ms": [11237, 8475, 4904], "pss_kib": [175373, 172977, 173443], "rss_kib": [250100, 249696, 250344]},
+        "100": {"ready_ms": [9254, 10631, 8472], "pss_kib": [194741, 194290, 194512], "rss_kib": [272568, 272060, 272120]},
+        "500": {"ready_ms": [10799, 11789, 12737], "pss_kib": [199620, 199752, 199423], "rss_kib": [277520, 277500, 277428]},
+        "1000": {"ready_ms": [14160, 10814, 10982], "pss_kib": [201139, 201149, 200820], "rss_kib": [278868, 278856, 278568]},
+        "1000-preview": {"ready_ms": [18242, 9660, 12796], "pss_kib": [214125, 200575, 201955], "rss_kib": [292928, 278444, 277864]}
+      },
+      "model_events": "NOT_AVAILABLE: ordinary release timing hooks are compiled out",
+      "bind_events": "NOT_AVAILABLE: ordinary release timing hooks are compiled out",
+      "first_visible_frame": "AT-SPI readiness marker only; not an instrumented first-frame marker",
+      "raw_prefix": "phase5h-ordinary-current3/{0,100,500,1000,1000-preview}-r{1,2,3}.log",
+      "qualification": "PARTIAL: exact ordinary process/hash and stabilized PSS/RSS/readiness captured; card/bind/frame metrics are not observable in the ordinary binary"
+    }
+  },
+  "toctou": {
+    "descriptor_relative_parent_substitution": "PASS: copy, new-file and directory-publish pinned-parent regressions",
+    "focused_filesystem_tests": "10 passed, 0 failed; phase5h-filesystem-race-tests.txt",
+    "publication_regressions": "2 passed, 0 failed; phase5h-publication-tests.txt",
+    "same_inode_authenticated_snapshot": "PASS retained",
+    "overall": "PARTIAL: finite primitive coverage is qualifying; exhaustive post-check injection for every export/archive/package/cache/apply/rollback call site remains open",
+    "scope": "The new hooks are integration/debug-only and do not change ordinary release behavior"
+  },
+  "decoder_observation": {
+    "status": "PARTIAL/BLOCKED",
+    "proposal": "decoder-observation-proposal.md",
+    "evidence": "phase5h-decoder-strace-20261206.json",
+    "strace_version": "7.3-1",
+    "packages_not_installed": false,
+    "authorized_strace_installation": true,
+    "authorization_required_for_additional_tools": true,
+    "candidate_tools": ["perf", "bpftrace", "gdb/ptrace only if a trusted PIDFD barrier is established"],
+    "limitation": "strace captured the real exec/namespace/descriptor/lifecycle chain but provided no trusted active-loader pause and no complete direct isolation sentinels",
+    "production_path_result": "ordinary ricekit-preview exited 0 with valid RKP1 output; untraced control matched",
+    "security_policy_changed": false,
+    "additional_tools_installed": false,
+    "resource_diagnosis": "phase5j-resource-limits-20261206.json",
+    "resource_warning": "Glycin sandbox-launch child attempted prlimit64(RLIMIT_AS)=1090168422 bytes for soft/hard after RiceKit set 256 MiB soft/hard; kernel returned EPERM before bwrap exec. No RiceKit limit was raised and no source correction was made.",
+    "resource_effective_scope": "The failed raise leaves the helper's 256 MiB per-process address-space ceiling inherited by the launch chain; direct /proc/<loader>/limits capture was not obtained.",
+    "resource_trace_manifest_sha256": "82878437b3c076cce2a5b8c005464c233c4ee50a4c401bba1cd2a3e4e11878e9"
+  },
+  "regression": {
+    "workspace_tests": "232 passed, 0 failed, 0 ignored",
+    "format": "PASS",
+    "clippy": "PASS",
+    "ordinary_packaging": "PASS",
+    "integration_packaging": "CLI/GUI rejected; preview accepted",
+    "gate_c": "PARTIAL",
+    "gate_d": "SKIPPED / NOT_STARTED"
+  }
+}

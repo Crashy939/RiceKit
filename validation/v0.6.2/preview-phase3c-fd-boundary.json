@@ -1,0 +1,20 @@
+{
+  "schema": "ricekit.gate-c.preview-phase3c-fd-boundary.v1",
+  "date": "2026-12-04",
+  "status": "PASS",
+  "scope": "production helper launch boundary",
+  "test": "crates/ricekit-gui/src/preview.rs::tests::pre_exec_closes_inherited_fd_and_keeps_standard_streams",
+  "result": {
+    "positive_control": "helper observed inherited fd 100",
+    "production_launch": "fd 100 was absent after decode_uncached pre_exec close_range",
+    "standard_streams": "stdin/stdout/stderr remained usable",
+    "decoded_result": "1x1 RGBA, 4 bytes"
+  },
+  "evidence": {
+    "workspace_test_log": "regression-gatec-phase3c-final.txt",
+    "workspace_test_log_sha256": "4d23661e3ec4b705f10e88232bbc9c0547f38e26bba06d748953b9fbb8dfe1bc",
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a",
+    "ordinary_preview_helper_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+  },
+  "limitation": "This proves the RiceKit production launch boundary. It does not replace the still-open direct probe of a short-lived Glycin loader endpoint/IPC/FD state."
+}

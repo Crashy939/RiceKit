@@ -54,6 +54,14 @@ impl Rotation {
         executor::run(&self.paths, spec, scheduled, dry_run)
     }
 
+    pub fn run_manual_reviewed(
+        &self,
+        spec: &str,
+        reviewed_fingerprint: &str,
+    ) -> Result<executor::RotationExecution> {
+        executor::run_manual_reviewed(&self.paths, spec, reviewed_fingerprint)
+    }
+
     pub fn recover(&self, dry_run: bool) -> Result<Vec<String>> {
         recovery::recover(&self.paths, dry_run)
     }

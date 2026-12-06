@@ -1,0 +1,27 @@
+[
+  {
+    "id": "CON-07",
+    "repetition": 2,
+    "hook": "during_recover",
+    "fixture": "pending recovery from comp-c apply checkpoint",
+    "reached_checkpoint": true,
+    "actual_process_overlap": true,
+    "gui_activation": "manual TigerVNC Recover control",
+    "gui_worker_completed": true,
+    "gui_process_persistent": true,
+    "competing_exit": 1,
+    "competing_output": "error: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)",
+    "checkpoint_marker": "/tmp/ricekit-con-CON-07-manual-r2",
+    "release_marker": "/tmp/ricekit-con-CON-07-manual-r2.release",
+    "transaction": "20261204-001622-1066-18ede4c9db48819b",
+    "transaction_final_state": "RolledBack",
+    "final_status": {
+      "active_rice": null,
+      "managed_files": 0,
+      "pending_recovery": false,
+      "library_lock_rejection": true
+    },
+    "qualifies": true,
+    "notes": "The GUI process remained open after the worker completed; process lifetime was not treated as an operation timeout. The competitor was rejected while graphical recovery held the shared LibraryLock."
+  }
+]

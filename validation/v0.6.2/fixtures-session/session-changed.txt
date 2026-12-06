@@ -1,0 +1,3 @@
+hyprland-instance=obsolete-session-for-validation
+session=wayland-validation-changed
+config=/home/tester/.config/hypr/obsolete-hyprland.lua

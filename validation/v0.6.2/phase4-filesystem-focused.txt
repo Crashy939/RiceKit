@@ -1,0 +1,12 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/verify_security.rs (target/debug/build/ricekit/578bbab8a64d2936/out/verify_security-578bbab8a64d2936)
+
+running 4 tests
+test directory_swapped_after_validation_is_rejected ... ok
+test symlink_swapped_after_validation_is_rejected ... ok
+test special_files_and_read_only_targets_are_handled ... ok
+test traversal_absolute_and_symlinks_are_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

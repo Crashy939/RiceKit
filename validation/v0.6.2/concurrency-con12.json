@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-12",
+    "repetition": 1,
+    "hook": "lock_acquired",
+    "held_command": "bash /home/tester/run_gui_apply_hold.sh",
+    "competing_command": "bash /home/tester/run_gui_apply_competitor.sh",
+    "timeout_seconds": 180
+  }
+]

@@ -1,0 +1,4 @@
+ok: target/release/ricectl is a release build without fault hooks
+ok: target/release/ricekit is a release build without fault hooks
+ok: target/release/ricekit-preview is a release build without fault hooks
+ordinary_packaging_exit=0

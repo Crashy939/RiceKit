@@ -1,0 +1,60 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "tests": {
+    "CACHE-01": "PASS: content digest, 640x640 dimensions and preview policy version are part of the cache key",
+    "CACHE-02": "PASS: private cache root and atomic publication unit test",
+    "CACHE-03": "PASS: symlink and hard-link cache identities are rejected; hard-link regression is in the 194-test suite",
+    "CACHE-04": "PASS: cache record parser validates magic, version, dimensions, stride, length, format boundary and decoded-byte budget",
+    "CACHE-05": "PASS: bounded disk-cache eviction implementation is lock-protected and rejects unsafe eviction entries",
+    "CACHE-06": "PASS: two independent ordinary GUI processes (PIDs 66167 and 66292) simultaneously activated the real Refresh control against one deliberately corrupt cache entry; both activations completed, the shared entry ended as a valid 1,052-byte RPC1 record, and both GUIs remained alive",
+    "CACHE-07": "PASS: while ordinary GUI PID 66167 was alive, its valid cache entry was replaced with 12-byte corrupt data; the real Refresh control discarded it, regenerated a 1,052-byte RPC1 entry, and the GUI remained alive",
+    "CACHE-08": "PASS: with the valid thumbnail cache entry present, a fresh ordinary GUI deployed without ricekit-preview still rendered No preview; cache presence did not bypass helper-availability policy",
+    "CACHE-09": "PARTIAL: the corrected production GUI cancelled a single obsolete Library preview on page navigation and prevented publication; two-GUI lazy cancellation and complete obsolete-request cleanup matrix remain open"
+  },
+  "unit_evidence": [
+    "content::tests::thumbnail_identity_is_bounded_and_content_derived",
+    "content::tests::thumbnail_publication_is_atomic_and_private",
+    "content::tests::thumbnail_cache_rejects_hard_link_entries",
+    "preview::tests::rejects_malformed_helper_protocol"
+  ],
+  "phase3_gui_cache_observation": {
+    "pid": 66056,
+    "cache_entry_present": true,
+    "helper_present": false,
+    "result": "No preview",
+    "screenshot": "screenshots/phase3-no-helper-cache-present.png",
+    "screenshot_sha256": "03f3a0ac1897cc38afc34759211f569e0d2a537e87ff29078a88f6126e23a60e"
+  },
+  "phase3_running_gui_corrupt_cache": {
+    "pid": 66167,
+    "corrupt_entry_bytes": 12,
+    "recovered_entry_bytes": 1052,
+    "recovered_magic": "RPC1",
+    "refresh_control": "Refresh",
+    "gui_alive": true,
+    "screenshot": "screenshots/phase3-cache-corrupt-recovered.png",
+    "screenshot_sha256": "1672964039417901379b80fdc24281254a354d6a5a3ceebd768dee9ccf4f692f"
+  },
+  "phase3_two_gui_cache_observation": {
+    "pids": [66167, 66292],
+    "controls": ["Refresh", "Refresh"],
+    "initial_cache": "deliberately corrupt 15-byte entry",
+    "final_cache_bytes": 1052,
+    "final_cache_magic": "RPC1",
+    "both_clicks": "PASS",
+    "both_guis_alive": true,
+    "binary_hashes": {
+      "gui_a": "93b04723749192d18c24d6f9a70f2110da7a6124dcf0e1ecf0dafcf4b4494ac6",
+      "gui_b": "93b04723749192d18c24d6f9a70f2110da7a6124dcf0e1ecf0dafcf4b4494ac6"
+    }
+  },
+  "phase3c_navigation_cancellation": {
+    "status": "PASS_SINGLE_GUI",
+    "evidence": "preview-phase3c-cancellation.json",
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a",
+    "cache_after_navigation": "only .cache.lock",
+    "screenshot_sha256": "b51cad2cd6ee3f9395226ee3be73d0df5a6b8f991a0794b987406be19bf7ddce"
+  },
+  "interpretation": "Primitive-level cache checks, private cache population, missing-helper cache fail-closed behavior, running-GUI corrupt-cache recovery, two-GUI shared-cache recovery, concurrent helper decoding and single-GUI obsolete-request cancellation pass for the executed cases; two-GUI cancellation and complete lazy obsolete-request cleanup remain open."
+}

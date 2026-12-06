@@ -1,0 +1,22 @@
+{
+  "scenario": "target_compositor_session_changes",
+  "result": "PASS",
+  "date": "2026-12-04",
+  "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "integration_gui_pid": 1130,
+  "integration_gui_sha256": "3e316faf8f74f0f4c11b499b89a22a5bca77198e8bc1b0a3387213edda4ab950",
+  "compositor_instance": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796371404_1434633934",
+  "session_identity": "wayland-1; runtime=/run/user/1000",
+  "effective_configuration": "/home/tester/.config/hypr/hyprland.lua",
+  "review_correlation": "apply-1796373246843-1130-0",
+  "reviewed_package": "comp-c@1.0.0",
+  "reviewed_fingerprint": "eaedbcade0b723e02053c8652306fe4a3c85d41845fa32bed9bbf58e6e91efe1",
+  "changed_observation": "integration-only session observation changed from the verified instance/session/config tuple to an obsolete tuple while the GUI remained alive",
+  "revalidation": "STALE_PLAN_REJECTED; reviewed fingerprint eaedbcade0b723e02053c8652306fe4a3c85d41845fa32bed9bbf58e6e91efe1, current 263e78d6923f13ad601db2fb27192554ac604a4aec75fae4d34455671225c51f",
+  "unauthorized_filesystem_write": false,
+  "managed_component_operation": false,
+  "compositor_reload": false,
+  "transaction_created": false,
+  "final_state": "No active rice; managed files: 0; no pending transactions or recovery-required state; hyprland configerrors empty",
+  "instrumentation_scope": "The changed observation was integration/debug-only; native Hyprland remained running and no session was redirected."
+}

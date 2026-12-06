@@ -1,0 +1,17 @@
+1796546423.461545 openat(AT_FDCWD, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17
+1796546423.466049 prlimit64(0, RLIMIT_AS, {rlim_cur=2644587315, rlim_max=2644587315}, NULL) = -1 EPERM (Operation not permitted)
+1796546423.469192 execve("/usr/bin/bwrap", ["bwrap", "--unshare-all", "--die-with-parent", "--chdir", "/", "--ro-bind", "/usr", "/usr", "--dev", "/dev", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache", "--ro-bind-try", "/nix/store", "/nix/store", "--tmpfs", "/tmp-home", "--tmpfs", "/tmp-run", "--clearenv", "--setenv", "HOME", "/tmp-home", "--setenv", "XDG_RUNTIME_DIR", "/tmp-run", "--symlink", "/usr/lib", "/lib", "--symlink", "/usr/lib", ...], 0x7ffd5a5a2a28 /* 2 vars */) = 0
+1796546423.479048 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1796546423.491629 openat(AT_FDCWD, "/usr/lib/libcap.so.2", O_RDONLY|O_CLOEXEC) = 3
+1796546423.499838 openat(AT_FDCWD, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+1796546423.508865 openat(AT_FDCWD, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1796546423.528992 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1796546423.541914 openat(AT_FDCWD, "/proc/sys/kernel/overflowuid", O_RDONLY|O_CLOEXEC) = 3
+1796546423.547992 openat(AT_FDCWD, "/proc/sys/kernel/overflowgid", O_RDONLY|O_CLOEXEC) = 3
+1796546423.558335 openat(AT_FDCWD, "/proc/sys/user/max_user_namespaces", O_RDONLY|O_CLOEXEC) = 3
+1796546423.561558 openat(AT_FDCWD, "/proc", O_RDONLY|O_PATH) = 3
+1796546423.564969 wait4(-1, 0x7fff30c76f4c, WNOHANG, NULL) = -1 ECHILD (No child processes)
+1796546423.567771 clone(child_stack=NULL, flags=CLONE_NEWNS|CLONE_NEWCGROUP|CLONE_NEWUTS|CLONE_NEWIPC|CLONE_NEWUSER|CLONE_NEWPID|CLONE_NEWNET|SIGCHLD) = 1312
+1796546423.579930 openat(3, "1312/ns", O_RDONLY|O_PATH) = 6
+1796546423.602041 openat(3, "self/fd", O_RDONLY|O_NOCTTY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 5
+1796546425.043793 +++ killed by SIGKILL +++

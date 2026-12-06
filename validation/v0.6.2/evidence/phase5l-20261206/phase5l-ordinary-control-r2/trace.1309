@@ -1,0 +1,23 @@
+1796546423.339066 openat(AT_FDCWD, "/home/tester/.local/share/glycin-loaders/2+/conf.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)
+1796546423.342513 openat(AT_FDCWD, "/usr/local/share/glycin-loaders/2+/conf.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)
+1796546423.344618 openat(AT_FDCWD, "/usr/share/glycin-loaders/2+/conf.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 8
+1796546423.352051 openat(AT_FDCWD, "/usr/share/glycin-loaders/2+/conf.d/glycin-heif.conf", O_RDONLY|O_CLOEXEC) = 9
+1796546423.364324 openat(AT_FDCWD, "/usr/share/glycin-loaders/2+/conf.d/glycin-jxl.conf", O_RDONLY|O_CLOEXEC) = 9
+1796546423.374115 openat(AT_FDCWD, "/usr/share/glycin-loaders/2+/conf.d/glycin-svg.conf", O_RDONLY|O_CLOEXEC) = 9
+1796546423.386152 openat(AT_FDCWD, "/usr/share/glycin-loaders/2+/conf.d/glycin-image-rs.conf", O_RDONLY|O_CLOEXEC) = 9
+1796546423.507649 openat(AT_FDCWD, "/etc/nsswitch.conf", O_RDONLY|O_CLOEXEC) = 11
+1796546423.592046 openat(AT_FDCWD, "/etc/passwd", O_RDONLY|O_CLOEXEC) = 11
+1796546423.643971 openat(AT_FDCWD, "/etc/group", O_RDONLY|O_CLOEXEC) = 11
+1796546423.688063 openat(AT_FDCWD, "/usr/lib/libnss_systemd.so.2", O_RDONLY|O_CLOEXEC) = 11
+1796546424.377793 openat(AT_FDCWD, "/run/systemd/userdb/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 11
+1796546424.389143 connect(12, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DropIn"}, 40) = 0
+1796546424.477978 connect(17, {sa_family=AF_UNIX, sun_path="/run/systemd/userdb/io.systemd.DynamicUser"}, 45) = 0
+1796546424.540596 openat(AT_FDCWD, "/proc/sys/kernel/random/boot_id", O_RDONLY|O_NOCTTY|O_CLOEXEC) = 11
+1796546424.923167 openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 9
+1796546424.931041 openat(AT_FDCWD, "/sys/fs/cgroup/user.slice/user-1000.slice/session-34.scope/cpu.max", O_RDONLY|O_CLOEXEC) = 9
+1796546424.933995 openat(AT_FDCWD, "/sys/fs/cgroup/user.slice/user-1000.slice/cpu.max", O_RDONLY|O_CLOEXEC) = 9
+1796546424.939046 openat(AT_FDCWD, "/sys/fs/cgroup/user.slice/cpu.max", O_RDONLY|O_CLOEXEC) = 9
+1796546424.942773 openat(AT_FDCWD, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+1796546424.989034 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fb6d3fffce8, parent_tid=0x7fb6d3fff990, exit_signal=0, stack=0x7fb6d3dff000, stack_size=0x1ffc80, tls=0x7fb6d3fff6c0} => {parent_tid=[1319]}, 88) = 1319
+1796546425.011516 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7fb6d3dfece8, parent_tid=0x7fb6d3dfe990, exit_signal=0, stack=0x7fb6d3bfe000, stack_size=0x1ffc80, tls=0x7fb6d3dfe6c0} => {parent_tid=[1320]}, 88) = 1320
+1796546425.044020 +++ exited with 0 +++

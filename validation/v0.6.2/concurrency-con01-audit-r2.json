@@ -1,0 +1,39 @@
+{
+  "id": "CON-01",
+  "repetition": 2,
+  "classification": "NOT_COUNTED",
+  "checkpoint": {
+    "marker_armed": true,
+    "reached_checkpoint": true,
+    "marker_observed_before_competitor": true,
+    "marker_expiration": "not expired"
+  },
+  "process_lifecycle": {
+    "held_gui_pid": 1637,
+    "competitor_gui_pid": 2072,
+    "held_wrapper_exit": null,
+    "held_wrapper_result": "TIMEOUT",
+    "competitor_wrapper_exit": 0,
+    "interpretation": "The held GUI wrapper/AT-SPI lifecycle did not return; this does not prove that its worker failed."
+  },
+  "transaction_evidence": {
+    "new_apply_during_attempt": {
+      "id": "20261203-072112-1637-18edad642f07da0a",
+      "started_at": "2026-12-03T07:21:12Z",
+      "finished_at": "2026-12-03T07:21:15Z",
+      "phase": "COMMITTED",
+      "target_rice": "comp-c",
+      "completed_operations": ["[UPDATE] hypr/hyprland.lua", "[UPDATE] kitty/kitty.conf"]
+    },
+    "prior_apply_not_part_of_attempt": "20261203-071615-838-18edad1f24635f98",
+    "second_apply_commit_observed": false,
+    "pending_transaction_after_cleanup": false
+  },
+  "desktop_mutation": {
+    "managed_files_after_apply": 2,
+    "cleanup": "ordinary rollback",
+    "final_state": "No active rice; Managed files: 0"
+  },
+  "conclusion": "Coordinator/process-lifecycle failure, not evidence of a double commit or confirmed product locking defect. Retain excluded until a repeat captures both worker outcomes independently.",
+  "source_evidence": "/tmp/con01-r2-watcher.json"
+}

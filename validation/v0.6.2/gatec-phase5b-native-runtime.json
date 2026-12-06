@@ -1,0 +1,123 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "scope": "Gate C Phase 5B native disposable-VM execution; no Gate D work",
+  "vm": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "disk_mode": "snapshot=on",
+    "qemu_pid": 147955,
+    "ssh_forward": "127.0.0.1:2222",
+    "qmp_socket": "/tmp/ricekit-gatec-phase5b.qmp.sock",
+    "guest_user": "tester",
+    "hyprland_pid": 324,
+    "hyprland_version": "0.57.2",
+    "hyprland_instance_signature": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_1796433370_564671016",
+    "wayland_display": "wayland-1",
+    "at_spi_bus": "unix:path=/run/user/1000/at-spi/bus_0",
+    "waybar": "absent in the recovered overlay; environmental state, not a preview result",
+    "original_disk_modified": false
+  },
+  "executables": {
+    "ordinary_cli_sha256": "2684d31d6d238176c0d424e2f3b6b476e79c0251d30208601fc1879e51ce2aa7",
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "ordinary_preview_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+    "integration_debug_cli_sha256": "7e1e1b49b0d63e2321750eeeeeaae49fedc7a70b0bb060e2a48f94d87df0e721",
+    "integration_debug_gui_sha256": "ddcdb4c3753b2b5f4b5ba0a7284cb0e19125767c562f753437dc3602035ba70d",
+    "integration_debug_preview_sha256": "160bfb1c98212405048580b35d36abc602deda51ba39233392bc69e707efa0f0",
+    "ordinary_packaging": "PASS retained from Phase 5",
+    "integration_packaging": "REJECTED retained from Phase 5",
+    "integration_debug_http": "localhost-only test transport; ordinary TLS verification unchanged"
+  },
+  "fixtures": {
+    "repository": "gatea-validation; signed catalog sequence 2; loopback only",
+    "preview_package": "phase5b-preview-sentinel@1.0.0",
+    "valid_preview_sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+    "resource_preview_4096_sha256": "a2c013d9a743f7012f014fb785f43f5244bfd7ca6d8fab8f8a9d6a224080d2e3",
+    "resource_preview_5001_sha256": "32e57138b6d9e15765b4a074b31e22499831406a914e0cc1dc264e6ef264e276",
+    "private_signing_material": "VM-only and not included in this evidence"
+  },
+  "execution_sentinels": {
+    "remote_catalog_browse": "PASS_INTEGRATION_ONLY: Discover displayed gatea-validation gatea-theme 2.0.0 and 1.0.0 as VERIFIED",
+    "signed_remote_download": "PASS_INTEGRATION_ONLY: actual Discover Download review and Confirm imported gatea-validation/gatea-theme@1.0.0; ordinary ricectl verify passed 3 files",
+    "library_inspection": "PASS: ordinary GUI displayed the imported phase5b-preview-sentinel card and integrity=verified",
+    "discover_inspection": "PASS_INTEGRATION_ONLY: actual integration GUI Discover tree exposed repository, versions and Download controls",
+    "preview_generation": "PASS: ordinary GUI imported a package containing preview.webp; valid card omitted No preview and valid cache regeneration succeeded",
+    "gui_import": "PASS: ordinary GUI entered the package path, activated Import from path and registered phase5b-gui-sentinel; verify passed 2 files",
+    "gui_verify": "PASS: ordinary GUI Verify action changed the card to integrity=verified; CLI verify independently passed"
+  },
+  "loader_isolation": {
+    "status": "PARTIAL",
+    "actual_process_chain": "retained actual Bubblewrap/Glycin namespace observation; loader mount/network/user namespaces were distinct",
+    "filesystem_and_session_bus": "retained PASS for the observed loader namespace",
+    "network_ipc_fd_direct_probes": "NOT_CLOSED: the short-lived actual loader could not be held long enough for direct endpoint, desktop IPC and arbitrary-FD sentinel probes",
+    "production_descriptor_boundary": "PASS retained: production close_range boundary and standard-stream preservation regression",
+    "current_actual_failure": "real ordinary helper on the 5001x5001 WebP returned zero output with Glycin LoadingError/Cannot allocate memory; no descendant remained"
+  },
+  "decoder_and_resources": {
+    "actual_glycin_timeout": "NOT_PASS: actual Glycin helper terminated with an error before the 5-second deadline; controlled process-group deadline regression remains PASS separately",
+    "large_gui_resource_containment": "PARTIAL_PASS: ordinary GUI remained alive, displayed No preview, published no oversized cache record, and valid preview was restored and verified afterward",
+    "valid_follow_up": "PASS: ordinary helper decoded the restored valid WebP with 36 bytes of protocol output; ordinary CLI verify passed",
+    "direct_large_helper_stderr_sha256": "c802d5d2077e9d9a16870d7059cf601b5de01b7736025de3a70eefcd62672ac8",
+    "invalid_cache_after_failure": "PASS: no new large-image cache record; only the existing lock/valid fixture state remained"
+  },
+  "two_gui_cancellation": {
+    "status": "PARTIAL",
+    "ordinary_gui_a_pid": 1507,
+    "ordinary_gui_b_pid": 1949,
+    "binary_hashes_equal": true,
+    "before_close": "GUI B had a live ricekit-preview descendant and Bubblewrap/Glycin descendants; the exact sampled chain was helper 1981, Bubblewrap 1990/1991 and Glycin 1992",
+    "action": "QMP virtual Ctrl+Q closed the focused GUI B through the production keyboard handler",
+    "after_close": "GUI B and its preview descendants were absent; GUI A remained alive and AT-SPI listed only ricekit",
+    "cache_result": "no invalid cache publication observed; valid preview restoration and Refresh regenerated the valid state",
+    "limitation": "two independent active decoder requests were not simultaneously proven in the same sample window; full two-GUI cancellation acceptance remains open"
+  },
+  "filesystem_publication_and_toctou": {
+    "status": "RETAINED_PARTIAL",
+    "package_file_publication": "PASS: Phase 5 isolated permission failure preserved the prior version and retry succeeded",
+    "archive_file_publication": "NOT_EXECUTED: archive-specific publication fixture remains open",
+    "descriptor_relative_races": "RETAINED_PARTIAL: exercised package-copy and archive-entry paths only; exhaustive all-publication-path race injection remains open"
+  },
+  "performance": {
+    "ordinary_cli_bytes": 6030720,
+    "ordinary_gui_bytes": 4757344,
+    "ordinary_preview_bytes": 320952,
+    "cold_gui_readiness_ms": 6081,
+    "warm_gui_readiness_ms": 6101,
+    "idle_gui_pss_kb": 192573,
+    "cache_root_observed_bytes": 32,
+    "targets": {
+      "cli_below_8_mib": "PASS",
+      "cli_startup_below_10_ms": "NOT_MEASURED",
+      "gui_below_15_mib": "PASS",
+      "warm_gui_below_500_ms": "NOT_MET: measured readiness includes VM/AT-SPI and was about 6.1 s",
+      "idle_gui_pss_below_80_mib": "NOT_MET: 192573 kB observed",
+      "decoder_peak_memory": "RETAINED_PARTIAL: prior two-helper aggregate PSS 10841 kB; full descendant sampling not repeated",
+      "1000_record_browse_search": "NOT_EXECUTED",
+      "scroll_latency_and_runtime_footprint": "NOT_EXECUTED"
+    }
+  },
+  "final_state": {
+    "ordinary_gui_pid": 2290,
+    "active_rice": "none",
+    "managed_files": 0,
+    "recover_dry_run": "No transactions require recovery",
+    "preview_fixture_verify": "PASS: 3 files verified",
+    "primary_desktop_modified": false,
+    "real_install_enabled": false,
+    "unattended_rotation_enabled": false
+  },
+  "traceability": {
+    "workspace_tests": "221 passed, 0 failed, 0 ignored; current full workspace rerun completed after Phase 5B evidence reconciliation",
+    "source_snapshot": "gate-c-phase5-source-snapshot-20261204.tar",
+    "source_snapshot_sha256": "17fa5bc339b493ebd669b73b9e9272d01573ab0540dd1b578d9260c5180c352b",
+    "source_snapshot_rebuild_log_sha256": "7f441c24a0d964a1ca3fd4e208981e2fdedc284cbe3fda39cdbea9ad1954bc3c",
+    "tracked_source_diff_sha256_excluding_validation": "3911e1cc1e3234f9231a492efbf29883eb6f747931970eca488db62f991e86b3",
+    "phase5b_integration_debug_build_log_sha256": "342505266e1618ecfb0d43cffd79f1c8552804d831409cb19be35c82d1553b7e",
+    "a11y_discover_probe_sha256": "b9c90ef804b217f4c617dc6fdd6ea1cbbee4bc8d6e6ee116254296428899afa6",
+    "a11y_discover_confirm_sha256": "b3f1574d86663b14bef9708488b85edb1b20d7f457e66443e883675c1a4c004f",
+    "a11y_large_preview_sha256": "0f07ec3aced78a45e4246a3be7add05366b3f868f9bcd864c83a4b499a06d384",
+    "a11y_valid_after_large_sha256": "a5128ad9ca961f9372e69fda71cab81b3b8e7cb767de6f0240901651fec60ef5"
+  },
+  "gate_c_decision": "PARTIAL",
+  "gate_d_decision": "SKIPPED / NOT_STARTED"
+}

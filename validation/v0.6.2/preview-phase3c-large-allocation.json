@@ -1,0 +1,24 @@
+{
+  "schema": "ricekit.gate-c.preview-phase3c-large-allocation.v1",
+  "date": "2026-12-04",
+  "status": "PARTIAL",
+  "fixture": {
+    "path": "/tmp/gatec-phase3c-large.webp",
+    "dimensions": "5001x5001",
+    "sha256": "db0b8be5e877b48911c5592677d87996825bd065a09c66a969db0c785f2a32fe"
+  },
+  "ordinary_gui": {
+    "gui_alive_during_observation": true,
+    "cache_after_adversarial_refresh": "only .cache.lock; no oversized publication",
+    "screenshot": "screenshots/phase3c-large-allocation.png",
+    "screenshot_sha256": "9c1751fdfbe5c1d121874400950360f379737f84cc9ea3a9c0939f2b9b071997"
+  },
+  "recovery": {
+    "fixture_restored": true,
+    "restored_fixture_sha256": "fb3a62f010b254b91c8327b91601545a9916cea1f45034f2e1e390369c22c9dc",
+    "subsequent_valid_cache": "RPC1, 1052 bytes",
+    "valid_after_large_screenshot": "screenshots/phase3c-valid-after-large.png",
+    "valid_after_large_screenshot_sha256": "b7a089f5be0702df9edb334fa1bd60cf83c48f1e5570e7e0302e8e509da6304d"
+  },
+  "limitation": "The controlled helper still has a retained exit-134/zero-output resource observation; a clean graceful resource diagnostic and full timeout acceptance are not claimed."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "CON-01",
+    "repetition": 3,
+    "gui_a_pid": 6233,
+    "gui_a_window_address": "0x55ad07b66c10",
+    "gui_a_package": "comp-c@1.0.0",
+    "gui_a_fingerprint": "58fa2da6e615f74bb007802c87117989f8d4e7cb1a79d68a90efe42fe2cad255",
+    "gui_a_checkpoint": "/tmp/con01-final-r3-a",
+    "gui_a_result": "Committed",
+    "gui_b_pid": 6255,
+    "gui_b_window_address": "0x55ad088700a0",
+    "gui_b_package": "gatea-con05-r1@1.0.0",
+    "gui_b_result": "Rejected: another RiceKit operation is already in progress (lock file: /home/tester/.local/share/ricekit/library.lock)",
+    "actual_process_overlap": true,
+    "duplicate_commits": false,
+    "stale_plan_execution": false,
+    "final_status": "No active rice; Managed files: 0; no pending recovery after rollback cleanup",
+    "qualifies": true,
+    "notes": "Both GUI processes were identified by exact PID and Hyprland window address. GUI B reached a definitive shared-lock rejection while GUI A held the lock. GUI A then completed one committed transaction after checkpoint release; worker completion was verified independently from GUI process lifetime. The committed state was rolled back for cleanup and recovery reported no pending transaction."
+  }
+]

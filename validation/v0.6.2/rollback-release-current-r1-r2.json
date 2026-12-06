@@ -1,0 +1,18 @@
+{
+  "classification": "NOT_REPRODUCED_CONTROLLED_RELEASE_R1_R2",
+  "date": "2026-12-04",
+  "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "release_gui_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "release_gui_build_id": "0a18987734bb1a10cc485ad72ac1eba092fc9bb0",
+  "source_association": "Current host metadata: HEAD 1de6e8a8210ed629e5b8a6109731fc1167a83b77 plus pre-existing tracked/untracked worktree changes; exact historical source cannot be derived from a stripped executable alone.",
+  "release_profile": "opt-level=2; lto=true; strip=true; codegen-units=1; panic=abort",
+  "session": "WAYLAND_DISPLAY=wayland-1; XDG_RUNTIME_DIR=/run/user/1000; DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus",
+  "repetitions": [
+    {"id": "r1", "apply": "Committed", "rollback": "RolledBack", "apply_correlation": "apply-1796365397460-883-0", "rollback_correlation": "rollback-1796365455819-883-1", "log_sha256": "7460cd42abbfcc5e444baa8ee80e839a51dd227ada35df4db7d534013f9d2863"},
+    {"id": "r2", "apply": "Committed", "rollback": "RolledBack", "apply_correlation": "apply-1796365536688-883-2", "rollback_correlation": "rollback-1796365580927-883-3", "log_sha256": "523223ed45694cba5ed84a9f00d204823c84b2eb26535b694af0ff754687ac7a"}
+  ],
+  "process_exit": "GUI remained alive after both rollbacks",
+  "new_ricekit_core": false,
+  "final_authoritative_state": "No active rice; managed files: 0; no pending transaction or recovery-required state; latest transactions RolledBack",
+  "runtime_comparison_note": "The GUI resolved the Wayland socket, but apply reported no active Hyprland session for runtime verification; this condition is recorded rather than treated as equivalent to the historical crash environment."
+}

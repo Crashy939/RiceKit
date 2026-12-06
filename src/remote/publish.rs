@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Minimal local publishing helpers (REMOTE-031).
 
-use std::fs::{self, File};
-use std::path::{Path, PathBuf};
+use std::fs;
+use std::path::{Component, Path, PathBuf};
 
 use serde::Serialize;
 use tar::{Builder, Header};
@@ -10,7 +10,7 @@ use zstd::stream::write::Encoder;
 
 use crate::error::{Result, RiceKitError};
 use crate::manifest;
-use crate::system::filesystem::list_files;
+use crate::system::filesystem::{create_new_file_no_follow, list_files};
 use crate::system::metadata::hash_file;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -21,6 +21,25 @@ pub struct PackInfo {
     pub sha256: String,
     pub size: u64,
     pub files: usize,
+}
+
+fn archive_path(path: &Path) -> Result<PathBuf> {
+    let mut normalized = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::Normal(part) => normalized.push(part),
+            Component::CurDir => {}
+            Component::ParentDir | Component::RootDir | Component::Prefix(_) => {
+                return Err(RiceKitError::security(
+                    "package path contains an absolute or navigating component",
+                ));
+            }
+        }
+    }
+    if normalized.as_os_str().is_empty() {
+        return Err(RiceKitError::validation("package path is empty"));
+    }
+    Ok(normalized)
 }
 
 pub fn pack(source: &Path, destination: &Path) -> Result<PackInfo> {
@@ -35,13 +54,17 @@ pub fn pack(source: &Path, destination: &Path) -> Result<PackInfo> {
     if let Some(parent) = destination.parent() {
         fs::create_dir_all(parent)?;
     }
-    let output = File::create(destination)?;
+    // The destination was checked above, but that check is not sufficient on
+    // its own: a same-user writer could replace the final component between
+    // the check and a path-based create.  Open the final component relative
+    // to a pinned, no-symlink parent and require it to be new.
+    let output = create_new_file_no_follow(destination)?;
     let encoder = Encoder::new(output, 3)
         .map_err(|error| RiceKitError::System(format!("zstd encoder: {error}")))?;
     let mut builder = Builder::new(encoder);
     let mut files = 0;
     for path in list_files(&root)? {
-        let relative = path.strip_prefix(&root)?;
+        let relative = archive_path(path.strip_prefix(&root)?)?;
         let mut header = Header::new_gnu();
         let data = fs::read(&path)?;
         header.set_size(data.len() as u64);
@@ -83,8 +106,9 @@ pub fn repo_build(source: &Path, output: &Path) -> Result<PathBuf> {
     entries.sort();
     for path in entries {
         let name = path
-            .file_stem()
+            .file_name()
             .and_then(|value| value.to_str())
+            .and_then(|value| value.strip_suffix(".tar.zst"))
             .unwrap_or("");
         let (id, version) = name.rsplit_once('-').ok_or_else(|| {
             RiceKitError::Validation(format!("package name must be id-version.tar.zst: {name}"))
@@ -108,9 +132,30 @@ pub fn repo_build(source: &Path, output: &Path) -> Result<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
+    #[test]
+    fn package_filename_version_excludes_tar_suffix() {
+        let name = "remote-theme-2.0.0.tar.zst"
+            .strip_suffix(".tar.zst")
+            .unwrap();
+        let (id, version) = name.rsplit_once('-').unwrap();
+        assert_eq!(id, "remote-theme");
+        assert_eq!(version, "2.0.0");
+    }
 
     #[test]
     fn hex_helper_is_available() {
         assert_eq!(super::super::signature::hex(&[0xab, 0xcd]), "abcd");
+    }
+
+    #[test]
+    fn archive_paths_strip_current_directory_components() {
+        assert_eq!(
+            super::archive_path(Path::new("./dotfiles/kitty/kitty.conf")).unwrap(),
+            Path::new("dotfiles/kitty/kitty.conf")
+        );
+        assert!(super::archive_path(Path::new("../outside")).is_err());
+        assert!(super::archive_path(Path::new("/absolute")).is_err());
     }
 }

@@ -1,0 +1,15 @@
+RiceKit Gate C Phase 3B two-GUI cache observation
+Date: 2026-12-04
+VM overlay: /home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2 (snapshot=on)
+GUI A: PID 66167, /home/tester/ricekit-validation/bin/phase3-ordinary/ricekit
+GUI B: PID 66292, /home/tester/ricekit-validation/bin/phase3-ordinary-second/ricekit
+GUI binary SHA-256: 93b04723749192d18c24d6f9a70f2110da7a6124dcf0e1ecf0dafcf4b4494ac6
+Helper binary SHA-256: 05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee
+Initial cache: deliberately corrupt 15-byte record, mode 0600, tester:tester
+Activation: both independent GUI Refresh controls clicked concurrently through AT-SPI
+GUI A activation: CLICKED pid=66167 control=Refresh
+GUI B activation: CLICKED pid=66292 control=Refresh
+Both activation commands: exit 0
+Final cache: 1052 bytes, mode 0600, tester:tester, magic RPC1
+Final process state: PID 66167 sleeping/alive; PID 66292 sleeping/alive
+Result: PASS for shared-cache recovery and concurrent GUI publication; lazy cancellation remains a separate open requirement.

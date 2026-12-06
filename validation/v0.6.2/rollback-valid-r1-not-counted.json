@@ -1,0 +1,12 @@
+{
+  "scenario": "fresh_valid_graphical_rollback",
+  "result": "NOT_COUNTED",
+  "binary": "/home/tester/ricekit-validation/bin/ordinary/ricekit",
+  "binary_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "apply": "actual graphical Apply review and confirmation completed for comp-c@1.0.0",
+  "rollback_review": "actual graphical Review Rollback and Confirm Rollback controls activated",
+  "observed": "rollback transaction 20261204-034339-8815-18edf019993ac733 remained RollingBack after the bounded wait",
+  "recovery": "ordinary ricectl recover completed the transaction and restored hyprland.lua",
+  "reason_not_counted": "The graphical worker did not provide definitive clean completion before external recovery; this is not a valid graphical rollback PASS.",
+  "final_state": "no active rice, zero managed files, zero pending transactions, recovery not required"
+}

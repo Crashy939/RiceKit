@@ -1,0 +1,18 @@
+RiceKit v0.6.2 Gate A final current regression execution
+
+cargo test --workspace --locked: PASS
+118 library tests + 0 CLI unit tests + 5 backup + 5 library + 9 manifest + 4 remote security + 3 rollback + 4 rotation simulation + 10 v0.11 regression + 4 component verification + 3 interruption verification + 4 migration + 4 security + 5 GUI library + 5 GUI worker = 183 passed, 0 failed, 0 ignored.
+
+cargo check --workspace --locked: PASS
+cargo fmt --all -- --check: PASS
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings: PASS
+ordinary release build: PASS
+integration isolated build: PASS
+ordinary packaging guard: ACCEPTED
+integration packaging guard: REJECTED as required
+source snapshot extraction and cargo check: PASS
+
+Ordinary GUI SHA-256: 60f6bd6482964c3f887b2e62e0b11846cc9c6fc496ef0795113359ad90873324
+Ordinary CLI SHA-256: fa0e3c9cc5daffc6d693c67d84805a966d7a469b149abf7465cab7e437ff3155
+Integration GUI SHA-256: 891005da4a13f4b1f4fe39be957d0af6bab797c7dc1e8d30346d757817f6bf3d
+Integration CLI SHA-256: ee58b5a13b4942879a7826fefc4c5bdbf7b3e6ebc334fa95d1b261c0fd6698cd

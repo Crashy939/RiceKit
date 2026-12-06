@@ -1,0 +1,2 @@
+6e8710324091fef8415a2595656b2555eb42ce67adb69985e5e05b9ea2c3ac38  /home/tester/ricekit-validation/fixtures/diagnostic.png
+ecae6ffda0bfa62c43fda9541d3ad32455205f302cb8e8f93e8abc0e0ce5c8f4  /home/tester/ricekit-validation/evidence/phase5l-r2/diagnostic.out

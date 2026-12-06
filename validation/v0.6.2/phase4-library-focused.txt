@@ -1,0 +1,14 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.43s
+     Running tests/library_test.rs (target/debug/build/ricekit/1399bcce5f9c33b3/out/library_test-1399bcce5f9c33b3)
+
+running 6 tests
+test json_output_is_valid ... ok
+test remove_protects_the_active_rice ... ok
+test export_rejects_tampered_symlink_without_copying_outside_content ... ok
+test import_is_idempotent_and_detects_conflicts ... ok
+test integrity_detects_tampering_and_blocks_apply ... ok
+test versions_and_favorites_work ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

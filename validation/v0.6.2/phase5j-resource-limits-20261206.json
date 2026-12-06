@@ -1,0 +1,103 @@
+{
+  "phase": "Gate C Phase 5J resource-limit diagnosis",
+  "date": "2026-12-06",
+  "status": "DIAGNOSED_WITH_SCOPE",
+  "vm": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "snapshot_mode": true,
+    "ssh_port": 2233,
+    "original_qcow2_modified": false,
+    "guest_package_change": "strace 7.3-1 only; snapshot-local"
+  },
+  "ordinary_preview": {
+    "sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee",
+    "fixture_sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+    "command": "strace -ff -ttt -v -s 256 -e trace=process,execve,desc,signal,setrlimit,getrlimit,prlimit64 -o /tmp/gatec-strace-resource ricekit-preview --decode-stdin webp",
+    "exit_code": 0,
+    "output_bytes": 36,
+    "output_protocol": "RKP1",
+    "stderr_bytes": 0,
+    "untraced_control_matched": true
+  },
+  "trace": {
+    "archive": "gatec-strace-resource.tar",
+    "archive_sha256": "b4d8135f4bf42c58c0b8e4b73d997cf9aa26ee56a166b84a2c9cd9887d6427ca",
+    "directory": "decoder-strace-resource-20261206/",
+    "manifest_sha256": "82878437b3c076cce2a5b8c005464c233c4ee50a4c401bba1cd2a3e4e11878e9",
+    "strace_version": "7.3-1",
+    "helper_pid": 539,
+    "glycin_launcher_child_pid": 545,
+    "loader_pid": 547,
+    "bwrap_exec": "/usr/bin/bwrap",
+    "warning_writer": "Glycin sandbox-launch child PID 545 before execve(/usr/bin/bwrap); not strace and not glycin-image-rs",
+    "resource_syscall": "prlimit64(0, RLIMIT_AS, {rlim_cur=1090168422, rlim_max=1090168422}, NULL) = -1 EPERM (Operation not permitted)",
+    "requested_address_space_bytes": 1090168422,
+    "requested_address_space_mib": 1039.6656246185303,
+    "requested_address_space_soft": 1090168422,
+    "requested_address_space_hard": 1090168422,
+    "errno": "EPERM",
+    "preexisting_limits": {
+      "address_space_soft_bytes": 268435456,
+      "address_space_hard_bytes": 268435456,
+      "address_space_mib": 256,
+      "cpu_soft_seconds": 6,
+      "cpu_hard_seconds": 6,
+      "file_size_soft_bytes": 167772160,
+      "file_size_hard_bytes": 167772160,
+      "open_files_soft": 64,
+      "open_files_hard": 64,
+      "set_by_helper_syscalls_returned": 0
+    },
+    "effective_after_failed_request": {
+      "address_space_soft_bytes": 268435456,
+      "address_space_hard_bytes": 268435456,
+      "address_space_reason": "The failed raise cannot change the inherited hard ceiling; the launcher and descendants retain the helper's 256 MiB ceiling by inheritance.",
+      "cpu": "6 seconds inherited; no later successful resource change was observed",
+      "file_size": "160 MiB inherited; no later successful resource change was observed",
+      "open_files": "64 inherited; no later successful resource change was observed",
+      "direct_loader_limits_dumped": false,
+      "direct_loader_limit_note": "The loader was short-lived. The inherited values are established by the successful helper calls and the absence of a successful post-exec replacement, but this run did not read /proc/<loader>/limits while it was alive."
+    },
+    "process_tree": {
+      "namespace_clone_observed": true,
+      "seccomp_argument_observed": true,
+      "descriptor_transfer_observed": true,
+      "die_with_parent_observed": true,
+      "post_run_ricekit_preview_bwrap_glycin_processes": 0,
+      "reap_claim": "No post-run descendants remained; this trace does not claim a complete direct loader reaping proof for every failure mode."
+    }
+  },
+  "source_inspection": {
+    "glycin_release": "2.2.6",
+    "glycin_source_archive_url": "https://download.gnome.org/sources/glycin/2.2/glycin-2.2.6.tar.xz",
+    "glycin_source_archive_sha256": "6a114aa1117ec2d7bd578c8cefd235d993304dedfd1a62575dc31be9a146b791",
+    "glycin_core_crate": "4.0.5",
+    "glycin_core_crate_url": "https://crates.io/api/v1/crates/glycin-core/4.0.5/download",
+    "glycin_core_crate_sha256": "fdade20eb67ac75b5c306a99c594155e1096ea7aa536741f64158afa1ffdeb36",
+    "implementation_file": "glycin-core-4.0.5/src/sandbox.rs",
+    "implementation_lines": "461-467, 543-610",
+    "implementation_summary": "Glycin installs a pre_exec callback for the Bubblewrap command, calculates a limit from MemAvailable plus SwapFree, and calls setrlimit(RLIMIT_AS, limit, limit). The observed 1090168422-byte request is this calculation in the guest.",
+    "ricekit_source": "crates/ricekit-gui/src/bin/ricekit-preview.rs:125-152",
+    "ricekit_summary": "RiceKit first sets RLIMIT_AS=256 MiB, RLIMIT_CPU=6 s, RLIMIT_FSIZE=160 MiB and RLIMIT_NOFILE=64 with soft and hard values equal."
+  },
+  "classification": {
+    "strace_interference": false,
+    "expected_kernel_rejection_of_nested_raise": true,
+    "ricekit_resource_policy_failure": false,
+    "glycin_resource_policy_interoperability": "DEGRADED_EXPECTED: Glycin's dynamic address-space request cannot raise the hard limit after RiceKit lowers it; the stricter RiceKit ceiling remains active.",
+    "source_correction_demonstrated": false,
+    "production_change_made": false,
+    "rebuild_required": false
+  },
+  "decoder_acceptance": {
+    "active_loader_equivalence": "BLOCKED: strace captured the real chain but did not provide a trusted active-loader barrier or direct loader sentinel matrix.",
+    "production_glycin_deadline": "BLOCKED: no new actual Glycin operation was held beyond five seconds; helper-boundary deadline evidence remains separate.",
+    "two_gui_cancellation": "BLOCKED: no synchronized active-loader observation for one decoder per GUI.",
+    "resource_warning_decision": "The warning is reproducible and explained; it is not a PASS for decoder isolation, timeout, or graceful resource-failure acceptance."
+  },
+  "security_policy_changed": false,
+  "additional_tools_installed": false,
+  "ordinary_release_distribution_changed": false,
+  "gate_c": "PARTIAL",
+  "gate_d": "SKIPPED / NOT_STARTED"
+}

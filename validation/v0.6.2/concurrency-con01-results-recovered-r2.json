@@ -1,0 +1,14 @@
+{
+  "id": "CON-01",
+  "repetition": 2,
+  "classification": "NOT_COUNTED",
+  "reason": "The coordinator marker and process overlap were observed, but the held GUI worker never completed (held_exit=null, held_output=TIMEOUT); both GUI processes reached an applied state, so this is not qualifying shared-lock evidence.",
+  "marker_armed": true,
+  "reached_checkpoint": true,
+  "actual_process_overlap": true,
+  "held_exit": null,
+  "competing_exit": 0,
+  "final_state_before_cleanup": "Active rice: Comp C (comp-c 1.0.0); Managed files: 2",
+  "cleanup": "Test-owned GUI processes terminated; ordinary rollback restored No active rice and Managed files: 0",
+  "evidence_source": "/tmp/con01-r2-watcher.json"
+}

@@ -1,0 +1,14 @@
+{
+  "scenario": "manual_rotation_stale_confirmation",
+  "result": "PASS_REJECTION_ONLY",
+  "binary_sha256": "60f6bd6482964c3f887b2e62e0b11846cc9c6fc496ef0795113359ad90873324",
+  "gui_pid": 6816,
+  "collection": "gatea-manual-stale",
+  "package": "gatea-theme@2.0.0",
+  "reviewed_fingerprint": "7a06729dec71e4b7dbada9ad773d56eaa06855ab70d044f0bb1bdedfafa8caba",
+  "changed_precondition": "collection entry removed after review",
+  "observed_result": "manual rotation plan expired; stale fingerprint rejected",
+  "rotation_state_advanced": false,
+  "desktop_mutation": false,
+  "fresh_valid_rotation": "NOT_COMPLETED: fixture became ineligible/paused after the stale attempt"
+}

@@ -12,9 +12,11 @@ use crate::system::test_hooks;
 
 use super::archive;
 use super::provenance::{Provenance, ProvenanceStore};
+use super::repository::RepositoryRecord;
 use super::resolver::{self, PackageRef};
-use super::state::RemoteState;
+use super::state::{RemoteState, RepositoryState};
 use super::transport;
+use super::trust::TrustStore;
 
 pub const MAX_ARCHIVE_BYTES: u64 = 512 * 1024 * 1024;
 
@@ -32,20 +34,45 @@ pub struct DownloadOutcome {
     pub dry_run: bool,
 }
 
-pub fn download(
-    paths: &RicekitPaths,
-    package: &PackageRef,
-    dry_run: bool,
-) -> Result<DownloadOutcome> {
-    let (repository, catalog, entry) = resolver::find_package(paths, package)?;
-    let remote_state = RemoteState::load(paths)?;
-    let state = remote_state.entry(&repository);
+fn verify_current_trust(
+    repository: &str,
+    record: &RepositoryRecord,
+    state: &RepositoryState,
+    trust: &TrustStore,
+) -> Result<String> {
     if state.trust_status != "VERIFIED" {
         return Err(RiceKitError::Validation(format!(
             "repository '{repository}' is not verified (status: {})",
             state.trust_status
         )));
     }
+    let authorized = trust
+        .authorized_key(repository, record.trusted_key.as_deref())
+        .ok_or_else(|| {
+            RiceKitError::Validation(format!(
+                "publisher trust changed for repository '{repository}'; reauthorize the publisher key"
+            ))
+        })?;
+    if state.key_id.as_deref() != Some(authorized.id.as_str()) {
+        return Err(RiceKitError::Validation(format!(
+            "publisher key changed for repository '{repository}'; synchronize after reauthorization"
+        )));
+    }
+    Ok(authorized.id.clone())
+}
+
+pub fn download(
+    paths: &RicekitPaths,
+    package: &PackageRef,
+    dry_run: bool,
+) -> Result<DownloadOutcome> {
+    // Trust changes and download/import use one process-wide lock. A cached
+    // VERIFIED state must not authorize a package after its publisher key was
+    // revoked.
+    let _lock = LibraryLock::acquire(paths)?;
+    let (repository, catalog, entry) = resolver::find_package(paths, package)?;
+    let remote_state = RemoteState::load(paths)?;
+    let state = remote_state.entry(&repository);
     if catalog.is_expired() {
         return Err(RiceKitError::Validation(
             "cached catalog has expired; sync required".to_string(),
@@ -61,6 +88,8 @@ pub fn download(
             "repository '{repository}' is disabled"
         )));
     }
+    let trust = TrustStore::load(paths)?;
+    let key_id = verify_current_trust(&repository, repo, &state, &trust)?;
     let real_url = catalog.archive_url(&repo.url, &entry)?;
 
     let library = Library::open(paths);
@@ -127,7 +156,12 @@ pub fn download(
     let extracted = staging.path().join("extracted");
     fs::create_dir_all(&extracted)?;
     test_hooks::wait_at("extracting");
-    archive::extract_tar_zst(&archive_path, &extracted)?;
+    // Consume the same descriptor whose bytes were authenticated after the
+    // package_verified checkpoint. Re-opening archive_path here would allow
+    // a pathname replacement to substitute different bytes before extraction.
+    let verified_archive =
+        archive::open_verified_archive(&archive_path, expected, entry.archive_size)?;
+    archive::extract_tar_zst_file(verified_archive, entry.archive_size, &extracted)?;
     let (root, manifest) = manifest::load_rice(&extracted)?;
     if manifest.rice.id != entry.id || manifest.rice.version != entry.version {
         return Err(RiceKitError::Validation(format!(
@@ -143,8 +177,6 @@ pub fn download(
         );
     }
 
-    // Network work is done; acquire locks only for the local transaction.
-    let _lock = LibraryLock::acquire(paths)?;
     transaction::ensure_no_pending(paths)?;
     let mut tx = transaction::Transaction::begin(
         paths,
@@ -165,7 +197,7 @@ pub fn download(
         version: entry.version.clone(),
         archive_hash: actual_hash,
         package_hash: imported.content_hash.clone(),
-        key_id: state.key_id.clone(),
+        key_id: Some(key_id),
         signature_status: "VERIFIED".to_string(),
         downloaded_at: now_rfc3339(),
     });
@@ -184,4 +216,56 @@ pub fn download(
         imported: true,
         dry_run: false,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::remote::trust::TrustedKey;
+
+    fn record() -> RepositoryRecord {
+        RepositoryRecord {
+            id: "gatea-validation".into(),
+            name: "Gate A".into(),
+            url: "https://example.org/index.toml".into(),
+            enabled: true,
+            priority: 100,
+            signature_required: true,
+            trusted_key: None,
+            last_sync: None,
+            last_error: None,
+        }
+    }
+
+    fn state() -> RepositoryState {
+        RepositoryState {
+            trust_status: "VERIFIED".into(),
+            key_id: Some("test-key".into()),
+            ..Default::default()
+        }
+    }
+
+    fn trusted(status: &str) -> TrustStore {
+        TrustStore {
+            schema_version: 1,
+            keys: vec![TrustedKey {
+                id: "test-key".into(),
+                algorithm: "ed25519".into(),
+                fingerprint: "test-fingerprint".into(),
+                material: "test-material".into(),
+                added_at: "2026-12-03T00:00:00Z".into(),
+                repositories: vec!["gatea-validation".into()],
+                status: status.into(),
+            }],
+        }
+    }
+
+    #[test]
+    fn revoked_publisher_cannot_authorize_download_from_cached_verified_state() {
+        let error =
+            verify_current_trust("gatea-validation", &record(), &state(), &trusted("revoked"))
+                .unwrap_err()
+                .to_string();
+        assert!(error.contains("publisher trust changed"));
+    }
 }

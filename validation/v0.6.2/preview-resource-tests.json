@@ -1,0 +1,107 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "limits": {
+    "encoded_input_bytes": 16777216,
+    "max_width": 8192,
+    "max_height": 8192,
+    "max_pixels": 25000000,
+    "max_decoded_bytes": 134217728,
+    "thumbnail_dimension": 640,
+    "concurrent_helpers": 2,
+    "memory_cache_bytes": 33554432,
+    "disk_cache_bytes": 134217728,
+    "parent_deadline_ms": 5000,
+    "helper_cpu_seconds": 6,
+    "helper_address_space_bytes": 268435456,
+    "helper_file_size_bytes": 167772160,
+    "helper_open_files": 64
+  },
+  "tests": {
+    "RES-01": "PASS: guest helper PID 62060 reported CPU=6s, FSIZE=160MiB, NOFILE=64 and AS=256MiB",
+    "RES-02": "PASS: owned Glycin loader PID 62077 reported the same CPU, FSIZE, NOFILE and AS limits",
+    "RES-03": "PARTIAL: parent RKP1 capture is bounded to a 32-byte header plus MAX_DECODED_IMAGE_BYTES and regression/source checks pass; oversized-output helper fixture was not executed",
+    "RES-04": "PASS: 25,180,797-byte PNG was rejected before decoding with zero stdout",
+    "RES-05": "PASS: valid 9000x1 PNG was rejected with the explicit image-dimension policy error",
+    "RES-06": "PARTIAL: the actual ordinary GUI pipeline received a valid 5001x5001 WebP; the GUI stayed alive, no oversized cache record was published, the fixture was restored, and a subsequent valid refresh regenerated RPC1; the retained helper exit-134/zero-output observation means clean graceful resource rejection is still open",
+    "RES-07": "PASS: two simultaneous valid 512x512 PNG helpers overlapped (PIDs 65805,65806), both completed with status 0 and 1,048,608-byte RKP1 output; measured aggregate process-tree PSS peak was 10,841 kB",
+    "RES-08": "PASS for the bounded single-GUI deadline/cancellation observations: actual navigation and close during a live decode left no helper tree or oversized cache publication; full two-GUI cancellation remains separate",
+    "RES-09": "PARTIAL: idle GUI PSS was 168,376 kB (PID 578), 165,468 kB (PID 64786) and 164,908 kB (PID 65090); two-helper tree peaks were 4,266 kB and 6,575 kB, aggregate 10,841 kB; cold/warm latency, full descendant sampling and two-GUI aggregate cancellation remain open",
+    "RES-10": "PASS: no host filesystem fill, primary-desktop mutation or unrelated process termination",
+    "RES-11": "PASS: controlled helper deadline terminated an active decoder process group within the 5-second policy window; actual Glycin-loader deadline remains open"
+  },
+  "resource_observation": {
+    "large_fixture_result": "helper exited 134 with zero stdout and controlled allocation-failure stderr under guest pressure; this is retained as a residual resource-stability observation, not a PASS",
+    "host_limits": "7GiB RAM, 4GiB swap, no host configuration changes",
+    "concurrent_valid_fixture": "gatec-noisy-512.png; both helpers returned 0; output_a=1048608; output_b=1048608",
+    "raw_resource_log": "gatec-phase3-resource-probe.txt",
+    "raw_resource_log_sha256": "da4d0ede43913ce364341ad7a9036a98387878389ac8f90fec73cb1fb52e6fc5"
+  },
+  "phase3c_large_gui": {
+    "status": "PARTIAL",
+    "evidence": "preview-phase3c-large-allocation.json",
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a",
+    "fixture_sha256": "db0b8be5e877b48911c5592677d87996825bd065a09c66a969db0c785f2a32fe",
+    "gui_alive": true,
+    "cache_published_during_adversarial_refresh": false,
+    "subsequent_valid_cache": "RPC1, 1052 bytes"
+  },
+  "phase5_boundary": {
+    "status": "PASS: controlled helper process was proven active, deadline returned Timeout within the bounded window, and the process no longer existed after cleanup",
+    "test": "crates/ricekit-gui/src/preview.rs::deadline_terminates_active_decoder_process_group",
+    "source_sha256": "06fa0cb837851945f563ff462f2ec9def962489d35c62cbf87b5f7d7c274daaf",
+    "interpretation": "This closes a production decoder-process-group deadline boundary only; it does not claim actual Glycin-loader timeout or graceful resource-failure acceptance."
+  },
+  "phase5b_actual_guest_observation": {
+    "status": "PARTIAL",
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "fixture_5001x5001_sha256": "32e57138b6d9e15765b4a074b31e22499831406a914e0cc1dc264e6ef264e276",
+    "gui_result": "GUI remained alive and showed No preview; no oversized cache record was published",
+    "direct_helper_result": "zero output; Glycin LoadingError/Cannot allocate memory before the five-second deadline",
+    "follow_up": "valid preview restored, CLI integrity verification passed and GUI Refresh restored the valid card",
+    "actual_timeout": "NOT_PROVEN",
+    "evidence": "gatec-phase5b-native-runtime.json"
+  },
+  "phase5c_actual_guest_observation": {
+    "status": "PARTIAL_PASS",
+    "ordinary_gui_sha256": "6f210e38daf55eed48a5736cb89e4d00b5ba487993a25962ae613739ea25c86a",
+    "fixture_4096x4096_sha256": "89afff01b2138cd419c371be4e81093854f4fcaf53bc722c831d1d4e79f70d98",
+    "gui_result": "Library displayed No preview for both Phase 5C adversarial fixture cards and remained alive",
+    "direct_helper_result": "zero protocol output with Glycin remote I/O/resource error; stderr_sha256=c802d5d2077e9d9a16870d7059cf601b5de01b7736025de3a70eefcd62672ac8",
+    "cache_result": "only the existing valid 32-byte record and .cache.lock remained; no oversized record",
+    "actual_timeout": "NOT_PROVEN",
+    "follow_up": "valid restoration remains retained from Phase 5B; not reclassified by this batch",
+    "evidence": "gatec-phase5c-native-closure.json"
+  },
+  "phase5d_diagnostic_assessment": "gatec-phase5d-diagnostic-assessment-20261205.json; actual Glycin deadline not held beyond five seconds, helper-boundary deadline remains separate",
+  "phase5j_resource_limit_diagnosis": {
+    "status": "DIAGNOSED_WITH_SCOPE",
+    "evidence": "phase5j-resource-limits-20261206.json",
+    "helper_limits": "RLIMIT_AS=256MiB, RLIMIT_CPU=6s, RLIMIT_FSIZE=160MiB, RLIMIT_NOFILE=64; all helper prlimit64 calls returned 0",
+    "glycin_launcher_request": "RLIMIT_AS soft=hard=1090168422 bytes (~1039.67 MiB); prlimit64 returned EPERM before execve(/usr/bin/bwrap)",
+    "effective_interpretation": "The failed raise leaves the inherited 256MiB address-space ceiling in force for the launcher and descendants; direct loader /proc limits capture was not obtained",
+    "strace_interference": false,
+    "ricekit_policy_failure": false,
+    "glycin_nested_limit_compatibility": "DEGRADED_EXPECTED",
+    "actual_glycin_deadline": "NOT_PROVEN",
+    "two_gui_cancellation": "NOT_PROVEN",
+    "source_correction": "none"
+  },
+  "phase5l_diagnostic_loader": {
+    "status": "PASS_WITH_SCOPE",
+    "evidence": "gatec-phase5l-diagnostic-validation-20261206.json",
+    "production_helper_deadline": "PASS_WITH_SCOPE: integration-only production preview returned Timeout at approximately 5136 ms",
+    "cleanup": "helper and descendants killed/reaped; no cache publication",
+    "follow_up": "valid diagnostic preview succeeded",
+    "limitation": "ordinary glycin-image-rs deadline remains independently unqualified"
+  },
+  "phase5n_resource_containment": {
+    "status": "PASS_WITH_SCOPE",
+    "evidence": "diagnostic-loader-resource-report.md",
+    "limits": "AS=256MiB;CPU=6s;FSIZE=160MiB;NOFILE=64",
+    "production_helper_deadline": "PASS_WITH_SCOPE: ~5136ms Timeout with descendants reaped and no invalid cache",
+    "two_gui_aggregate": "BLOCKED: simultaneous trees established, cancellation did not complete",
+    "ordinary_glycin_deadline": "NOT_PROVEN",
+    "raw_phase5n_archive_sha256": "bb048970b06df2fe1b26556d2d329c93e62155c7df78305dff98b39b16256658"
+  }
+}

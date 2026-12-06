@@ -1,0 +1,2 @@
+   Compiling ricekit-gui v0.6.1 (/home/Isaac/ricekit/crates/ricekit-gui)
+    Finished `release` profile [optimized] target(s) in 12.37s

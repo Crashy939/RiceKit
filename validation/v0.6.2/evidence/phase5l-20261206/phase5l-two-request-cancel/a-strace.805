@@ -1,0 +1,15 @@
+1796545778.183570 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545778.188557 mmap(0x7f7b54000000, 67108864, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f7b54000000
+1796545778.202891 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796545778.210083 ppoll([{fd=6, events=POLLIN}], 1, {tv_sec=0, tv_nsec=0}, NULL, 8) = 0 (Timeout)
+1796545778.216134 write(4, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545778.228535 mmap(NULL, 2101248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f7b4fbfe000
+1796545778.242802 rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+1796545778.247613 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7f7b4fdfece8, parent_tid=0x7f7b4fdfe990, exit_signal=0, stack=0x7f7b4fbfe000, stack_size=0x1ffc80, tls=0x7f7b4fdfe6c0} => {parent_tid=[806]}, 88) = 806
+1796545778.261586 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545778.269830 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545778.407725 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545778.420518 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8) = 1 ([{fd=6, revents=POLLIN}])
+1796545778.433459 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+1796545778.444789 ppoll([{fd=6, events=POLLIN}], 1, NULL, NULL, 8 <unfinished ...>) = ?
+1796545778.468674 +++ killed by SIGKILL +++

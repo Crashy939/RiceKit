@@ -1,0 +1,10 @@
+[
+  {
+    "id": "CON-08",
+    "repetition": 3,
+    "hook": "package_downloaded",
+    "held_command": "bash /home/tester/run_gui_download_hold.sh",
+    "competing_command": "su - tester -c 'XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 RICEKIT_TEST_ALLOW_HTTP=1 /tmp/ricectl-integration repo remove gatea-fixture-20261202 2>&1'",
+    "timeout_seconds": 180
+  }
+]

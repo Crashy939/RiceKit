@@ -1,0 +1,105 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-04",
+  "environment": {
+    "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+    "disk_mode": "snapshot=on",
+    "guest_user": "tester",
+    "hyprland_wayland": "wayland-1",
+    "ordinary_gui_sha256": "db1a7ab77a93ff3b3cbd1fecc123e29f1c25ca8a349baa2e4e3d6af3ee0bcf8a",
+    "ordinary_preview_helper_sha256": "05a2327a09e0241c6a7a1ae1f7c08ca5f0f2bce39a1712e4b8b5f04bdf075cee"
+  },
+  "process_chain": {
+    "helper_pid": 62060,
+    "bwrap_outer_pid": 62071,
+    "bwrap_inner_pid": 62073,
+    "loader_pid": 62077,
+    "loader_namespaces": {
+      "mount": "mnt:[4026532226]",
+      "network": "net:[4026532231]",
+      "user": "user:[4026532345]",
+      "pid": "pid:[4026532229]"
+    },
+    "controls": ["--unshare-all", "--die-with-parent", "--ro-bind /usr /usr", "--dev /dev", "--tmpfs /tmp-home", "--tmpfs /tmp-run", "--clearenv", "--seccomp 10"]
+  },
+  "tests": {
+    "ISO-01": "PASS: owned Glycin loader root could not see /home/tester/phase3-private-sentinel; host positive control could read it",
+    "ISO-02": "PASS: write through owned loader root to /tmp/phase3-owned-write was rejected",
+    "ISO-03": "PARTIAL: owned loader network namespace had no route, but the short-lived loader exited before an in-namespace endpoint probe; the same deployed Bubblewrap profile independently blocked a controlled 127.0.0.1:18080 endpoint (exit 7)",
+    "ISO-04": "PASS: owned loader root could not see /run/user/1000/bus; host positive control had the session bus",
+    "ISO-05": "PARTIAL: the actual loader exited before a direct IPC probe; the same deployed Bubblewrap profile independently hid /run/user/1000/bus (exit 1)",
+    "ISO-06": "PASS at the production helper launch boundary: the positive-control helper observed inherited fd 100, while production decode_uncached pre_exec close_range hid fd 100 and preserved standard streams; the short-lived loader direct probe remains open",
+    "ISO-07": "PARTIAL: with ricekit-preview present and /usr/bin/bwrap temporarily absent in the disposable overlay, the ordinary GUI remained alive and published no cache record; the captured screenshot was page-level rather than a qualifying card-level No preview assertion"
+  },
+  "positive_controls": {
+    "private_file": "PASS: tester could read /home/tester/phase3-private-sentinel outside the loader namespace",
+    "outside_write": "PASS: tester could create and remove a disposable file in the guest /tmp outside the loader namespace",
+    "session_bus": "PASS: tester session bus existed at /run/user/1000/bus outside the loader namespace",
+    "network": "PASS: guest outer namespace exposed ens2 and a default route outside the loader namespace"
+  },
+  "controlled_profile_probe": {
+    "evidence": "gatec-phase3-bwrap-controls.txt",
+    "outer_endpoint_exit": 0,
+    "sandbox_endpoint_exit": 7,
+    "sandbox_private_sentinel_test_exit": 1,
+    "sandbox_session_bus_test_exit": 1,
+    "sandbox_inherited_fd42_test_exit": 0,
+    "interpretation": "The deployed Bubblewrap profile blocks the endpoint, private file and session bus, but Bubblewrap alone preserves an inherited descriptor; the production helper's close_range boundary remains separately required."
+  },
+  "actual_loader_probe": {
+    "evidence": "gatec-phase3-sentinel-probe.txt",
+    "sha256": "93436ceef98cba2781891433d938dc735e2d42a5960b748acfa78fe7d569ecf9",
+    "result": "NOT_CAPTURED_SHORT_LIVED_LOADER"
+  },
+  "production_helper_launch_fd_test": {
+    "status": "PASS",
+    "test": "preview::tests::pre_exec_closes_inherited_fd_and_keeps_standard_streams",
+    "evidence": "preview-phase3c-fd-boundary.json",
+    "workspace_log": "regression-gatec-phase3c-final.txt",
+    "workspace_log_sha256": "4d23661e3ec4b705f10e88232bbc9c0547f38e26bba06d748953b9fbb8dfe1bc"
+  },
+  "sandbox_unavailable_gui": {
+    "status": "PARTIAL",
+    "evidence": "preview-phase3c-sandbox-unavailable.json",
+    "helper_present": true,
+    "bwrap_temporarily_absent": true,
+    "gui_alive": true,
+    "cache_published": false,
+    "bwrap_restored_sha256": "33516b9cd1fa6432307ad71f23765fa30604b0a8d769dac0d2ba054e85aeec83"
+  },
+  "missing_helper_gui": {
+    "pid": 66056,
+    "ordinary_binary": "/home/tester/ricekit-validation/bin/phase3-no-helper/ricekit",
+    "cache_entry_present": true,
+    "cache_entry_name": "fb3a62f010b254b91c8327b91601545a9916cea1f45034f2e1e390369c22c9dc-640x640-preview-policy-v1-fail-closed.thumb",
+    "visible_result": "No preview",
+    "gui_alive": true,
+    "screenshot": "screenshots/phase3-no-helper-cache-present.png",
+    "screenshot_sha256": "03f3a0ac1897cc38afc34759211f569e0d2a537e87ff29078a88f6126e23a60e"
+  },
+  "interpretation": "This is process-specific evidence from the actual loader descendant, not a namespace-only observation. ISO-03, ISO-05 and ISO-06 remain incomplete, while the GUI missing-helper fail-closed behavior is now observed; the isolation matrix is not PASS.",
+  "phase5d_diagnostic_assessment": "gatec-phase5d-diagnostic-assessment-20261205.json; actual-loader barrier unavailable in Glycin 2.2.6 deployment, so equivalence remains BLOCKED",
+  "phase5l_diagnostic_loader": {
+    "status": "PARTIAL",
+    "evidence": "gatec-phase5l-diagnostic-validation-20261206.json",
+    "private_loader_selection": "PASS_WITH_SCOPE: private GLYCIN_DATA_DIR selected the integration-only protocol-compatible loader",
+    "ordinary_control": "PASS: ordinary control used /usr/lib/glycin-loaders/2+/glycin-image-rs with no diagnostic markers",
+    "probes": "private_read=rejected;network=rejected;session_bus=rejected;fd42=closed;fd9=protocol_descriptor;namespace_write=contained",
+    "equivalence": "PARTIAL: common Bubblewrap boundary and limits observed, diagnostic executable/private bind remain differences",
+    "ordinary_release_selector": false
+  },
+  "phase5n_diagnostic_loader": {
+    "status": "PARTIAL",
+    "evidence": "diagnostic-loader-isolation-tests.json",
+    "diagnostic_loader_sha256": "a0f0e3ee7c47f5bbf01cf078f749424532c1f8efb8c2abaa37ffb8899a3b1393",
+    "private_read": "PASS",
+    "namespace_write": "PASS_WITH_SCOPE: contained to private mount namespace",
+    "network": "PASS",
+    "session_bus": "PASS",
+    "unrelated_fd42": "PASS",
+    "protocol_fd9": "PASS",
+    "limits": "PASS:AS=256MiB;CPU=6s;FSIZE=160MiB;NOFILE=64",
+    "equivalence": "PARTIAL: common boundary observed, diagnostic executable/private bind remain additional behavior",
+    "raw_phase5n_archive_sha256": "bb048970b06df2fe1b26556d2d329c93e62155c7df78305dff98b39b16256658"
+  }
+}

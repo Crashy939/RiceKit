@@ -1,0 +1,129 @@
+      1       0 Ss         26:32 /usr/lib/systemd/systemd --switched-root --system --deserialize=54
+      2       0 S          26:32 [kthreadd]
+      3       2 S          26:32 [pool_workqueue_release]
+      4       2 I<         26:32 [kworker/R-rcu_gp]
+      5       2 I<         26:32 [kworker/R-sync_wq]
+      6       2 I<         26:32 [kworker/R-kvfree_rcu_reclaim]
+      7       2 I<         26:32 [kworker/R-slub_flushwq]
+      8       2 I<         26:32 [kworker/R-netns]
+      9       2 I<         26:32 [kworker/R-quota_events_unbound]
+     11       2 I<         26:32 [kworker/0:0H-kblockd]
+     14       2 I<         26:32 [kworker/R-mm_percpu_wq]
+     15       2 I          26:32 [kworker/u8:1-events_unbound]
+     16       2 S          26:32 [ksoftirqd/0]
+     17       2 I          26:32 [rcu_preempt]
+     18       2 S          26:32 [rcub/0]
+     19       2 S          26:32 [rcu_exp_par_gp_kthread_worker/0]
+     20       2 S          26:32 [rcu_exp_gp_kthread_worker]
+     21       2 S          26:32 [migration/0]
+     22       2 S          26:32 [kprobe-optimizer]
+     23       2 S          26:32 [idle_inject/0]
+     24       2 S          26:32 [cpuhp/0]
+     25       2 S          26:32 [cpuhp/1]
+     26       2 S          26:32 [idle_inject/1]
+     27       2 S          26:32 [migration/1]
+     28       2 S          26:32 [ksoftirqd/1]
+     31       2 S          26:31 [kdevtmpfs]
+     32       2 I<         26:31 [kworker/R-inet_frag_wq]
+     33       2 I          26:31 [rcu_tasks_kthread]
+     34       2 I          26:31 [rcu_tasks_rude_kthread]
+     36       2 S          26:31 [kauditd]
+     37       2 S<         26:31 [pr/ttyS0]
+     38       2 S          26:31 [khungtaskd]
+     40       2 S          26:31 [oom_reaper]
+     41       2 I<         26:31 [kworker/R-writeback]
+     42       2 S          26:31 [kcompactd0]
+     43       2 SN         26:31 [ksmd]
+     44       2 SN         26:31 [khugepaged]
+     45       2 I<         26:31 [kworker/R-bio_complete]
+     46       2 I<         26:31 [kworker/R-kblockd]
+     47       2 I<         26:31 [kworker/R-blkcg_punt_bio]
+     48       2 I          26:31 [kworker/u8:3-events_power_efficient]
+     49       2 I<         26:31 [kworker/R-kintegrityd]
+     50       2 S          26:31 [irq/9-acpi]
+     51       2 I<         26:31 [kworker/R-tpm_dev_wq]
+     52       2 I<         26:31 [kworker/R-ata_sff]
+     53       2 I<         26:31 [kworker/R-edac-poller]
+     54       2 I<         26:31 [kworker/R-devfreq_wq]
+     55       2 S          26:31 [watchdogd]
+     56       2 S          26:31 [kswapd0]
+     57       2 I<         26:31 [kworker/R-kthrotld]
+     58       2 I<         26:31 [kworker/R-acpi_thermal_pm]
+     59       2 I          26:30 [kworker/0:2-cgroup_release]
+     60       2 I<         26:30 [kworker/R-mld]
+     61       2 I<         26:30 [kworker/R-ipv6_addrconf]
+     62       2 I<         26:30 [kworker/R-kstrp]
+     66       2 I<         26:30 [kworker/R-zswap-shrink]
+     67       2 I<         26:30 [kworker/u9:0]
+     87       2 I<         26:25 [kworker/0:1H]
+    101       2 I<         26:22 [kworker/1:1H-kblockd]
+    118       2 S          26:20 [jbd2/vda1-8]
+    119       2 I<         26:20 [kworker/R-ext4-rsv-conversion]
+    123       2 S          26:20 [scsi_eh_0]
+    124       2 I<         26:20 [kworker/R-scsi_tmf_0]
+    125       2 S          26:20 [scsi_eh_1]
+    126       2 I<         26:20 [kworker/R-scsi_tmf_1]
+    127       2 I          26:20 [kworker/u8:4-events_unbound]
+    177       1 Ss         26:12 /usr/lib/systemd/systemd-journald
+    199       1 Ss         26:10 /usr/lib/systemd/systemd-userdbd
+    206       2 S          26:09 [psimon]
+    213       1 Ss         26:06 /usr/lib/systemd/systemd-udevd
+    219       2 S          26:05 [psimon]
+    234       1 Ss         26:03 /usr/bin/dbus-broker-launch --scope system --audit
+    240     234 S          26:02 dbus-broker --log 10 --controller 9 --machine-id 91264814f971458a9827fe159a82a5e6 --max-bytes 536870912 --max-fds 4096 --max-matches 131072 --audit
+    241       1 Ssl        26:02 /usr/bin/NetworkManager --no-daemon
+    243       1 Ss         26:02 seatd -g seat
+    244       1 Ss         26:02 /usr/lib/systemd/systemd-logind
+    274       1 Ss         25:54 sshd: /usr/bin/sshd -D [listener] 0 of 10-100 startups
+    279       2 S          25:52 [card0-crtc0]
+    281       1 Ss         25:52 login -- tester
+    283       1 Ss+        25:52 /usr/bin/agetty --noreset --noclear --keep-baud 115200,57600,38400,9600 - vt220
+    296       2 I<         25:49 [kworker/1:2H-kblockd]
+    309       2 S          25:47 [psimon]
+    316       1 Ss         25:46 /usr/lib/systemd/systemd --user
+    324     316 S          25:45 (sd-pam)
+    338     281 Ssl+       25:42 Hyprland
+    395     316 Ss         25:33 /usr/bin/dbus-broker-launch --scope user
+    396     395 S          25:32 dbus-broker --log 10 --controller 9 --machine-id 91264814f971458a9827fe159a82a5e6 --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000
+    398     316 Ssl        25:32 /usr/lib/dconf-service
+    410     338 S+         25:21 Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displayfd 88 -wm 85
+    861     316 Ssl        21:08 /usr/lib/xdg-desktop-portal
+    866     316 Ssl        21:08 /usr/lib/xdg-permission-store
+    871     316 Ssl        21:08 /usr/lib/xdg-document-portal
+    877     871 Ss         21:07 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+    881     316 Ssl        21:07 /usr/lib/xdg-desktop-portal-gtk
+    888     316 Ssl        21:06 /usr/lib/at-spi-bus-launcher
+    894     888 S          21:06 /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+    895     894 S          21:06 dbus-broker --log 10 --controller 9 --machine-id 91264814f971458a9827fe159a82a5e6 --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000
+    896     316 Ssl        21:05 /usr/lib/at-spi2-registryd --use-gnome-session
+    908     316 Ssl        21:04 /usr/bin/pipewire
+   1206       2 I          17:48 [kworker/0:1-events]
+   1232       1 S          17:33 ydotoold --socket-path=/run/user/1000/ricekit-phase5l-ydotool.sock --socket-perm=0666
+   1618       2 I          12:31 [kworker/1:0-rcu_gp]
+   1926       1 Rl         08:53 /home/tester/ricekit-validation/bin/integration/ricekit
+   1941       1 Rl         08:51 /home/tester/ricekit-validation/bin/integration/ricekit
+   1993       2 I          07:44 [kworker/u8:0-events_power_efficient]
+   2043       2 I          07:11 [kworker/0:0-cgroup_release]
+   2069       2 I          06:56 [kworker/1:2-events]
+   2835       2 I          03:06 [kworker/0:3-events]
+   3055       2 I          01:33 [kworker/1:1-mm_percpu_wq]
+   3097     199 S          00:41 systemd-userwork: waiting...
+   3107     199 S          00:13 systemd-userwork: waiting...
+   3108     199 S          00:13 systemd-userwork: waiting...
+   3109     274 Ss         00:12 sshd-session: tester [postauth]
+   3114    3109 S          00:11 sshd-session: tester@notty
+   3115    3114 Ss         00:11 bash -c echo IyEvYmluL2Jhc2gKc2V0IC11CkU9L2hvbWUvdGVzdGVyL3JpY2VraXQtdmFsaWRhdGlvbi9ldmlkZW5jZS9waGFzZTVuLXR3by1ndWktcjUKbWtkaXIgLXAgIiRFIgpleHBvcnQgREJVU19TRVNTSU9OX0JVU19BRERSRVNTPXVuaXg6cGF0aD0vcnVuL3VzZXIvMTAwMC9idXMKZXhwb3J0IEFUX1NQSV9CVVNfQUREUkVTUz11bml4OnBhdGg9L3J1bi91c2VyLzEwMDAvYXQtc3BpL2J1c18wCmV4cG9ydCBYREdfUlVOVElNRV9ESVI9L3J1bi91c2VyLzEwMDAKZXhwb3J0IFdBWUxBTkRfRElTUExBWT13YXlsYW5kLTEKZXhwb3J0IEhZUFJMQU5EX0lOU1RBTkNFX1NJR05BVFVSRT0xMWNiYzZjNTc3Yjg0ZmZiMWVkZjRkZjNmYzViNjEyOGMzYWU2OTQ3XzE3OTY1NTA1ODJfMTQxNDMzMzI4CnJtIC1mIC9ob21lL3Rlc3Rlci8uY2FjaGUvcmljZWtpdC9wcmV2aWV3cy9hOTdiYzQ2MTFiMzc4NzdlOTRkZTZkMjI4Njc3NTE2ZGI0ZmNhNzhmMmQ3ZDQ3MTE3NTI0YWI5ODU5N2U1ODE5LTY0MHg2NDAtcHJldmlldy1wb2xpY3ktdjEtZmFpbC1jbG9zZWQudGh1bWIgL2hvbWUvdGVzdGVyLy5jYWNoZS9yaWNla2l0L3ByZXZpZXdzLzhjYTA0MGY1OWQyYjk3MDVlY2NhMmFhMTM4YmMzYzliMjljM2MwZDA2YjdjZTdjNzI1NTk1MzAyZWVjNDJkOWQtNjQweDY0MC1wcmV2aWV3LXBvbGljeS12MS1mYWlsLWNsb3NlZC50aHVtYgpoeXByY3RsIGNsaWVudHMgLWogPiAiJEUvY2xpZW50cy1iZWZvcmUuanNvbiIKdGltZW91dCAyMCBweXRob24zIC9ob21lL3Rlc3Rlci9yaWNla2l0LXZhbGlkYXRpb24vc2NyaXB0cy9hMTF5X3NldF90ZXh0X3BpZC5weSAxOTI2IHRva3lvLW5pZ2h0ID4gIiRFL3NldC1hLnR4dCIgMj4mMSAmIEE9JCEKdGltZW91dCAyMCBweXRob24zIC9ob21lL3Rlc3Rlci9yaWNla2l0LXZhbGlkYXRpb24vc2NyaXB0cy9hMTF5X3NldF90ZXh0X3BpZC5weSAxOTQxIG5vcmQtZnJvc3QgPiAiJEUvc2V0LWIudHh0IiAyPiYxICYgQj0kIQpmb3VuZD0wCmVuZD0kKCggJChkYXRlICslcyUzTikgKyAyMDAwMCApKQp3aGlsZSBbICIkKGRhdGUgKyVzJTNOKSIgLWx0ICIkZW5kIiBdOyBkbwogIHBzIC1lbyBwaWQ9LHBwaWQ9LHN0YXQ9LGV0aW1lPSxhcmdzPSA+ICIkRS9wcy1zYW1wbGUudHh0IgogIGNhPSQoYXdrICckMj09MTkyNiAmJiAvcmljZWtpdC1wcmV2aWV3LyB7bisrfSBFTkR7cHJpbnQgbiswfScgIiRFL3BzLXNhbXBsZS50eHQiKQogIGNiPSQoYXdrICckMj09MTk0MSAmJiAvcmljZWtpdC1wcmV2aWV3LyB7bisrfSBFTkR7cHJpbnQgbiswfScgIiRFL3BzLXNhbXBsZS50eHQiKQogIGNkPSQoZ3JlcCAtYyAncmljZWtpdC1nbHljaW4tZGlhZ25vc3RpYycgIiRFL3BzLXNhbXBsZS50eHQiIHx8IHRydWUpCiAgaWYgWyAiJGNhIiAtZ2UgMSBdICYmIFsgIiRjYiIgLWdlIDEgXSAmJiBbICIkY2QiIC1nZSAyIF07IHRoZW4KICAgIHByaW50ZiAnUVVBTElGWUlOR19BQ1RJVkUgdGltZV9tcz0lcyBwcmV2aWV3X2E9JXMgcHJldmlld19iPSVzIGxvYWRlcnM9JXMKJyAiJChkYXRlICslcyUzTikiICIkY2EiICIkY2IiICIkY2QiID4gIiRFL2FjdGl2ZS50eHQiCiAgICBjcCAiJEUvcHMtc2FtcGxlLnR4dCIgIiRFL3Byb2Nlc3Nlcy1iZWZvcmUtY2FuY2VsLnR4dCIKICAgIHRpbWVvdXQgOCBweXRob24zIC9ob21lL3Rlc3Rlci9yaWNla2l0LXZhbGlkYXRpb24vc2NyaXB0cy9hMTF5X2NsaWNrX2NvbnRyb2wucHkgMTkyNiAnT3BlbiBPdmVydmlldycgPiAiJEUvY2FuY2VsLWEudHh0IiAyPiYxIHx8IHRydWUKICAgIHNsZWVwIC4zCiAgICBwcyAtZW8gcGlkLHBwaWQsc3RhdCxldGltZSxhcmdzIHwgZ3JlcCAtRSAncmljZWtpdHxid3JhcHxnbHljaW58ZGlhZ25vc3RpYycgfCBncmVwIC12IGdyZXAgPiAiJEUvcHJvY2Vzc2VzLWFmdGVyLWNhbmNlbC0wLjNzLnR4dCIgfHwgdHJ1ZQogICAgc2xlZXAgMQogICAgcHMgLWVvIHBpZCxwcGlkLHN0YXQsZXRpbWUsYXJncyB8IGdyZXAgLUUgJ3JpY2VraXR8YndyYXB8Z2x5Y2lufGRpYWdub3N0aWMnIHwgZ3JlcCAtdiBncmVwID4gIiRFL3Byb2Nlc3Nlcy1hZnRlci1jYW5jZWwtMS4zcy50eHQiIHx8IHRydWUKICAgIGZvdW5kPTEKICAgIGJyZWFrCiAgZmkKICBzbGVlcCAuMDUKZG9uZQp3YWl0ICIkQSIgfHwgdHJ1ZQp3YWl0ICIkQiIgfHwgdHJ1ZQpbICIkZm91bmQiID0gMCBdICYmIGVjaG8gTk9fU0lNVUxUQU5FT1VTX0FDVElWRSA+ICIkRS9hY3RpdmUudHh0IgpoeXByY3RsIGNsaWVudHMgLWogPiAiJEUvY2xpZW50cy1hZnRlci5qc29uIgpmaW5kIC9ob21lL3Rlc3Rlci8uY2FjaGUvcmljZWtpdC9wcmV2aWV3cyAtbWF4ZGVwdGggMSAtdHlwZSBmIC1wcmludGYgJyVmICVzCicgPiAiJEUvY2FjaGUtYWZ0ZXIudHh0IgpwcmludGYgJ1JFU1VMVFxuJzsgY2F0ICIkRS9hY3RpdmUudHh0IjsgcHJpbnRmICdDQU5DRUxcbic7IGNhdCAiJEUvY2FuY2VsLWEudHh0IiAyPi9kZXYvbnVsbCB8fCB0cnVlOyBwcmludGYgJ1BSRVxuJzsgY2F0ICIkRS9wcm9jZXNzZXMtYmVmb3JlLWNhbmNlbC50eHQiIDI+L2Rldi9udWxsIHx8IHRydWU7IHByaW50ZiAnUE9TVDAzXG4nOyBjYXQgIiRFL3Byb2Nlc3Nlcy1hZnRlci1jYW5jZWwtMC4zcy50eHQiIDI+L2Rldi9udWxsIHx8IHRydWU7IHByaW50ZiAnUE9TVDEzXG4nOyBjYXQgIiRFL3Byb2Nlc3Nlcy1hZnRlci1jYW5jZWwtMS4zcy50eHQiIDI+L2Rldi9udWxsIHx8IHRydWUK | base64 -d | bash
+   3118    3115 S          00:11 bash
+   3122    3118 S          00:11 timeout 20 python3 /home/tester/ricekit-validation/scripts/a11y_set_text_pid.py 1926 tokyo-night
+   3123    3118 S          00:11 timeout 20 python3 /home/tester/ricekit-validation/scripts/a11y_set_text_pid.py 1941 nord-frost
+   3125    3122 S          00:11 python3 /home/tester/ricekit-validation/scripts/a11y_set_text_pid.py 1926 tokyo-night
+   3126    3123 S          00:11 python3 /home/tester/ricekit-validation/scripts/a11y_set_text_pid.py 1941 nord-frost
+   3225    1926 Sl         00:01 /home/tester/ricekit-validation/bin/integration/ricekit-preview --decode-stdin webp
+   3230    1941 Sl         00:01 /home/tester/ricekit-validation/bin/integration/ricekit-preview --decode-stdin webp
+   3240    3225 S          00:00 bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /nix/store /nix/store --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --setenv HOME /tmp-home --setenv XDG_RUNTIME_DIR /tmp-run --symlink /usr/lib /lib --symlink /usr/lib /lib64 --ro-bind /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --seccomp 10 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3247    3230 S          00:00 bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /nix/store /nix/store --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --setenv HOME /tmp-home --setenv XDG_RUNTIME_DIR /tmp-run --symlink /usr/lib /lib --symlink /usr/lib /lib64 --ro-bind /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --seccomp 10 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3248    3240 S          00:00 bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /nix/store /nix/store --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --setenv HOME /tmp-home --setenv XDG_RUNTIME_DIR /tmp-run --symlink /usr/lib /lib --symlink /usr/lib /lib64 --ro-bind /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --seccomp 10 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3250    3247 S          00:00 bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld.so.cache /etc/ld.so.cache --ro-bind-try /nix/store /nix/store --tmpfs /tmp-home --tmpfs /tmp-run --clearenv --setenv HOME /tmp-home --setenv XDG_RUNTIME_DIR /tmp-run --symlink /usr/lib /lib --symlink /usr/lib /lib64 --ro-bind /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --seccomp 10 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3252    3248 Sl         00:00 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3256    3250 Sl         00:00 /home/tester/ricekit-validation/bin/diagnostic/ricekit-glycin-diagnostic --dbus-fd 9
+   3268    3118 R          00:00 ps -eo pid=,ppid=,stat=,etime=,args=

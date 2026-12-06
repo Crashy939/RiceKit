@@ -1,0 +1,11 @@
+1796545726.859366 rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+1796545726.865160 mmap(NULL, 134217728, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f4529400000
+1796545726.882913 sigaltstack(NULL, {ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=0}) = 0
+1796545726.884025 mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f4531d01000
+1796545726.889057 sigaltstack({ss_sp=0x7f4531d02000, ss_flags=0, ss_size=8192}, NULL) = 0
+1796545726.891864 read(5, "", 32)       = 0
+1796545731.908992 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=739, si_uid=1000, si_status=SIGKILL, si_utime=7 /* 0.07 s */, si_stime=46 /* 0.46 s */} ---
+1796545731.911566 close(5)              = 0
+1796545731.915106 sigaltstack({ss_sp=NULL, ss_flags=SS_DISABLE, ss_size=8192}, NULL) = 0
+1796545731.918927 rt_sigprocmask(SIG_BLOCK, ~[RT_1] <unfinished ...>
+1796545731.920679 +++ exited with 0 +++

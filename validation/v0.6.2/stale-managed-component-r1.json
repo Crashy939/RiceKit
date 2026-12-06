@@ -1,0 +1,12 @@
+{
+  "scenario": "managed_component_state",
+  "result": "PASS",
+  "binary_sha256": "60f6bd6482964c3f887b2e62e0b11846cc9c6fc496ef0795113359ad90873324",
+  "gui_pid": 6816,
+  "package": "gatea-con05-r1@1.0.0",
+  "reviewed_fingerprint": "98abde81585945ed2b477afa69754741d1670eaea8d302c4372ff7435d1c33b8",
+  "external_change": "tester-owned Waybar process 6916 was terminated after review",
+  "observed_result": "STALE_PLAN_REJECTED",
+  "unauthorized_mutation": false,
+  "cleanup": "graphical rollback restored the disposable VM; no active rice, managed files or pending recovery"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CON-09",
+    "repetition": 2,
+    "operation": "GUI publisher approval vs CLI trust revocation",
+    "repository": "gatea-validation",
+    "fingerprint": "a12b2975ca3a3e9145696483d0cc2df0166b469c112889b5ef526b22bffd9a69",
+    "gui_activation": true,
+    "cli_revocation_exit": 0,
+    "result": "STALE_APPROVAL_REJECTED",
+    "trusted_keys_after": 0,
+    "new_transactions": 0,
+    "library_or_desktop_mutation": false,
+    "qualifies": true,
+    "notes": "The corrected GUI revalidated publisher authorization while holding LibraryLock and rejected the review after CLI revocation."
+  },
+  {
+    "id": "CON-09",
+    "repetition": 3,
+    "operation": "GUI publisher approval vs CLI trust revocation",
+    "repository": "gatea-validation",
+    "fingerprint": "a12b2975ca3a3e9145696483d0cc2df0166b469c112889b5ef526b22bffd9a69",
+    "gui_activation": true,
+    "cli_revocation_exit": 0,
+    "result": "STALE_APPROVAL_REJECTED",
+    "trusted_keys_after": 0,
+    "new_transactions": 0,
+    "library_or_desktop_mutation": false,
+    "qualifies": true,
+    "notes": "The corrected GUI rejected the stale publisher approval and left the authoritative trust state revoked."
+  }
+]

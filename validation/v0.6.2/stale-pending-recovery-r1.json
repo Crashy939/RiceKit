@@ -1,0 +1,21 @@
+{
+  "scenario": "pending_recovery_state_changes",
+  "result": "PASS",
+  "date": "2026-12-04",
+  "overlay": "/home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2",
+  "ordinary_gui_pid": 407,
+  "ordinary_gui_sha256": "2634c69f2101655517fcf9daa7436cbc3a612e8ad5bd9fbf9b3593a025f566f8",
+  "review_correlation": "apply-1796371523506-407-0",
+  "reviewed_package": "comp-c@1.0.0",
+  "reviewed_fingerprint": "1e0d74f0ab29452b068ee4a05412aa5d0aeb174ef609eb8c38d21e96ec3a1fed",
+  "external_operation": "integration CLI apply comp-c paused at BEFORE_TRANSACTION_COMMIT and was force-terminated as a test-owned process",
+  "interrupted_transaction": "20261204-080658-603-18edfe783521b6dc",
+  "pre_confirmation_state": "authoritative status reported Pending transactions: 1 and phase Committing",
+  "gui_confirmation": "Application plan expired; STALE_PLAN_REJECTED because recovery was required",
+  "unauthorized_mutation": false,
+  "graphical_recovery_correlation": "recover-1796372475810-407-3",
+  "graphical_recovery_result": "SUCCESS; restore, state, components and rolled_back actions executed",
+  "final_state": "No active rice; managed files: 0; no pending transactions; no recovery-required state",
+  "idempotence": "PASS: transaction is RolledBack and no pending recovery remains",
+  "fixture_note": "The Overview recovery banner became visible after Refresh reconstructed the page; the initial stale Overview snapshot did not show it."
+}

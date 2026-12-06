@@ -1,0 +1,1 @@
+gatec-execution-sentinel  FAILED  remote repositories require HTTPS (test-only localhost HTTP is disabled in release builds)

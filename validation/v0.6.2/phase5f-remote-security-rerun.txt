@@ -1,0 +1,21 @@
+   Compiling ricekit v0.6.1 (/home/Isaac/ricekit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.47s
+     Running tests/remote_security.rs (target/debug/build/ricekit/a91d0628832aec33/out/remote_security-a91d0628832aec33)
+
+running 13 tests
+test rejects_non_empty_staging_directory ... ok
+test rejects_excessive_directory_depth ... ok
+test rejects_path_traversal ... ok
+test extracts_safe_archive ... ok
+test rejects_duplicate_and_conflicting_destinations ... ok
+test rejects_links_and_special_files ... ok
+test rejects_special_permission_bits ... ok
+test rejects_pax_path_escape ... ok
+test rejects_symlinked_archive_path ... ok
+test rejects_truncated_archive_and_over_limit_compressed_stream ... ok
+test rejects_one_byte_over_production_decompressed_boundary ... ok
+test accepts_exact_production_decompressed_boundary ... ok
+test rejects_archive_entry_count_without_large_files ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.97s
+

@@ -35,7 +35,12 @@ fn reach(point: &str) -> Option<Result<()>> {
     let _ = std::fs::write(&file, point);
     let mode = std::env::var("RICEKIT_TEST_FAULT_MODE").unwrap_or_else(|_| "pause".into());
     let release = format!("{file}.release");
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    let timeout_seconds = std::env::var("RICEKIT_TEST_FAULT_TIMEOUT_SECS")
+        .ok()
+        .and_then(|value| value.parse::<u64>().ok())
+        .filter(|value| (1..=300).contains(value))
+        .unwrap_or(20);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(timeout_seconds);
     while !Path::new(&release).exists() && std::time::Instant::now() < deadline {
         if mode == "kill" {
             std::process::abort();

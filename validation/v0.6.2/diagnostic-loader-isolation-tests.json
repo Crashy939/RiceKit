@@ -1,0 +1,30 @@
+{
+  "phase": "Gate C Phase 5N diagnostic loader isolation",
+  "date": "2026-12-06",
+  "status": "PARTIAL",
+  "scope": "private integration-only loader in snapshot-protected disposable VM",
+  "tests": {
+    "ISO-DIAG-01": "PASS_WITH_SCOPE: private GLYCIN_DATA_DIR selected the diagnostic loader for integration PNG/WebP requests; ordinary release control retained glycin-image-rs",
+    "ISO-DIAG-02": "PASS: private sentinel read was rejected inside the diagnostic loader namespace",
+    "ISO-DIAG-03": "PASS_WITH_SCOPE: outside-write path was created only in the private mount namespace and did not persist outside; this is namespace containment, not a direct loader equivalence proof",
+    "ISO-DIAG-04": "PASS: controlled loopback endpoint was rejected by the diagnostic loader namespace",
+    "ISO-DIAG-05": "PASS: session D-Bus path was not visible inside the diagnostic loader namespace",
+    "ISO-DIAG-06": "PASS_WITH_SCOPE: unrelated fd 42 was closed and fd 9 remained as the required Glycin protocol descriptor",
+    "ISO-DIAG-07": "PASS: effective AS/CPU/FSIZE/NOFILE limits matched the intended helper limits",
+    "ISO-DIAG-08": "PARTIAL: common Bubblewrap controls and limits were observed, but private executable bind, diagnostic code and loader-specific behavior prevent equivalence PASS"
+  },
+  "positive_controls": {
+    "private_file": "host-visible outside control existed",
+    "network": "host outer namespace exposed the controlled endpoint path",
+    "session_bus": "tester session bus existed outside the loader namespace",
+    "ordinary_loader": "ordinary control produced valid RKP1 output without diagnostic markers"
+  },
+  "boundary": {
+    "bwrap": "0.13.1; --unshare-all --die-with-parent; private tmpfs homes; clearenv; seccomp",
+    "resource_limits": "AS=268435456/268435456;CPU=6/6;FSIZE=167772160/167772160;NOFILE=64/64",
+    "ordinary_loader_sha256": "bf04e0cc4cd450778f11ed5e270fdc7008826e0a369406112cc1bf1950bd127f",
+    "diagnostic_loader_sha256": "a0f0e3ee7c47f5bbf01cf078f749424532c1f8efb8c2abaa37ffb8899a3b1393",
+    "diagnostic_source_archive_sha256": "131d95d95918e1569818b25b1533bb260d63d63330eab83280ccda2df4c060dc"
+  },
+  "limitation": "Direct equality of loader executable behavior and all loader-specific accesses is not demonstrated. No ordinary release behavior was weakened."
+}

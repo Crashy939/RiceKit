@@ -1,0 +1,50 @@
+[
+  {
+    "id": "CON-12",
+    "repetition": 1,
+    "classification": "rapid_confirmation_single_gui",
+    "binary": "/tmp/ricekit-integration-gui",
+    "binary_sha256": "5c1421f742744b33452e7a061830cf9f0e9e6f3bcb76c4d375284341c9f4fc56",
+    "target": "comp-c@1.0.0",
+    "confirmation_actions_sent": 2,
+    "confirmation_action_errors": ["none", "none"],
+    "user_confirmed_events": 1,
+    "transaction_completed_events": 1,
+    "correlation_id": "apply-1796255351825-2385-0",
+    "transaction_id": "20261202-234957-2385-18ed94c44099308e",
+    "actual_process_overlap": false,
+    "qualifies": true
+  },
+  {
+    "id": "CON-12",
+    "repetition": 2,
+    "classification": "rapid_confirmation_single_gui",
+    "binary": "/tmp/ricekit-integration-gui",
+    "binary_sha256": "5c1421f742744b33452e7a061830cf9f0e9e6f3bcb76c4d375284341c9f4fc56",
+    "target": "comp-a@1.0.0",
+    "confirmation_actions_sent": 2,
+    "confirmation_action_errors": ["none", "none"],
+    "user_confirmed_events": 1,
+    "transaction_completed_events": 1,
+    "correlation_id": "apply-1796255466258-2685-0",
+    "transaction_id": "20261202-235146-2685-18ed94ddcd7518fe",
+    "actual_process_overlap": false,
+    "qualifies": true
+  },
+  {
+    "id": "CON-12",
+    "repetition": 3,
+    "classification": "rapid_confirmation_single_gui",
+    "binary": "/tmp/ricekit-integration-gui",
+    "binary_sha256": "5c1421f742744b33452e7a061830cf9f0e9e6f3bcb76c4d375284341c9f4fc56",
+    "target": "comp-c@1.0.0",
+    "confirmation_actions_sent": 2,
+    "confirmation_action_errors": ["none", "none"],
+    "user_confirmed_events": 1,
+    "transaction_completed_events": 1,
+    "correlation_id": "apply-1796255589561-2979-0",
+    "transaction_id": "20261202-235349-2979-18ed94fa4a4a7d60",
+    "actual_process_overlap": false,
+    "qualifies": true
+  }
+]

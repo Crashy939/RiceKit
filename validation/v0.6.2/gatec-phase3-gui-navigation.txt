@@ -1,0 +1,12 @@
+RiceKit Gate C Phase 3B GUI navigation/cancellation observation
+Date: 2026-12-04
+VM overlay: /home/Isaac/rk-vm/gatea-recovered-auth.20261202.qcow2 (snapshot=on)
+GUI: PID 66167, ordinary phase3 binary SHA-256 93b04723749192d18c24d6f9a70f2110da7a6124dcf0e1ecf0dafcf4b4494ac6
+Fixture: temporary valid 1024x1024 WebP, 1,014,010 bytes, used only in the disposable VM
+Action 1: real Refresh control activated through AT-SPI
+Action 2: real Open Overview control activated 50 ms later through AT-SPI
+Observed at approximately 1 s: helper PID 66420, Bubblewrap PIDs 66428/66429 and Glycin loader PID 66430 were still alive.
+Observed after approximately 5 s: helper/loader descendants ended; cache entry was published at 4,194,332 bytes.
+Classification: PARTIAL. The real page switch succeeded during decode, but the worker was not cancelled immediately and no stale-update assertion was completed.
+Close attempt: QMP Ctrl+Q was sent to the identified window using the live QMP socket; the target GUI remained alive, so this is NOT_COUNTED as normal-close evidence.
+No product conclusion is drawn from this one navigation observation; native cancellation, normal close and orphan reaping remain open acceptance items.
