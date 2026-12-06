@@ -1,0 +1,9 @@
+{
+  "cycles": 100,
+  "processes_per_cycle": 8,
+  "successes": 100,
+  "blocked": 700,
+  "backups": 100,
+  "transactions": 100,
+  "duplicate_ids": false
+}

@@ -1,0 +1,49 @@
+REGRESSION TEST INVENTORY — v0.1.2
+========================================
+
+Preserved from v0.1.0/v0.1.1:
+  32 unit tests
+  5 backup integration tests
+  9 manifest integration tests
+  3 rollback integration tests
+  10 v0.1.1 regression tests
+  Total preserved: 59
+
+Added in v0.1.2:
+  system::locking
+    - different state / same config conflict
+    - same state / different config conflict
+  system::packages
+    - pacman query output parsing
+  system::test_hooks
+    - hooks are no-ops without environment
+  adapters::hyprland
+    - Lua configuration is not validated as Hyprlang
+  tests/verify_interruptions.rs
+    - real SIGINT/SIGTERM/SIGKILL at 7 phases
+    - batch recovery at 12 operation points
+    - rollback and recover interrupts
+  tests/verify_security.rs
+    - traversal/absolute/symlink rejection
+    - symlink swap after validation
+    - directory swap after validation
+    - FIFO and read-only targets
+  tests/verify_migration.rs
+    - v0.1 state migration once and preserved
+    - damaged v0.1 state
+    - old backup without sidecar
+    - unknown permissions are not invented
+  tests/verify_components.rs
+    - managed process identity and exclusive stop
+    - stale PID file ignored
+
+Total added: 16
+Total tests: 75
+All 75 pass with cargo test --locked.
+
+Commands executed:
+  cargo check --locked
+  cargo test --locked
+  cargo build --release --locked
+  cargo clippy --all-targets --all-features -- -D warnings
+  cargo fmt --all -- --check

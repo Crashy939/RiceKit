@@ -1,0 +1,16 @@
+schema_version = 1
+[rice]
+id = "deps-50"
+name = "Deps 50"
+version = "1.0.0"
+author = "QA"
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[dependencies]
+required = ["pkg0000", "pkg0001", "pkg0002", "pkg0003", "pkg0004", "pkg0005", "pkg0006", "pkg0007", "pkg0008", "pkg0009", "pkg0010", "pkg0011", "pkg0012", "pkg0013", "pkg0014", "pkg0015", "pkg0016", "pkg0017", "pkg0018", "pkg0019", "pkg0020", "pkg0021", "pkg0022", "pkg0023", "pkg0024", "pkg0025", "pkg0026", "pkg0027", "pkg0028", "pkg0029", "pkg0030", "pkg0031", "pkg0032", "pkg0033", "pkg0034", "pkg0035", "pkg0036", "pkg0037", "pkg0038", "pkg0039", "pkg0040", "pkg0041", "pkg0042", "pkg0043", "pkg0044", "pkg0045", "pkg0046", "pkg0047", "pkg0048", "pkg0049"]
+optional = []
+[components]
+[[dotfiles]]
+source = "dotfiles/hypr"
+target = "hypr"

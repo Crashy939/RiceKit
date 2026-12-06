@@ -1,0 +1,16 @@
+schema_version = 1
+[rice]
+id = "deps-10"
+name = "Deps 10"
+version = "1.0.0"
+author = "QA"
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[dependencies]
+required = ["pkg0000", "pkg0001", "pkg0002", "pkg0003", "pkg0004", "pkg0005", "pkg0006", "pkg0007", "pkg0008", "pkg0009"]
+optional = []
+[components]
+[[dotfiles]]
+source = "dotfiles/hypr"
+target = "hypr"

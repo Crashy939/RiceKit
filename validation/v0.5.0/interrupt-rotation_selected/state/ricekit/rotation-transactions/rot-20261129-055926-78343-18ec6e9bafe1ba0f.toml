@@ -1,0 +1,10 @@
+schema_version = 1
+id = "rot-20261129-055926-78343-18ec6e9bafe1ba0f"
+trigger = "manual"
+collection = "daily"
+strategy = "Shuffle"
+selected = "rice-a@1.0.0"
+phase = "RecoveryRequired"
+started_at = "2026-11-29T05:59:26Z"
+finished_at = "2026-11-29T05:59:26Z"
+errors = []

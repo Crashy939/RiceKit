@@ -1,0 +1,8 @@
+schema_version = 1
+
+[[collections.daily]]
+id = "rice-a"
+version = "1.0.0"
+content_hash = "sha256:ed9534c465cd2b68acf54a2631086b3a8c349a2e9c3e42d4d722fb7193e0c42b"
+provenance = "local"
+approved = false

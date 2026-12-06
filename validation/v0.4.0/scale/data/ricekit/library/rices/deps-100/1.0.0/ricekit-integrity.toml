@@ -1,0 +1,14 @@
+schema_version = 1
+id = "deps-100"
+version = "1.0.0"
+aggregate_hash = "sha256:fd44696f330075d52a9cfd1aecd0a667bcaa4412cfddca528b8b28b8d885806b"
+
+[[files]]
+path = "dotfiles/hypr/hyprland.conf"
+size = 12
+sha256 = "d9a0ec71f7563de7dc839383a30d3d84c17ee55dcb2b4b17278fb155ca54399c"
+
+[[files]]
+path = "rice.toml"
+size = 1368
+sha256 = "0b1e1dacb37df0ee4a69359d755e125f376e7ec3c2e33bee2f7ea5df0f44eaff"

@@ -1,0 +1,15 @@
+{
+  "imported_packages_functional_scenario": 5,
+  "import_dry_run_creates_no_registry": true,
+  "duplicate_idempotent": true,
+  "duplicate_conflict_rejected": true,
+  "versions_imported": ["1.0.0", "1.1.0", "2.0.0-beta.1"],
+  "latest_stable_selected_for_bare_id": "1.1.0",
+  "verified_packages": 5,
+  "tampered_package_detected": true,
+  "tampered_package_apply_blocked": true,
+  "orphaned_package_detected": true,
+  "orphaned_package_repaired": true,
+  "non_empty_staging_left_for_manual_review": true,
+  "exported_files": 3
+}

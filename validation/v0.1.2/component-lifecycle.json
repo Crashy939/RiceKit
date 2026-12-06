@@ -1,0 +1,22 @@
+{
+  "environment": "synthetic fake waybar executable in isolated XDG directories",
+  "managed_process_started": true,
+  "managed_process_identified": true,
+  "duplicate_start_refused": true,
+  "stale_pid_ignored": true,
+  "exclusive_stop": true,
+  "pid_identity_sources": [
+    "PID file under XDG_STATE_HOME/ricekit/components",
+    "/proc/<pid>/cmdline contains component name",
+    "RICEKIT_MANAGED=1 in /proc/<pid>/environ"
+  ],
+  "real_desktop_tests": {
+    "waybar": "SKIPPED",
+    "hyprpaper": "SKIPPED",
+    "hyprland": "SKIPPED",
+    "rofi": "SKIPPED",
+    "kitty": "SKIPPED",
+    "cava": "SKIPPED"
+  },
+  "status": "PARTIAL"
+}

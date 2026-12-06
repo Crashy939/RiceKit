@@ -1,0 +1,16 @@
+schema_version = 2
+id = "20261129-050448-61169-18ec6ba073603858"
+operation = "import"
+started_at = "2026-11-29T05:04:48Z"
+updated_at = "2026-11-29T05:04:48Z"
+phase = "COMMITTED"
+plan = []
+started_operations = []
+completed_operations = []
+errors = []
+final_result = "success"
+finished_at = "2026-11-29T05:04:48Z"
+status = "success"
+files = []
+
+[components_target]

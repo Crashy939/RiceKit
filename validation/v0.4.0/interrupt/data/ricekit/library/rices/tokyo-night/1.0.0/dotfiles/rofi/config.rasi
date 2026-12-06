@@ -1,0 +1,8 @@
+/* Tokyo Night — Rofi theme */
+configuration {
+    modi: "drun,run,window";
+    font: "JetBrains Mono 12";
+    show-icons: true;
+}
+
+@theme "tokyo-night"

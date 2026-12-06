@@ -1,0 +1,17 @@
+schema_version = 1
+[rice]
+id = "rice-a"
+name = "Rice A"
+version = "1.0.0"
+author = "QA"
+description = "test"
+license = "MIT"
+[compatibility]
+distributions = ["arch"]
+compositors = ["hyprland"]
+[dependencies]
+[components]
+compositor = "hyprland"
+[[dotfiles]]
+source = "dotfiles/hypr"
+target = "hypr"

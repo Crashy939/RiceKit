@@ -1,0 +1,22 @@
+{
+  "note": "Final measurement after increasing the progress-flush batch from 50 to 500 operations. Earlier numbers in performance.json reflect the 50-operation batch.",
+  "binary_size_bytes": 1729336,
+  "binary_size_mb": 1.65,
+  "startup_ms": {"median": 1.42, "min": 1.30, "max": 1.70},
+  "doctor_real_pacman_ms": {"median": 39.69, "min": 38.94, "max": 52.72},
+  "validate_ms": {"median": 1.70, "min": 1.33, "max": 10.94},
+  "dry_run_ms": {"median": 1.74, "min": 1.50, "max": 2.07},
+  "apply_1_file_ms": 2.84,
+  "apply_1000_files_ms": 194.01,
+  "apply_10000_files_ms": 3380.70,
+  "ram_1000_files_mb": 17.36,
+  "cpu_1000_files_ms": 177.40,
+  "rollback_min_ms": 207.83,
+  "recover_ms": {"median": 99.35, "min": 98.19, "max": 99.83},
+  "targets": {
+    "binary_under_3mb": true,
+    "startup_under_10ms": true,
+    "ram_under_20mb": true,
+    "doctor_50pct_improvement": true
+  }
+}

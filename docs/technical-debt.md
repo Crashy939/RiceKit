@@ -1,0 +1,22 @@
+# Deuda técnica y verificaciones pendientes
+
+Este documento conserva las verificaciones que RiceKit v0.1.2 no pudo
+completar. v0.2.0 NO las sustituye ni las declara aprobadas.
+
+| ID | Descripción | Riesgo | Severidad | Estado | Entorno requerido | Criterio de resolución | Versión objetivo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TD-001 | Aplicación real de rices en Hyprland | Cambios no verificados en el compositor | HIGH | SKIPPED | VM desechable con sesión Hyprland | Aplicar dos rices distinguibles y verificar valores activos | v0.3.0 |
+| TD-002 | Recuperación ante configuración inválida de Hyprland | Sesión rota sin rollback probado | HIGH | SKIPPED | Escritorio de pruebas | Config inválida -> error detectado -> rollback -> sesión viva | v0.3.0 |
+| TD-003 | Ciclo de vida real de componentes | Procesos gestionados no verificados | MEDIUM | PARTIAL (sintético) | Escritorio de pruebas | Start/stop/restart de Waybar e Hyprpaper con PID verificado | v0.3.0 |
+| TD-004 | Ejecución como root | Permisos incorrectos | MEDIUM | SKIPPED | Entorno desechable con root autorizado | Rechazo de apply/backup/rollback/recover | v0.3.0 |
+| TD-005 | Red aislada | Dependencias remotas inadvertidas | LOW | SKIPPED | namespace de red | Ejecutar todos los comandos sin red | v0.3.0 |
+| TD-006 | Recuperación ante ENOSPC | Estado inconsistente por falta de espacio | HIGH | SKIPPED | tmpfs pequeña o inyección ENOSPC | Error detectado y recuperación posterior | v0.3.0 |
+| TD-007 | cargo audit | Vulnerabilidades desconocidas | MEDIUM | SKIPPED | cargo-audit instalado | `cargo audit` sin findings o excepciones documentadas | v0.3.0 |
+| TD-008 | Endurecimiento TOCTOU adicional | Sustitución de archivos entre validación y escritura | MEDIUM | PARTIAL | entorno con inyección de carreras | openat2/O_NOFOLLOW en todas las escrituras | v0.3.0 |
+| TD-009 | Reparación de staging abandonado | Restos de importaciones interrumpidas | LOW | PARCIAL | biblioteca con interrupciones | Limpieza segura sin perder evidencia | v0.2.x |
+
+## Notas de v0.2.0
+
+- Las pruebas de biblioteca local no sustituyen la integración gráfica.
+- La verificación de integridad SHA-256 no implica confianza en el contenido.
+- Los favoritos pertenecen al ID del rice, no a una versión concreta.

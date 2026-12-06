@@ -1,0 +1,8 @@
+{
+  "versions_imported": ["1.0.0", "1.1.0", "2.0.0-beta.1"],
+  "selection_bare_id": "1.1.0",
+  "selection_explicit": "tokyo-night@2.0.0-beta.1",
+  "numeric_ordering": "1.9.0 < 1.10.0 < 2.0.0-beta.1 < 2.0.0",
+  "prerelease_selected_only_without_stable": true,
+  "lexicographic_comparison_used": false
+}
